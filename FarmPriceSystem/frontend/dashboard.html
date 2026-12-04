@@ -33,11 +33,11 @@
 
     <!-- Zone 2: Navigation Links -->
     <nav class="header-zone-nav" aria-label="Main Navigation">
-      <a href="dashboard.html" class="nav-link-item active">Dashboard</a>
-      <a href="prices.html" class="nav-link-item">Market Prices</a>
-      <a href="#crops-section" class="nav-link-item">My Crops</a>
-      <a href="advisory.html" class="nav-link-item">Advisory</a>
-      <a href="reports.html" class="nav-link-item">Reports</a>
+      <a href="dashboard.html" class="nav-link-item active" data-lang="nav.dashboard">Dashboard</a>
+      <a href="prices.html" class="nav-link-item" data-lang="nav.market_prices">Market Prices</a>
+      <a href="#crops-section" class="nav-link-item" data-lang="nav.my_crops">My Crops</a>
+      <a href="advisory.html" class="nav-link-item" data-lang="nav.advisory">Advisory</a>
+      <a href="reports.html" class="nav-link-item" data-lang="nav.reports">Reports</a>
     </nav>
 
     <!-- Zone 3: Controls & Profile -->
@@ -52,7 +52,7 @@
       <!-- Search / Browse button -->
       <button type="button" class="search-browse-btn" onclick="document.getElementById('marketplaceSearchInput')?.focus()">
         <span>🔍</span>
-        <span>Search/Browse</span>
+        <span data-lang="nav.search">Search/Browse</span>
       </button>
 
       <!-- Enhanced User Profile & Auth Control Widget -->
@@ -67,7 +67,7 @@
               <span class="user-name" id="headerName">Tamilarasu</span>
               <button type="button" onclick="promptEditFarmerName()" title="Edit Name / பெயர் மாற்று" style="background:none; border:none; cursor:pointer; font-size:12px;">✏️</button>
             </div>
-            <span class="user-role" id="headerRole">Certified Producer</span>
+            <span class="user-role" id="headerRole" data-lang="profile.certified_producer">Certified Producer</span>
           </div>
         </div>
 
@@ -81,7 +81,7 @@
                 <line x1="15" y1="12" x2="3" y2="12"></line>
               </svg>
             </div>
-            <span class="auth-btn-text">Login</span>
+            <span class="auth-btn-text" data-lang="nav.login">Login</span>
           </a>
 
           <!-- Premium Logout Button -->
@@ -93,7 +93,7 @@
                 <line x1="21" y1="12" x2="9" y2="12"></line>
               </svg>
             </div>
-            <span class="auth-btn-text">Logout</span>
+            <span class="auth-btn-text" data-lang="nav.logout">Logout</span>
           </button>
         </div>
       </div>
@@ -108,7 +108,7 @@
   <div class="live-ticker-strip">
     <div class="ticker-status-badge">
       <span class="pulse-dot"></span>
-      <span>Live Updates</span>
+      <span data-lang="ticker.live_updates">Live Updates</span>
     </div>
     <div class="ticker-scroll-container">
       <div class="ticker-item">
@@ -188,11 +188,11 @@
         <!-- SECTION 2.2: MIDDLEMAN EXPLOITATION ALERT BANNER & MATRIX -->
         <section class="middleman-alert-banner">
           <div class="alert-top-content">
-            <div class="alert-badge">⚠️ MIDDLEMAN ALERT</div>
+            <div class="alert-badge" data-lang="middleman.badge">⚠️ MIDDLEMAN ALERT</div>
             <h3 class="alert-title-main" data-lang="companion.middleman_alert_title">
               Are You Getting the Right Price? / உங்கள் பயிருக்கு நியாயமான விலை கிடைக்கிறதா?
             </h3>
-            <p class="alert-desc-text">
+            <p class="alert-desc-text" data-lang="middleman.desc">
               Traditional intermediaries deduct 8-12% commission plus uncalibrated weight margins. Compare your net realization with official AgriConnect APMC Mandi pricing below:
             </p>
             <a href="trust.html" class="btn-alert-cta">
@@ -203,19 +203,19 @@
 
           <div class="exploitation-matrix-grid">
             <div class="matrix-col-card">
-              <span class="matrix-card-header">❌ Middleman Route</span>
+              <span class="matrix-card-header" data-lang="middleman.route_trad">❌ Middleman Route</span>
               <span class="matrix-big-num" style="color: #fca5a5;">68% Net</span>
-              <span class="matrix-sub-detail">High commission cuts & delayed 30-day payout</span>
+              <span class="matrix-sub-detail" data-lang="middleman.route_trad_sub">High commission cuts & delayed 30-day payout</span>
             </div>
             <div class="matrix-col-card">
-              <span class="matrix-card-header">🤝 Cooperative Option</span>
+              <span class="matrix-card-header" data-lang="middleman.route_coop">🤝 Cooperative Option</span>
               <span class="matrix-big-num" style="color: #fef08a;">82% Net</span>
-              <span class="matrix-sub-detail">Moderate pooling & 7-day credit release</span>
+              <span class="matrix-sub-detail" data-lang="middleman.route_coop_sub">Moderate pooling & 7-day credit release</span>
             </div>
             <div class="matrix-col-card highlight">
-              <span class="matrix-card-header">✅ APMC Mandi Rates</span>
+              <span class="matrix-card-header" data-lang="middleman.route_apmc">✅ APMC Mandi Rates</span>
               <span class="matrix-big-num" style="color: #4ade80;">95% Net</span>
-              <span class="matrix-sub-detail">Zero commission & direct e-NAM settlement</span>
+              <span class="matrix-sub-detail" data-lang="middleman.route_apmc_sub">Zero commission & direct e-NAM settlement</span>
             </div>
           </div>
         </section>
@@ -224,42 +224,42 @@
         <section class="kpi-cards-grid">
           <div class="kpi-card">
             <div class="kpi-card-header">
-              <span class="kpi-title">Soil Health</span>
+              <span class="kpi-title" data-lang="kpi.soil_health">Soil Health</span>
               <span class="kpi-trend-badge up">↑ +0.2</span>
             </div>
             <div class="kpi-metric-val">8.4<span style="font-size:14px; font-weight:500;">/10</span></div>
             <div class="kpi-sub-desc">pH 6.8 • NPK Optimal</div>
-            <a href="#" class="kpi-action-link">View Report →</a>
+            <a href="#" class="kpi-action-link" data-lang="kpi.view_report">View Report →</a>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-card-header">
-              <span class="kpi-title">Crop Yield</span>
+              <span class="kpi-title" data-lang="kpi.crop_yield">Crop Yield</span>
               <span class="kpi-trend-badge up">↑ +18%</span>
             </div>
             <div class="kpi-metric-val">2.4 <span style="font-size:13px;">t/ha</span></div>
             <div class="kpi-sub-desc">Plot A • Tomato Est.</div>
-            <a href="#" class="kpi-action-link">Yield Forecast →</a>
+            <a href="#" class="kpi-action-link" data-lang="kpi.yield_forecast">Yield Forecast →</a>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-card-header">
-              <span class="kpi-title">Water Efficiency</span>
+              <span class="kpi-title" data-lang="kpi.water_efficiency">Water Efficiency</span>
               <span class="kpi-trend-badge up">↑ +5%</span>
             </div>
             <div class="kpi-metric-val">92%</div>
             <div class="kpi-sub-desc">Drip Rate Optimal</div>
-            <a href="#" class="kpi-action-link">Drip Timers →</a>
+            <a href="#" class="kpi-action-link" data-lang="kpi.drip_timers">Drip Timers →</a>
           </div>
 
           <div class="kpi-card">
             <div class="kpi-card-header">
-              <span class="kpi-title">Pest Risk</span>
-              <span class="kpi-trend-badge up">Low</span>
+              <span class="kpi-title" data-lang="kpi.pest_risk">Pest Risk</span>
+              <span class="kpi-trend-badge up" data-lang="kpi.low">Low</span>
             </div>
             <div class="kpi-metric-val">2.1<span style="font-size:14px; font-weight:500;">/10</span></div>
             <div class="kpi-sub-desc">Scouted 2h ago</div>
-            <a href="advisory.html" class="kpi-action-link">Run AI Scan →</a>
+            <a href="advisory.html" class="kpi-action-link" data-lang="kpi.run_ai_scan">Run AI Scan →</a>
           </div>
         </section>
 
@@ -267,31 +267,31 @@
         <section class="quick-actions-section">
           <div class="section-label-header">
             <span>⚡</span>
-            <span>Quick Actions / விரைவு செயல்பாடுகள்</span>
+            <span data-lang="qa.title">Quick Actions / விரைவு செயல்பாடுகள்</span>
           </div>
           <div class="quick-buttons-grid">
             <button type="button" class="tactile-action-btn" onclick="window.location.href='prices.html'">
               <div class="btn-icon-circle">🌾</div>
-              <span class="btn-label-primary">APMC Market Rates</span>
-              <span class="btn-label-sub">Live Mandi prices</span>
+              <span class="btn-label-primary" data-lang="qa.mandi_rates">APMC Market Rates</span>
+              <span class="btn-label-sub" data-lang="qa.mandi_prices_sub">Live Mandi prices</span>
             </button>
 
             <button type="button" class="tactile-action-btn" onclick="window.location.href='advisory.html'">
               <div class="btn-icon-circle">🌱</div>
-              <span class="btn-label-primary">Crop Advisory</span>
-              <span class="btn-label-sub">Health & agronomy guide</span>
+              <span class="btn-label-primary" data-lang="qa.crop_adv">Crop Advisory</span>
+              <span class="btn-label-sub" data-lang="qa.crop_adv_sub">Health & agronomy guide</span>
             </button>
 
             <button type="button" class="tactile-action-btn" onclick="window.location.href='advisory.html'">
               <div class="btn-icon-circle">🌩️</div>
-              <span class="btn-label-primary">Weather Alert</span>
-              <span class="btn-label-sub">7-day forecast</span>
+              <span class="btn-label-primary" data-lang="qa.weather_alert">Weather Alert</span>
+              <span class="btn-label-sub" data-lang="qa.weather_sub">7-day forecast</span>
             </button>
 
             <button type="button" class="tactile-action-btn" id="quickPriceReports" onclick="window.location.href='reports.html'">
               <div class="btn-icon-circle">📈</div>
-              <span class="btn-label-primary">Price Analytics</span>
-              <span class="btn-label-sub">Market trends & reports</span>
+              <span class="btn-label-primary" data-lang="qa.analytics">Price Analytics</span>
+              <span class="btn-label-sub" data-lang="qa.analytics_sub">Market trends & reports</span>
             </button>
           </div>
         </section>
@@ -300,10 +300,10 @@
         <section class="crops-field-section" id="crops-section">
           <div class="section-header-flex">
             <div>
-              <h3 class="section-label-header" style="font-size:18px;">🌱 Active Crops in Field</h3>
-              <span style="font-size:12px; color:var(--text-muted);">Track health, growth stage & harvest readiness</span>
+              <h3 class="section-label-header" style="font-size:18px;" data-lang="crops.active_title">🌱 Active Crops in Field</h3>
+              <span style="font-size:12px; color:var(--text-muted);" data-lang="crops.active_sub">Track health, growth stage & harvest readiness</span>
             </div>
-            <a href="advisory.html" class="view-all-link">Crop Advisory & Disease Guide →</a>
+            <a href="advisory.html" class="view-all-link" data-lang="crops.adv_link">Crop Advisory & Disease Guide →</a>
           </div>
 
           <div class="carousel-scroll-wrapper" id="cropsFieldRow">
@@ -410,18 +410,18 @@
             <div class="map-route-bottom-hud" style="background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(8px);">
               <div style="display:flex; align-items:center; justify-content:space-between; width:100%;">
                 <div>
-                  <strong style="color:#4ade80; font-size:13px;">📍 Exact Farm Land Location</strong>
+                  <strong style="color:#4ade80; font-size:13px;" data-lang="map.exact_location">📍 Exact Farm Land Location</strong>
                   <div style="font-size:11px; color:#cbd5e1; margin-top:2px;" id="mapCoordinatesText">Coordinates: 11.4538° N, 77.4385° E • Gobichettipalayam</div>
                 </div>
-                <button type="button" class="btn-card-detail" style="width:auto; padding:5px 12px; margin:0; font-size:11px; background:rgba(16,185,129,0.2); color:#4ade80; border:1px solid rgba(16,185,129,0.4);" onclick="if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){alert('GPS Location Verified: ' + pos.coords.latitude.toFixed(4) + '° N, ' + pos.coords.longitude.toFixed(4) + '° E');});}else{alert('Land location verified.');}">Verify GPS 🎯</button>
+                <button type="button" class="btn-card-detail" style="width:auto; padding:5px 12px; margin:0; font-size:11px; background:rgba(16,185,129,0.2); color:#4ade80; border:1px solid rgba(16,185,129,0.4);" onclick="if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(pos){alert('GPS Location Verified: ' + pos.coords.latitude.toFixed(4) + '° N, ' + pos.coords.longitude.toFixed(4) + '° E');});}else{alert('Land location verified.');}" data-lang="map.verify_gps">Verify GPS 🎯</button>
               </div>
             </div>
           </div>
 
           <div class="dossier-rail-padding">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="dossier-header-title">CERTIFIED PRODUCER DOSSIER</span>
-              <button type="button" onclick="promptEditFarmerName()" style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#047857; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; cursor:pointer;">✏️ Edit Name</button>
+              <span class="dossier-header-title" data-lang="dossier.title">CERTIFIED PRODUCER DOSSIER</span>
+              <button type="button" onclick="promptEditFarmerName()" style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#047857; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; cursor:pointer;" data-lang="dossier.edit_name">✏️ Edit Name</button>
             </div>
             <div class="dossier-farmer-row" style="margin-top:6px;">
               <div class="avatar-circle" id="dossierAvatar" style="width:44px; height:44px; font-size:16px;">T</div>
@@ -441,8 +441,8 @@
           <div style="margin-top:12px; font-size:12px; color:var(--agri-green-800); display:flex; align-items:center; gap:6px;">
             <span>🎖️</span>
             <div>
-              <strong style="font-size:13px; color:var(--agri-green-900);">APMC Certified Producer</strong>
-              <div style="font-size:11px; color:var(--text-secondary);">98 successful deals • ₹2.4L volume • 4.9★ rating</div>
+              <strong style="font-size:13px; color:var(--agri-green-900);" data-lang="dossier.apmc_producer">APMC Certified Producer</strong>
+              <div style="font-size:11px; color:var(--text-secondary);" data-lang="dossier.rating_info">98 successful deals • ₹2.4L volume • 4.9★ rating</div>
             </div>
           </div>
         </section>
@@ -452,10 +452,10 @@
           <div class="community-price-card">
             <div class="section-header-flex">
               <div>
-                <h4 style="font-size:16px; font-weight:700;">Farmers Helping Farmers</h4>
-                <span style="font-size:12px; color:var(--text-muted);">உழவர் தகவல் அரங்கம் • Real-time field rates</span>
+                <h4 style="font-size:16px; font-weight:700;" data-lang="community.title">Farmers Helping Farmers</h4>
+                <span style="font-size:12px; color:var(--text-muted);" data-lang="community.sub">உழவர் தகவல் அரங்கம் • Real-time field rates</span>
               </div>
-              <button type="button" id="btnSubmitPriceReport" class="btn-card-detail" style="width:auto; padding:6px 12px;">+ Submit Price</button>
+              <button type="button" id="btnSubmitPriceReport" class="btn-card-detail" style="width:auto; padding:6px 12px;" data-lang="community.submit_price">+ Submit Price</button>
             </div>
             <div class="community-price-list">
               <div class="price-report-item">
@@ -494,13 +494,13 @@
           </div>
 
           <div class="traditional-wisdom-card">
-            <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">TODAY'S ADVISORY</span>
+            <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;" data-lang="wisdom.badge">TODAY'S ADVISORY</span>
             <h4 class="wisdom-title-main" data-lang="companion.traditional_wisdom_title">மார்கழி பனி விளைச்சலுக்கு நன்று</h4>
             <p class="wisdom-body-text" data-lang="companion.traditional_wisdom_body">
               Morning dew during Margazhi month aids tomato pollination and flower retention. Ensure drip irrigation runs strictly between 6:00 AM and 8:00 AM to preserve root temperature.
             </p>
             <div class="wisdom-action-box">
-              <strong style="font-size:11px; text-transform:uppercase;">FIELD RECOMMENDATION:</strong>
+              <strong style="font-size:11px; text-transform:uppercase;" data-lang="wisdom.field_rec_title">FIELD RECOMMENDATION:</strong>
               <div data-lang="companion.field_recommendation" style="margin-top:2px;">
                 Apply organic Panchagavya spray (3%) before 9 AM on Plot A tomatoes to boost calyx firmness against afternoon drying winds.
               </div>
@@ -514,12 +514,12 @@
             <div class="escrow-shield-icon">🛡️</div>
             <div class="escrow-text-block">
               <h4 class="escrow-title" data-lang="companion.escrow_guarantee_title">Official APMC Settlement & e-NAM Payment Protection</h4>
-              <p class="escrow-desc">
+              <p class="escrow-desc" data-lang="escrow.desc">
                 All transactions are secured with e-NAM verified price discovery. Payment is settled promptly upon APMC weighbridge verification.
               </p>
             </div>
           </div>
-          <button type="button" class="btn-verify-bank" onclick="window.location.href='trust.html'">Verify Bank Account</button>
+          <button type="button" class="btn-verify-bank" onclick="window.location.href='trust.html'" data-lang="escrow.verify_bank">Verify Bank Account</button>
         </section>
 
       </div> <!-- /END LEFT COLUMN -->
@@ -532,33 +532,33 @@
 
         <!-- SECTION 4.2: FESTIVAL ALERT BANNER (PONGAL DEMAND SURGE) -->
         <section class="festival-alert-banner">
-          <span class="festival-badge-tag">🎉 FESTIVE DEMAND SURGE</span>
+          <span class="festival-badge-tag" data-lang="festival.badge">🎉 FESTIVE DEMAND SURGE</span>
           <h3 class="festival-title" data-lang="companion.pongal_heading">🌾 பொங்கல் சிறப்பு சந்தை | APMC Festive Mandi Demand Surge</h3>
           <p class="festival-desc" data-lang="companion.pongal_sub">
             APMC mandi demand surge active for festive crops: Sugarcane (+40% demand), Turmeric rhizomes (+35%), Fresh Coconuts (+25%). Instant APMC mandi routing available.
           </p>
-          <button type="button" class="btn-festival-cta" onclick="window.location.href='prices.html'">View Mandi Rates →</button>
+          <button type="button" class="btn-festival-cta" onclick="window.location.href='prices.html'" data-lang="festival.view_rates">View Mandi Rates →</button>
         </section>
 
         <!-- SECTION 4.3: APMC SPOT RATES TABLE -->
         <section class="apmc-table-card">
           <div class="apmc-card-header">
             <div>
-              <strong style="font-size:16px; color:var(--text-primary);">APMC Certified Spot Rates</strong>
-              <div style="font-size:12px; color:var(--text-muted);">Updated 15 mins ago from e-NAM</div>
+              <strong style="font-size:16px; color:var(--text-primary);" data-lang="rates.spot_title">APMC Certified Spot Rates</strong>
+              <div style="font-size:12px; color:var(--text-muted);" data-lang="rates.spot_sub">Updated 15 mins ago from e-NAM</div>
             </div>
-            <button type="button" class="btn-card-detail" style="width:auto; padding:4px 10px;" onclick="location.reload()">Refresh</button>
+            <button type="button" class="btn-card-detail" style="width:auto; padding:4px 10px;" onclick="location.reload()" data-lang="rates.refresh">Refresh</button>
           </div>
           <div class="table-responsive-wrap">
             <table class="apmc-spot-table">
               <thead>
                 <tr>
-                  <th data-sort="commodity">Commodity / Market</th>
-                  <th data-sort="high">High</th>
-                  <th data-sort="low">Low</th>
-                  <th data-sort="avg">Average</th>
-                  <th data-sort="change">Change</th>
-                  <th>Trend</th>
+                  <th data-sort="commodity" data-lang="rates.th_commodity">Commodity / Market</th>
+                  <th data-sort="high" data-lang="rates.th_high">High</th>
+                  <th data-sort="low" data-lang="rates.th_low">Low</th>
+                  <th data-sort="avg" data-lang="rates.th_avg">Average</th>
+                  <th data-sort="change" data-lang="rates.th_change">Change</th>
+                  <th data-lang="rates.th_trend">Trend</th>
                 </tr>
               </thead>
               <tbody>
@@ -607,7 +607,7 @@
         <section class="ai-forecast-card">
           <div class="section-header-flex">
             <div>
-              <strong style="font-size:15px; color:var(--text-primary);">🤖 AI Price Forecast & Signal</strong>
+              <strong style="font-size:15px; color:var(--text-primary);" data-lang="forecast.title">🤖 AI Price Forecast & Signal</strong>
               <div style="font-size:12px; color:var(--text-muted);">Tomorrow's Prediction: Tomato (நாட்டு)</div>
             </div>
             <span class="crop-stage-badge" style="background:#0284c7;">High Confidence (94%)</span>
@@ -615,7 +615,7 @@
 
           <div class="forecast-data-grid">
             <div>
-              <span style="font-size:12px; color:var(--text-muted);">Predicted Peak Rate</span>
+              <span style="font-size:12px; color:var(--text-muted);" data-lang="forecast.predicted_peak">Predicted Peak Rate</span>
               <div style="font-size:24px; font-weight:800; color:var(--agri-green-900);">₹2,480 / qtl</div>
               <span style="font-size:11px; color:var(--agri-green-600); font-weight:700;">+2.1% vs today</span>
             </div>
@@ -625,8 +625,8 @@
           </div>
 
           <div class="forecast-recommendation-box">
-            <strong>💡 Smart Selling Recommendation:</strong>
-            <p style="margin-top:4px; font-size:12px; line-height:1.4;">
+            <strong data-lang="forecast.smart_rec">💡 Smart Selling Recommendation:</strong>
+            <p style="margin-top:4px; font-size:12px; line-height:1.4;" data-lang="forecast.smart_rec_text">
               Hold spot lot for 48 hours. Regional inflow from Rayalaseema belt is down 18%. Weekend Pongal wholesale orders will drive rates to peak ₹33-35/kg by Friday afternoon.
             </p>
           </div>
@@ -636,19 +636,19 @@
         <section class="middleman-alert-banner" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-color:#334155;">
           <div class="exploitation-matrix-grid">
             <div class="matrix-col-card" style="text-align:left;">
-              <span class="matrix-card-header" style="color:#f87171;">❌ Traditional Route</span>
+              <span class="matrix-card-header" style="color:#f87171;" data-lang="trad.title">❌ Traditional Route</span>
               <ul style="font-size:11px; color:#cbd5e1; margin-left:14px; margin-top:6px; line-height:1.4;">
-                <li>8% - 12% Middleman cut</li>
-                <li>Analog weighbridge loss</li>
-                <li>15 to 45 day payment wait</li>
+                <li data-lang="trad.cut">8% - 12% Middleman cut</li>
+                <li data-lang="trad.weigh">Analog weighbridge loss</li>
+                <li data-lang="trad.delay">15 to 45 day payment wait</li>
               </ul>
             </div>
             <div class="matrix-col-card highlight" style="text-align:left; background:rgba(16,185,129,0.15);">
-              <span class="matrix-card-header" style="color:#4ade80;">✅ APMC Mandi Rates</span>
+              <span class="matrix-card-header" style="color:#4ade80;" data-lang="apmc.title">✅ APMC Mandi Rates</span>
               <ul style="font-size:11px; color:#e2e8f0; margin-left:14px; margin-top:6px; line-height:1.4;">
-                <li>Transparent APMC Pricing</li>
-                <li>Digital weight verification</li>
-                <li>Direct e-NAM bank settlement</li>
+                <li data-lang="apmc.pricing">Transparent APMC Pricing</li>
+                <li data-lang="apmc.weight">Digital weight verification</li>
+                <li data-lang="apmc.settlement">Direct e-NAM bank settlement</li>
               </ul>
             </div>
           </div>
@@ -657,24 +657,24 @@
         <!-- SECTION 4.6: SMART FILTER & CATEGORY PILLS -->
         <section class="filters-section">
           <div style="display:flex; align-items:center; justify-content:space-between;">
-            <h3 style="font-size:18px; font-weight:700;">Live APMC Mandi Crop Arrivals</h3>
+            <h3 style="font-size:18px; font-weight:700;" data-lang="arrivals.title">Live APMC Mandi Crop Arrivals</h3>
             <input type="text" id="marketplaceSearchInput" placeholder="Search crop, farmer..." style="padding:6px 12px; border-radius:var(--radius-full); border:1px solid var(--border-light); font-size:12px; width:180px;">
           </div>
 
           <!-- Category Pills -->
           <div class="category-pills-row">
-            <button type="button" class="cat-pill active" data-category="all">All Crops</button>
-            <button type="button" class="cat-pill" data-category="vegetables">Vegetables</button>
-            <button type="button" class="cat-pill" data-category="spices">Spices & Herbs</button>
-            <button type="button" class="cat-pill" data-category="grains">Grains & Pulses</button>
-            <button type="button" class="cat-pill" data-category="fruits">Fruits & Tree Crops</button>
-            <button type="button" class="cat-pill" data-category="floriculture">Floriculture</button>
+            <button type="button" class="cat-pill active" data-category="all" data-lang="cat.all">All Crops</button>
+            <button type="button" class="cat-pill" data-category="vegetables" data-lang="cat.vegetables">Vegetables</button>
+            <button type="button" class="cat-pill" data-category="spices" data-lang="cat.spices">Spices & Herbs</button>
+            <button type="button" class="cat-pill" data-category="grains" data-lang="cat.grains">Grains & Pulses</button>
+            <button type="button" class="cat-pill" data-category="fruits" data-lang="cat.fruits">Fruits & Tree Crops</button>
+            <button type="button" class="cat-pill" data-category="floriculture" data-lang="cat.floriculture">Floriculture</button>
           </div>
 
           <!-- Sub-filters -->
           <div class="sub-filter-controls">
             <div class="grade-btn-group">
-              <span style="font-size:12px; margin-right:4px; font-weight:600; color:var(--text-muted);">Grade:</span>
+              <span style="font-size:12px; margin-right:4px; font-weight:600; color:var(--text-muted);" data-lang="cat.grade">Grade:</span>
               <button type="button" class="grade-pill-btn active" data-grade="all">All</button>
               <button type="button" class="grade-pill-btn" data-grade="A">Grade A</button>
               <button type="button" class="grade-pill-btn" data-grade="B">Grade B</button>
@@ -812,10 +812,10 @@
         <section class="grading-explainer-card">
           <div class="section-header-flex">
             <div>
-              <strong style="font-size:15px;">Quality Standards & Certification</strong>
-              <h4 style="font-size:18px; font-weight:700; color:var(--agri-green-900);">How Produce is Graded & Certified</h4>
+              <strong style="font-size:15px;" data-lang="grading.title">Quality Standards & Certification</strong>
+              <h4 style="font-size:18px; font-weight:700; color:var(--agri-green-900);" data-lang="grading.sub">How Produce is Graded & Certified</h4>
             </div>
-            <a href="#" class="view-all-link">Download PDF →</a>
+            <a href="#" class="view-all-link" data-lang="grading.download">Download PDF →</a>
           </div>
 
           <div class="grading-columns-grid">
@@ -842,7 +842,7 @@
           <div class="section-header-flex">
             <div>
               <span class="crop-stage-badge" style="background:#38bdf8; color:#0f172a;" data-lang="companion.otp_title">Test Secure OTP Flow</span>
-              <h3 style="font-size:18px; font-weight:800; margin-top:4px;">e-Kisan Escrow Delivery Verification</h3>
+              <h3 style="font-size:18px; font-weight:800; margin-top:4px;" data-lang="otp.card_title">e-Kisan Escrow Delivery Verification</h3>
             </div>
             <span class="pulse-dot"></span>
           </div>
@@ -853,7 +853,7 @@
           </div>
 
           <div style="text-align:center; margin:8px 0;">
-            <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:8px;">Enter 4-Digit Weighbridge OTP (Demo Code: 8257):</label>
+            <label style="font-size:12px; color:#94a3b8; display:block; margin-bottom:8px;" data-lang="otp.enter_code">Enter 4-Digit Weighbridge OTP (Demo Code: 8257):</label>
             <div class="otp-boxes-wrapper">
               <input type="text" maxlength="1" class="otp-single-input" id="otp1" value="8">
               <input type="text" maxlength="1" class="otp-single-input" id="otp2" value="2">
@@ -904,7 +904,7 @@
     </div>
 
     <div class="footer-bottom-row">
-      <div>© 2026 AgriConnect. Empowering Tamil Nadu Farmers. All rights reserved.</div>
+      <div data-lang="footer.rights">© 2026 AgriConnect. Empowering Tamil Nadu Farmers. All rights reserved.</div>
       <div class="footer-links-group">
         <a href="trust.html">Privacy Policy</a>
         <a href="trust.html">Terms of Service</a>
@@ -914,8 +914,8 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/lang.js?v=3.0"></script>
-  <script src="js/dashboard.js?v=3.0"></script>
-  <script src="js/companion.js?v=3.0"></script>
+  <script src="js/lang.js?v=5.0"></script>
+  <script src="js/dashboard.js?v=5.0"></script>
+  <script src="js/companion.js?v=5.0"></script>
 </body>
 </html>

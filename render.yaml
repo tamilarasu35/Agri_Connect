@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: agriconnect-farmprice
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_GOV_API_KEY
+        sync: false

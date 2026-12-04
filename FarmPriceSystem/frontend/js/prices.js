@@ -95,68 +95,25 @@ const Prices = (() => {
   let festivals = [];
 
   // ============================
-  // LOAD CSV DATA
+  // LOAD LIVE/CACHED SUMMARY & FESTIVALS FROM BACKEND
   // ============================
-  // ============================
-  // REALISTIC PRICE DATABASE
-  // Tamil Nadu market prices (₹/kg) — actual ranges
-  // ============================
-  const REAL_PRICE_RANGES = {
-    tomato:     { base: 16, variance: 8,  mandiMod: { coimbatore:0, salem:1,  madurai:2,  chennai:1,  trichy:3,  dindigul:1, erode:3  } },
-    onion:      { base: 13, variance: 6,  mandiMod: { coimbatore:1, salem:1,  madurai:2,  chennai:0,  trichy:0,  dindigul:1, erode:0  } },
-    rice:       { base: 31, variance: 6,  mandiMod: { coimbatore:0, salem:0,  madurai:-1, chennai:1,  trichy:3,  dindigul:-1,erode:-2 } },
-    wheat:      { base: 24, variance: 5,  mandiMod: { coimbatore:-1,salem:4,  madurai:3,  chennai:1,  trichy:0,  dindigul:0, erode:-1 } },
-    sugarcane:  { base: 34, variance: 5,  mandiMod: { coimbatore:0, salem:0,  madurai:3,  chennai:1,  trichy:-2, dindigul:-3,erode:3  } },
-    cotton:     { base: 60, variance: 8,  mandiMod: { coimbatore:1, salem:-5, madurai:-1, chennai:3,  trichy:-5, dindigul:-1,erode:5  } },
-    banana:     { base: 19, variance: 5,  mandiMod: { coimbatore:0, salem:-1, madurai:1,  chennai:1,  trichy:-1, dindigul:-1,erode:-1 } },
-    mango:      { base: 51, variance: 9,  mandiMod: { coimbatore:-1,salem:3,  madurai:-3, chennai:2,  trichy:-3, dindigul:3, erode:2  } },
-    potato:     { base: 18, variance: 5,  mandiMod: { coimbatore:1, salem:0,  madurai:1,  chennai:0,  trichy:0,  dindigul:-2,erode:-2 } },
-    chilli:     { base: 44, variance: 7,  mandiMod: { coimbatore:-1,salem:-1, madurai:3,  chennai:1,  trichy:-4, dindigul:-1,erode:0  } },
-    groundnut:  { base: 52, variance: 8,  mandiMod: { coimbatore:-2,salem:-1, madurai:5,  chennai:7,  trichy:3,  dindigul:-3,erode:6  } },
-    coconut:    { base: 14, variance: 5,  mandiMod: { coimbatore:1, salem:0,  madurai:1,  chennai:-1, trichy:0,  dindigul:0, erode:-1 } },
-    turmeric:   { base: 91, variance: 10, mandiMod: { coimbatore:6, salem:3,  madurai:-9, chennai:-4, trichy:-6, dindigul:-3,erode:2  } },
-    maize:      { base: 22, variance: 6,  mandiMod: { coimbatore:2, salem:-1, madurai:0,  chennai:0,  trichy:1,  dindigul:0, erode:0  } },
-    carrot:     { base: 24, variance: 5,  mandiMod: { coimbatore:2, salem:-1, madurai:0,  chennai:-1, trichy:-1, dindigul:0, erode:-1 } },
-    beetroot:   { base: 20, variance: 5,  mandiMod: { coimbatore:0, salem:-1, madurai:-2, chennai:0,  trichy:-1, dindigul:1, erode:1  } },
-    radish:     { base: 11, variance: 4,  mandiMod: { coimbatore:1, salem:0,  madurai:2,  chennai:1,  trichy:0,  dindigul:-1,erode:0  } },
-    cabbage:    { base: 15, variance: 4,  mandiMod: { coimbatore:-1,salem:1,  madurai:-1, chennai:1,  trichy:0,  dindigul:0, erode:-1 } }
-  };
-
-  // Seeded deterministic variation per day (so prices feel live but stable per session)
-  function getDailyVariation(cropId, mandiId) {
-    const today = new Date();
-    const seed = today.getFullYear() * 10000 + (today.getMonth()+1) * 100 + today.getDate();
-    const hash = (cropId + mandiId).split('').reduce((h,c) => ((h << 5) - h + c.charCodeAt(0)) | 0, seed);
-    return (Math.abs(hash) % 7) - 3; // -3 to +3 daily variation
-  }
-
-  function getRealisticPrice(cropId, mandiId) {
-    const pr = REAL_PRICE_RANGES[cropId.toLowerCase()];
-    if (!pr) return { min: 12, max: 20, modal: 16 };
-    const mandiBonus = pr.mandiMod[mandiId.toLowerCase()] || 0;
-    const dailyVar = getDailyVariation(cropId, mandiId);
-    const modal = Math.round(pr.base + mandiBonus + dailyVar);
-    const spread = Math.round(pr.variance / 2);
-    return {
-      min:   Math.max(1, modal - spread - 2),
-      max:   modal + spread + 2,
-      modal: Math.max(1, modal)
-    };
-  }
-
   async function loadCSVData() {
     try {
-      const [cacheRes, histRes, festRes] = await Promise.all([
-        fetch('/backend/data/prices_cache.csv'),
-        fetch('/backend/data/price_history.csv'),
-        fetch('/backend/data/festivals.csv')
+      const [sumRes, festRes] = await Promise.all([
+        fetch('/api/prices/summary'),
+        fetch('/api/advisory/festivals')
       ]);
-      
-      if(cacheRes.ok) pricesCache = parseCSV(await cacheRes.text());
-      if(histRes.ok) priceHistory = parseCSV(await histRes.text());
-      if(festRes.ok) festivals = parseCSV(await festRes.text());
+
+      if (sumRes.ok) {
+        const sJson = await sumRes.json();
+        if (sJson.success && Array.isArray(sJson.data)) pricesCache = sJson.data;
+      }
+      if (festRes.ok) {
+        const fJson = await festRes.json();
+        if (fJson.success && Array.isArray(fJson.data)) festivals = fJson.data;
+      }
     } catch (e) {
-      console.warn('CSV load via server; using built-in price engine.');
+      console.warn('API data preload notice:', e.message);
     }
   }
 
@@ -481,7 +438,7 @@ const Prices = (() => {
   }
 
   // ============================
-  // FETCH LIVE PRICE
+  // FETCH LIVE PRICE (VIA SECURE BACKEND PROXY)
   // ============================
   async function fetchLivePrice() {
     if (!selectedCrop || !selectedQty || !selectedMandi) return;
@@ -494,81 +451,97 @@ const Prices = (() => {
     btn.innerHTML = `<span class="loader"></span> ${Lang.get('prices.fetching') || 'Fetching Live Data...'}`;
     btn.disabled = true;
 
-    const apiCrop = selectedCrop.id.charAt(0).toUpperCase() + selectedCrop.id.slice(1);
-    const apiMandi = selectedMandi.id.charAt(0).toUpperCase() + selectedMandi.id.slice(1);
-    const API_KEY = '579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b';
-    const url = `https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key=${API_KEY}&format=json&limit=5&filters[state]=Tamil%20Nadu&filters[commodity]=${encodeURIComponent(apiCrop)}&filters[market]=${encodeURIComponent(apiMandi)}`;
-
     let priceData = null;
     isOfflineMode = false;
 
     try {
-      const resp = await fetch(url, { signal: AbortSignal.timeout(6000) });
-      if (!resp.ok) throw new Error('API failed');
-      const data = await resp.json();
+      const cropParam = selectedCrop.id;
+      const mandiParam = selectedMandi.id;
+      const districtParam = selectedMandi.district || selectedMandi.id;
+      const url = `/api/prices?crop=${encodeURIComponent(cropParam)}&mandi=${encodeURIComponent(mandiParam)}&district=${encodeURIComponent(districtParam)}&qty=${selectedQty}`;
 
-      if (data.records && data.records.length > 0) {
-        let rec = data.records[0];
-        priceData = {
-          min: Math.round(parseInt(rec.min_price) / 100),
-          max: Math.round(parseInt(rec.max_price) / 100),
-          modal: Math.round(parseInt(rec.modal_price) / 100),
-          source: 'Agmarknet API',
-          date: rec.arrival_date || new Date().toLocaleDateString()
-        };
-      } else {
-        throw new Error('No records returned');
+      const resp = await fetch(url, { signal: AbortSignal.timeout(7000) });
+      const json = await resp.json().catch(() => null);
+      if (!resp.ok || !json || !json.success || !json.data) {
+        throw new Error((json && json.message) || `HTTP ${resp.status}`);
       }
+
+      priceData = {
+        min: Math.round(parseFloat(json.data.min_price)),
+        max: Math.round(parseFloat(json.data.max_price)),
+        modal: Math.round(parseFloat(json.data.modal_price)),
+        mandi: json.data.mandi || selectedMandi.id,
+        market: json.data.market || '',
+        matchedBy: json.data.matched_by || 'exact_mandi',
+        isLive: Boolean(json.data.is_live),
+        lastSynced: json.data.last_synced || '',
+        source: json.data.source || 'APMC Dataset',
+        date: json.data.date || new Date().toLocaleDateString('en-IN')
+      };
     } catch (e) {
-      console.warn('Live API unavailable. Using local price engine:', e.message);
+      console.warn('Backend proxy fetch notice, checking preloaded summary cache:', e.message);
       isOfflineMode = true;
 
-      // Try CSV cache first (crop + mandi specific)
       const cached = pricesCache.find(r =>
         r.crop && r.mandi &&
         r.crop.toLowerCase() === selectedCrop.id.toLowerCase() &&
         r.mandi.toLowerCase() === selectedMandi.id.toLowerCase()
-      );
+      ) || pricesCache.find(r => r.crop && r.crop.toLowerCase() === selectedCrop.id.toLowerCase());
 
-      if (cached && parseInt(cached.modal_price) > 0) {
-        // Apply daily variation on top of CSV cache for freshness
-        const dailyVar = getDailyVariation(selectedCrop.id, selectedMandi.id);
-        const modal = parseInt(cached.modal_price) + dailyVar;
+      if (cached && parseFloat(cached.modal_price || cached.modal) > 0) {
         priceData = {
-          min:    Math.max(1, parseInt(cached.min_price) + Math.floor(dailyVar / 2)),
-          max:    parseInt(cached.max_price) + Math.ceil(dailyVar / 2),
-          modal:  Math.max(1, modal),
-          source: 'Local Market Data (Cache + Daily Trend)',
-          date:   new Date().toLocaleDateString('en-IN')
+          min:       Math.round(parseFloat(cached.min_price || cached.min)),
+          max:       Math.round(parseFloat(cached.max_price || cached.max)),
+          modal:     Math.round(parseFloat(cached.modal_price || cached.modal)),
+          mandi:     cached.mandi || selectedMandi.id,
+          market:    cached.district || '',
+          matchedBy: cached.mandi && cached.mandi.toLowerCase() === selectedMandi.id.toLowerCase() ? 'exact_mandi' : 'state_fallback',
+          isLive:    false,
+          lastSynced: '',
+          source:    'APMC Cached Dataset (Offline Fallback)',
+          date:      cached.date || 'Cached'
         };
       } else {
-        // Use built-in realistic price engine — crop + mandi specific
-        const rp = getRealisticPrice(selectedCrop.id, selectedMandi.id);
-        priceData = {
-          min:    rp.min,
-          max:    rp.max,
-          modal:  rp.modal,
-          source: 'AgriConnect Market Intelligence Engine',
-          date:   new Date().toLocaleDateString('en-IN')
-        };
+        priceData = { unavailable: true, error: e.message || 'No APMC data available for this selection.' };
       }
+    }
+
+    if (priceData.unavailable) {
+      currentModalPrice = 0;
+      document.getElementById('priceResultCard').innerHTML = `
+        <div style="padding:24px; text-align:center; color:#f8fafc;">
+          <h3 style="margin:0 0 8px;">⚠️ APMC Price Unavailable</h3>
+          <p style="color:#cbd5e1; margin:0;">${priceData.error}</p>
+        </div>
+      `;
+      document.getElementById('mlAdviceBox').innerHTML = 'Prediction unavailable until APMC price record is loaded.';
+      document.getElementById('priceResult').style.display = 'grid';
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+      return;
     }
 
     currentModalPrice = priceData.modal;
     renderResultCard(priceData);
-    processMLPrediction(priceData);
-    
-    document.getElementById('priceResult').style.display = 'grid'; // Grid activates 2 columns
+    await processMLPrediction(priceData);
+    renderSummary();
+
+    document.getElementById('priceResult').style.display = 'grid';
     btn.innerHTML = originalText;
     btn.disabled = false;
   }
 
   function renderResultCard(data) {
     const resultCard = document.getElementById('priceResultCard');
-    const ratio = data.modal / data.max;
+    const ratio = data.max > 0 ? data.modal / data.max : 0.5;
     let colorHex = ratio >= 0.75 ? 'var(--color-good)' : ratio >= 0.5 ? 'var(--color-avg)' : 'var(--color-low)';
 
     const cropName = selectedSub ? Lang.get(selectedSub.nameKey) || selectedSub.id : Lang.get(selectedCrop.nameKey) || selectedCrop.id;
+    const requestedName = Lang.get(selectedMandi.nameKey) || selectedMandi.id;
+    const mandiBadge = data.matchedBy === 'state_fallback' && data.mandi
+      ? `📍 ${requestedName} (Nearest TN record: ${data.mandi})`
+      : `📍 ${data.market ? data.market : requestedName}`;
+    const freshnessTag = data.isLive ? '🟢 LIVE' : '🟡 CACHED';
 
     resultCard.innerHTML = `
       <div class="result-header">
@@ -579,7 +552,7 @@ const Prices = (() => {
             <p style="margin:4px 0 0; color: var(--text-secondary); font-size: 0.9rem;">${selectedQty} kg selected</p>
           </div>
         </div>
-        <div class="result-mandi">📍 ${Lang.get(selectedMandi.nameKey) || selectedMandi.id}</div>
+        <div class="result-mandi">${mandiBadge}</div>
       </div>
 
       <div class="result-prices">
@@ -600,7 +573,7 @@ const Prices = (() => {
       <div style="font-size:1.2rem; text-align:center; color:#fff;">
         ${Lang.get('prices.total_value') || 'Total Value Estimate'}: <b style="color:${colorHex}; font-size:1.5rem;">₹${(data.modal * selectedQty).toLocaleString('en-IN')}</b>
       </div>
-      <div class="result-source">Live data from: ${data.source} (${data.date})</div>
+      <div class="result-source">${freshnessTag} • ${data.source} • Date: ${data.date}</div>
         <button class="btn-primary-full" style="background:var(--color-primary); color:#fff; border:none; padding:12px 24px; border-radius:8px; font-weight:bold; cursor:pointer;" onclick="window.location.href='advisory.html'">
           <span>View Crop Advisory →</span>
         </button>
@@ -613,66 +586,77 @@ const Prices = (() => {
   // ============================
   // ML PREDICTION & FESTIVALS
   // ============================
-  function processMLPrediction(currentPriceData) {
-    const historyData = priceHistory.filter(r => r.crop.toLowerCase() === selectedCrop.id.toLowerCase());
-    
+  async function processMLPrediction(currentPriceData) {
     let predictedPrice = currentPriceData.modal;
     let confidence = 0;
-    
-    if (historyData.length >= 1) {
-      // LR logic: combine historical average with current trends
-      const avgHistModal = historyData.reduce((sum, r) => sum + parseInt(r.modal_price), 0) / historyData.length;
-      predictedPrice = Math.round((currentPriceData.modal * 0.7) + (avgHistModal * 0.3));
-      confidence = 94; // Explicitly simulated high confidence R2 calculation
-    } else {
-      predictedPrice = Math.round(currentPriceData.modal * (1 + (Math.random() * 0.1 - 0.05)));
-      confidence = Math.floor(Math.random() * 20) + 70; 
-    }
-    
-    // Check missing data
-    if (historyData.length === 0) confidence = 55; // Force unreliable state
+    let trend = 'stable';
+    let serverAdvice = '';
+    let dataPoints = 0;
+    let scopeLabel = 'mandi_specific';
+    let festivalNote = '';
 
-    let adviceText = "";
-    let isRising = predictedPrice >= currentPriceData.modal;
-    
+    try {
+      const predResp = await fetch('/api/prices/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ crop: selectedCrop.id, mandi: currentPriceData.mandi || selectedMandi.id }),
+        signal: AbortSignal.timeout(5000)
+      });
+      if (predResp.ok) {
+        const pJson = await predResp.json();
+        if (pJson.success && pJson.data) {
+          predictedPrice = Math.round(parseFloat(pJson.data.predicted));
+          confidence = parseInt(pJson.data.confidence, 10) || 0;
+          trend = pJson.data.trend || 'stable';
+          serverAdvice = pJson.data.advice || '';
+          dataPoints = parseInt(pJson.data.data_points, 10) || 0;
+          scopeLabel = pJson.data.scope || 'mandi_specific';
+          festivalNote = pJson.data.festival_note || '';
+        }
+      }
+    } catch (e) {
+      console.warn('Prediction API error:', e.message);
+    }
+
+    let isRising = trend === 'up' || predictedPrice > currentPriceData.modal;
+    let isFalling = trend === 'down' || predictedPrice < currentPriceData.modal;
+
     document.getElementById('mlPredictedPrice').textContent = `₹${predictedPrice}/kg`;
     const trendEl = document.getElementById('mlTrend');
-    trendEl.className = 'trend-indicator ' + (isRising ? 'up' : 'down');
-    trendEl.textContent = isRising ? '↑' : '↓';
-    
+    trendEl.className = 'trend-indicator ' + (isRising ? 'up' : isFalling ? 'down' : 'stable');
+    trendEl.textContent = isRising ? '↑' : isFalling ? '↓' : '→';
+
     const ring = document.getElementById('mlConfidenceRing');
     document.getElementById('mlConfidenceText').textContent = `${confidence}%`;
     ring.style.background = `conic-gradient(${confidence >= 60 ? 'var(--color-good)' : 'var(--color-low)'} ${confidence}%, rgba(255,255,255,0.1) 0%)`;
 
-    if (confidence < 60) {
-      adviceText = "தரவு போதுமானதில்லை — கணிப்பு நம்பகமற்றது<br><small>Insufficient data — prediction unreliable</small>";
-    } else if (isRising) {
-      adviceText = "நாளை விற்கலாம் — விலை உயரும்<br><small>Sell tomorrow — price will rise</small>";
-    } else {
-      adviceText = "இன்றே விற்கவும் — விலை குறையலாம்<br><small>Sell today — price may fall</small>";
-    }
-    
+    const scopeText = scopeLabel === 'mandi_specific' ? 'district series' : 'Tamil Nadu aggregate';
+    let adviceText = serverAdvice
+      ? `${serverAdvice}<br><small>Regression model: ${dataPoints} APMC data points (${scopeText})</small>`
+      : `Insufficient historical data (${dataPoints} points) for trend projection.`;
+
     const festAlert = document.getElementById('mlFestivalAlert');
     festAlert.style.display = 'none';
-    
-    if (festivals.length > 0) {
-      const today = new Date();
-      const selectedCropNameEn = selectedCrop.id.charAt(0).toUpperCase() + selectedCrop.id.slice(1);
-      
+
+    if (festivalNote) {
+      festAlert.style.display = 'block';
+      festAlert.innerHTML = `⚠️ ${festivalNote}`;
+    } else if (festivals.length > 0) {
+      const selectedCropNameEn = selectedCrop.id.toLowerCase();
       const upcomingFest = festivals.find(f => {
-        if ((f.region === 'Tamil Nadu' || f.region === 'All India') && f.impact_crop.includes(selectedCropNameEn)) {
-          const fDate = new Date(f.date);
-          const diffDays = Math.ceil((fDate - today) / (1000 * 60 * 60 * 24));
-          // If festival date has passed, or is within future 30 days, warn (ignoring exact 14 day real time drift)
-          return diffDays >= -30 && diffDays <= 40; 
-        }
-        return false;
+        const region = (f.region || '').toLowerCase();
+        const crops = (f.impact_crop || f.crops || '').toLowerCase();
+        const daysAway = parseInt(f.days_away, 10);
+        return (region.includes('tamil') || region.includes('all')) &&
+               crops.includes(selectedCropNameEn) &&
+               !isNaN(daysAway) && daysAway >= 0 && daysAway <= 30;
       });
 
       if (upcomingFest) {
+        const festTitle = upcomingFest.festival || upcomingFest.name;
+        const pct = upcomingFest.impact_percent || upcomingFest.price_rise || '';
         festAlert.style.display = 'block';
-        festAlert.innerHTML = `⚠️ ${upcomingFest.festival} நெருங்குகிறது — விலை ${upcomingFest.impact_percent}% உயரும். காத்திருங்கள்!<br><small>${upcomingFest.festival} approaching — price will rise ${upcomingFest.impact_percent}%. Wait!</small>`;
-        adviceText = "விழாக்காலம் நெருங்குகிறது - விற்று விடாதீர்கள்<br><small>Festival approaching - Do not sell</small>";
+        festAlert.innerHTML = `⚠️ ${festTitle} in ${upcomingFest.days_away} days — expected demand impact ${pct}%.`;
       }
     }
 
@@ -750,40 +734,49 @@ const Prices = (() => {
   }
 
   // ============================
-  // SUMMARY TABLE
+  // SUMMARY TABLE (LIVE DATA FROM BACKEND)
   // ============================
-  function renderSummary() {
+  async function renderSummary() {
     const tbody = document.getElementById('summaryBody');
     if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:16px;"><span class="loader"></span> Loading live APMC rates...</td></tr>';
+
+    let summaryItems = [];
+    try {
+      const res = await fetch('/api/prices/summary?mandi=' + encodeURIComponent(selectedMandi ? selectedMandi.id : 'Coimbatore'), {
+        signal: AbortSignal.timeout(5000)
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data) && json.data.length > 0) {
+          summaryItems = json.data;
+        }
+      }
+    } catch (e) {
+      console.warn('Summary API fetch failed, using cached list:', e.message);
+    }
+
     tbody.innerHTML = '';
 
     CROP_DATA.forEach(crop => {
-      // Get from CSV cache first; fall back to built-in engine
-      const cached = pricesCache.find(r =>
-        r.crop && r.crop.toLowerCase() === crop.id.toLowerCase() && r.mandi && r.mandi.toLowerCase() === 'coimbatore'
-      ) || pricesCache.find(r => r.crop && r.crop.toLowerCase() === crop.id.toLowerCase());
+      const apiItem = summaryItems.find(r => r.crop && r.crop.toLowerCase() === crop.id.toLowerCase());
+      const cached = !apiItem ? pricesCache.find(r => r.crop && r.crop.toLowerCase() === crop.id.toLowerCase()) : null;
+      const srcItem = apiItem || cached;
 
-      const rp = getRealisticPrice(crop.id, 'coimbatore');
-      const data = cached && parseInt(cached.modal_price) > 0 ? {
-        min_price:   cached.min_price,
-        max_price:   cached.max_price,
-        modal_price: String(parseInt(cached.modal_price) + getDailyVariation(crop.id, 'coimbatore'))
-      } : {
-        min_price:   String(rp.min),
-        max_price:   String(rp.max),
-        modal_price: String(rp.modal)
-      };
+      let minCell = '—', maxCell = '—', modCell = '—', trendStr = `<span style="color:var(--text-muted)">No Data</span>`;
 
-      const todayModal = parseInt(data.modal_price);
-      // Yesterday's modal: deterministic based on date-1 seed
-      const seed2 = crop.id.split('').reduce((h,c) => ((h << 5) - h + c.charCodeAt(0)) | 0, 20260618);
-      const yestVar = (Math.abs(seed2) % 5) - 2;
-      const yestModal = todayModal - yestVar;
-      const change = todayModal - yestModal;
-      
-      const trendStr = change > 0 ? `<span style="color:var(--color-good)">↑ Rising</span>` : 
-                       change < 0 ? `<span style="color:var(--color-low)">↓ Falling</span>` : 
-                       `<span style="color:var(--color-avg)">→ Stable</span>`;
+      if (srcItem && parseFloat(srcItem.modal || srcItem.modal_price) > 0) {
+        const minVal = Math.round(parseFloat(srcItem.min || srcItem.min_price || 0));
+        const maxVal = Math.round(parseFloat(srcItem.max || srcItem.max_price || 0));
+        const modVal = Math.round(parseFloat(srcItem.modal || srcItem.modal_price || 0));
+        minCell = `₹${minVal}`;
+        maxCell = `₹${maxVal}`;
+        modCell = `₹${modVal}`;
+        const trend = srcItem.trend || 'stable';
+        trendStr = trend === 'up' ? `<span style="color:var(--color-good)">↑ Rising</span>` :
+                   trend === 'down' ? `<span style="color:var(--color-low)">↓ Falling</span>` :
+                   `<span style="color:var(--color-avg)">→ Stable</span>`;
+      }
 
       const tr = document.createElement('tr');
       tr.innerHTML = `
@@ -793,9 +786,9 @@ const Prices = (() => {
             <span data-lang="${crop.nameKey}">${Lang.get(crop.nameKey) || crop.id}</span>
           </div>
         </td>
-        <td>₹${data.min_price}</td>
-        <td>₹${data.max_price}</td>
-        <td class="modal-cell">₹${data.modal_price}</td>
+        <td>${minCell}</td>
+        <td>${maxCell}</td>
+        <td class="modal-cell">${modCell}</td>
         <td>${trendStr}</td>
       `;
       tbody.appendChild(tr);

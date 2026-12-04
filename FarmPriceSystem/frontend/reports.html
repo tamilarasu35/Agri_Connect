@@ -2,117 +2,353 @@
 <html lang="ta">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AgriConnect — Reports & Data Export</title>
-  <meta name="description" content="AgriConnect Reports: view transaction history, savings summary, and export your farming data.">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriConnect — Reports &amp; Data Export</title>
+  <meta name="description" content="AgriConnect Reports: view APMC mandi price reports, transaction history, middleman savings summary, and export your farming data.">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+Tamil:wght@400;500;700&family=Yatra+One&display=swap" rel="stylesheet">
-  
-  <!-- Global & Phase 8 Specific CSS -->
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/reports.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Dashboard & Reports Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css?v=5.0">
+  <link rel="stylesheet" href="css/companion.css?v=5.0">
+  <link rel="stylesheet" href="css/reports.css?v=5.0">
 </head>
-<body class="page-reports">
+<body class="companion-body page-reports">
 
-  <!-- Shared Minimal Nav -->
-  <nav class="top-nav">
-    <div class="nav-left">
-      <button class="icon-btn" id="btnBack" onclick="window.location.href='dashboard.html'">
-        <span class="back-arrow">←</span>
-      </button>
-      <div class="logo">🌾 FarmPrice</div>
+  <!-- ========================================================================== -->
+  <!-- SECTION 1: GLOBAL HEADER & NAVIGATION (Matches dashboard.html)             -->
+  <!-- ========================================================================== -->
+  <header class="companion-header">
+    <!-- Zone 1: Logo & Branding -->
+    <div class="header-zone-branding">
+      <a href="dashboard.html" class="brand-logo-link" title="Back to Dashboard">
+        <div class="brand-logo-fallback">🌾</div>
+      </a>
+      <div class="brand-text-container">
+        <h1 class="brand-title" data-lang="companion.app_title">AgriConnect Companion</h1>
+        <span class="brand-subtitle" data-lang="companion.sub_title">பல்லடம் உழவர் கட்டளை மையம்</span>
+      </div>
     </div>
-    <div class="nav-center">
-      <span class="lang-badge" id="currentLangBadge">தமிழ்</span>
-    </div>
-    <div class="nav-right" id="navProfile">
-      <div class="avatar" id="navAvatar">மு</div>
-    </div>
-  </nav>
 
-  <!-- Page Header -->
-  <header class="rep-header">
-    <h1 data-lang="rep.page_title">அறிக்கைகள் & தரவு</h1>
-    <p data-lang="rep.page_desc">Reports & Data Export</p>
+    <!-- Zone 2: Navigation Links -->
+    <nav class="header-zone-nav" aria-label="Main Navigation">
+      <a href="dashboard.html" class="nav-link-item" data-lang="nav.dashboard">Dashboard</a>
+      <a href="prices.html" class="nav-link-item" data-lang="nav.market_prices">Market Prices</a>
+      <a href="dashboard.html#crops-section" class="nav-link-item" data-lang="nav.my_crops">My Crops</a>
+      <a href="advisory.html" class="nav-link-item" data-lang="nav.advisory">Advisory</a>
+      <a href="reports.html" class="nav-link-item active" data-lang="nav.reports">Reports</a>
+    </nav>
+
+    <!-- Zone 3: Controls & Profile -->
+    <div class="header-zone-controls">
+      <!-- Language Selector -->
+      <div class="lang-selector-group" role="group" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang-btn="tamil">தமிழ்</button>
+        <button type="button" class="lang-btn" data-lang-btn="english">English</button>
+        <button type="button" class="lang-btn" data-lang-btn="hindi">हिंदी</button>
+      </div>
+
+      <!-- Back to Dashboard quick button -->
+      <a href="dashboard.html" class="rep-back-pill" id="btnBack">
+        <span>←</span>
+        <span data-lang="nav.dashboard">Dashboard</span>
+      </a>
+
+      <!-- User Profile & Auth Control Widget -->
+      <div class="user-profile-auth-widget">
+        <div class="user-profile-card">
+          <div class="avatar-wrapper">
+            <div class="avatar-circle" id="headerAvatar">T</div>
+            <div class="online-dot" title="Online Status: Active"></div>
+          </div>
+          <div class="user-text-info">
+            <span class="user-name" id="headerName">Tamilarasu</span>
+            <span class="user-role" id="headerRole" data-lang="profile.certified_producer">Certified Producer</span>
+          </div>
+        </div>
+
+        <div class="auth-buttons-group">
+          <a href="index.html" class="auth-btn auth-btn-login" id="btnLogin" title="Login / லாக் இன்">
+            <div class="auth-btn-icon-badge login-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" y1="12" x2="3" y2="12"></line>
+              </svg>
+            </div>
+            <span class="auth-btn-text" data-lang="nav.login">Login</span>
+          </a>
+
+          <button type="button" class="auth-btn auth-btn-logout" id="btnLogout" title="Logout / வெளியேறு" onclick="if(window.Auth && Auth.logout){Auth.logout();window.location.href='index.html';}else{localStorage.clear();window.location.href='index.html';}">
+            <div class="auth-btn-icon-badge logout-badge">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+            </div>
+            <span class="auth-btn-text" data-lang="nav.logout">Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main class="rep-container">
-    
-    <!-- 4 Report Type Cards -->
-    <div class="rep-grid">
-      <div class="rep-card" data-report="price">
-        <span class="rep-icon">📊</span>
-        <strong data-lang="rep.daily_price">Daily Price Report</strong>
+  <!-- ========================================================================== -->
+  <!-- SECTION 2: LIVE TICKER STRIP (Matches dashboard.html)                      -->
+  <!-- ========================================================================== -->
+  <div class="live-ticker-strip">
+    <div class="ticker-status-badge">
+      <span class="pulse-dot"></span>
+      <span data-lang="ticker.live_updates">Live Updates</span>
+    </div>
+    <div class="ticker-scroll-container">
+      <div class="ticker-item">
+        <span class="crop-label">Tomato (நாட்டு) • Coimbatore APMC:</span>
+        <span class="price-val">₹2,240/qtl</span>
+        <span class="change-up">↑ +8.2%</span>
       </div>
-      <div class="rep-card active" data-report="transactions">
-        <span class="rep-icon">📋</span>
-        <strong data-lang="rep.my_tx">My Transactions</strong>
+      <div class="ticker-item">
+        <span class="crop-label">Samba Rice (சம்பா) • Chennai APMC:</span>
+        <span class="price-val">₹3,840/qtl</span>
+        <span class="change-down">↓ -2.1%</span>
       </div>
-      <div class="rep-card" data-report="savings">
-        <span class="rep-icon">💰</span>
-        <strong data-lang="rep.savings">Savings Report</strong>
+      <div class="ticker-item">
+        <span class="crop-label">Shallots (சின்ன வெங்காயம்) • Salem APMC:</span>
+        <span class="price-val">₹1,320/qtl</span>
+        <span class="change-up">↑ +5.8%</span>
       </div>
-      <div class="rep-card" data-report="export">
-        <span class="rep-icon">📁</span>
-        <strong data-lang="rep.export_all">Export All Data</strong>
+      <div class="ticker-item">
+        <span class="crop-label">Turmeric (மஞ்சள்) • Erode APMC:</span>
+        <span class="price-val">₹8,500/qtl</span>
+        <span class="change-up">↑ +6.4%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="crop-label">Tomato (நாட்டு) • Coimbatore APMC:</span>
+        <span class="price-val">₹2,240/qtl</span>
+        <span class="change-up">↑ +8.2%</span>
+      </div>
+      <div class="ticker-item">
+        <span class="crop-label">Samba Rice (சம்பா) • Chennai APMC:</span>
+        <span class="price-val">₹3,840/qtl</span>
+        <span class="change-down">↓ -2.1%</span>
       </div>
     </div>
+  </div>
+
+  <!-- ========================================================================== -->
+  <!-- SECTION 3: MAIN REPORTS WORKSPACE                                          -->
+  <!-- ========================================================================== -->
+  <main class="rep-workspace">
+
+    <!-- Emerald Hero Banner (Matches dashboard greeting-weather-card) -->
+    <section class="rep-hero-card">
+      <div class="rep-hero-left">
+        <div class="rep-hero-kicker">
+          <span class="pulse-dot"></span>
+          <span>APMC e-NAM LEDGER &amp; EXPORT CENTER</span>
+        </div>
+        <h2 class="rep-hero-title" data-lang="rep.page_title">அறிக்கைகள் &amp; தரவு ஏற்றுமதி</h2>
+        <p class="rep-hero-desc" data-lang="rep.page_desc">சந்தை விலைகள், பரிவர்த்தனை வரலாறு &amp; சேமிப்பு அறிக்கைகளைப் பதிவிறக்கவும்</p>
+        <div class="rep-hero-meta">
+          <span id="repFarmerBadge">👨‍🌾 Tamilarasu • Tamil Nadu APMC</span>
+          <span id="repDateBadge">📅 March 2026</span>
+        </div>
+      </div>
+
+      <div class="rep-hero-stats">
+        <div class="rep-hero-stat">
+          <span class="rep-stat-label">Total Direct Earned</span>
+          <strong class="rep-stat-val" id="heroTotalEarned">₹12,700</strong>
+        </div>
+        <div class="rep-hero-stat highlight">
+          <span class="rep-stat-label">Middleman Savings</span>
+          <strong class="rep-stat-val" id="heroTotalSaved">₹6,800 (+53%)</strong>
+        </div>
+        <div class="rep-hero-stat">
+          <span class="rep-stat-label">Mandi Records</span>
+          <strong class="rep-stat-val" id="heroRecordCount">6 Mandis</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Tactile Report Selector Cards -->
+    <section class="rep-grid" aria-label="Report Categories">
+      <button type="button" class="rep-card" data-report="price">
+        <div class="rep-icon-circle">📊</div>
+        <div class="rep-card-text">
+          <strong data-lang="rep.daily_price">Daily Price Report</strong>
+          <span data-lang="rep.daily_price_sub">APMC mandi rate sheet</span>
+        </div>
+      </button>
+
+      <button type="button" class="rep-card active" data-report="transactions">
+        <div class="rep-icon-circle">📋</div>
+        <div class="rep-card-text">
+          <strong data-lang="rep.my_tx">My Transactions</strong>
+          <span data-lang="rep.my_tx_sub">Sales &amp; order ledger</span>
+        </div>
+      </button>
+
+      <button type="button" class="rep-card" data-report="savings">
+        <div class="rep-icon-circle">💰</div>
+        <div class="rep-card-text">
+          <strong data-lang="rep.savings">Savings Report</strong>
+          <span data-lang="rep.savings_sub">Direct APMC vs middleman</span>
+        </div>
+      </button>
+
+      <button type="button" class="rep-card" data-report="export">
+        <div class="rep-icon-circle">📁</div>
+        <div class="rep-card-text">
+          <strong data-lang="rep.export_all">Export All Data</strong>
+          <span data-lang="rep.export_all_sub">Full CSV database export</span>
+        </div>
+      </button>
+    </section>
 
     <!-- Active Report Render Container -->
-    <div class="report-viewer" id="reportViewer">
-      <!-- Default active (My Transactions) -->
+    <section class="report-viewer" id="reportViewer" aria-live="polite">
+      <div class="rep-viewer-header">
+        <div>
+          <span class="rep-viewer-badge" id="viewerBadge">OFFICIAL REPORT PREVIEW</span>
+          <h3 class="rep-viewer-title" id="viewerTitle">My Transaction History</h3>
+          <p class="rep-viewer-subtitle" id="viewerSubtitle">Verified direct APMC &amp; e-NAM ledger</p>
+        </div>
+        <div class="rep-viewer-status" id="viewerSourceTag">
+          <span class="status-dot"></span>
+          <span>Ready to Print / Export</span>
+        </div>
+      </div>
+
+      <!-- Structured High-Contrast Report Body -->
       <div id="txReportContainer" class="rep-print-area">
-════════════════════════════════════════
-   MY TRANSACTION HISTORY
-   Farmer: Murugan | Palladam, Coimbatore
-   Period: March 2026
-════════════════════════════════════════
-TXN-ID       Crop        Qty    Price   Total    Status
-──────────────────────────────────────────────────────
-TXN-8841     Tomato      200kg  ₹18/kg  ₹3,600   ✅ Done
-TXN-9102     Onion       50kg   ₹12/kg  ₹600     ⏳ Pending
-TXN-9388     Turmeric    100kg  ₹85/kg  ₹8,500   ● Active
-──────────────────────────────────────────────────────
-TOTAL EARNED:  ₹12,700
-════════════════════════════════════════
+        <!-- Dynamically rendered by reports.js -->
       </div>
 
-      <!-- Action buttons -->
-      <div class="rep-actions mt-20 gap-10">
-        <button class="btn-outline" id="btnPrintRep" data-lang="rep.btn_print">🖨️ Print</button>
-        <button class="btn-outline" id="btnDltxt" data-lang="rep.btn_dl_txt">💾 Download .txt</button>
-        <button class="btn-primary" id="btnDlcsv" data-lang="rep.btn_dl_csv">📊 Download .csv</button>
+      <!-- Action Feedback Toast -->
+      <div class="rep-toast" id="repToast" style="display:none;"></div>
+
+      <!-- Action Buttons -->
+      <div class="rep-actions">
+        <button type="button" class="rep-btn rep-btn-secondary" id="btnPrintRep" data-lang="rep.btn_print">🖨️ Print</button>
+        <button type="button" class="rep-btn rep-btn-secondary" id="btnDltxt" data-lang="rep.btn_dl_txt">💾 Download .txt</button>
+        <button type="button" class="rep-btn rep-btn-primary" id="btnDlcsv" data-lang="rep.btn_dl_csv">📊 Download .csv</button>
       </div>
-    </div>
+    </section>
 
-    <!-- Export View (Hidden initially) -->
-    <div id="exportView" style="display:none;" class="export-view-container">
-      <h3 data-lang="rep.export_title">Download Database (CSV)</h3>
-      <p style="color:var(--text-secondary); margin-bottom: 20px;" data-lang="rep.export_note">
-        இந்த தரவு கிராம பஞ்சாயத்து அல்லது NGO-க்கு கொடுக்கலாம் (This data can be provided to gram panchayat or NGO for record keeping)
-      </p>
+    <!-- Export All Data View (Shown when Export card selected) -->
+    <section id="exportView" style="display:none;" class="export-view-container">
+      <div class="rep-viewer-header">
+        <div>
+          <span class="rep-viewer-badge">OPEN RECORD EXPORT</span>
+          <h3 class="rep-viewer-title" data-lang="rep.export_title">Download Database (CSV)</h3>
+          <p class="rep-viewer-subtitle" data-lang="rep.export_note">
+            This data can be provided to your Gram Panchayat, FPO, or NGO for official record keeping.
+          </p>
+        </div>
+      </div>
 
-      <button class="btn-outline w-100 mb-10" style="text-align:left; justify-content:flex-start;">
-        <span style="font-size:1.5rem; margin-right:15px;">📥</span> Download farmers.csv
-      </button>
-      <button class="btn-outline w-100 mb-10" style="text-align:left; justify-content:flex-start;">
-        <span style="font-size:1.5rem; margin-right:15px;">📥</span> Download orders.csv
-      </button>
-      <button class="btn-outline w-100 mb-10" style="text-align:left; justify-content:flex-start;">
-        <span style="font-size:1.5rem; margin-right:15px;">📥</span> Download prices_cache.csv
-      </button>
-      <button class="btn-outline w-100 mb-10" style="text-align:left; justify-content:flex-start;">
-        <span style="font-size:1.5rem; margin-right:15px;">📥</span> Download price_history.csv
-      </button>
-    </div>
+      <div class="export-cards-grid">
+        <div class="export-file-card">
+          <div class="export-file-head">
+            <span class="export-file-icon">👨‍🌾</span>
+            <div>
+              <strong>farmers.csv</strong>
+              <span>Registered producer profiles &amp; crops</span>
+            </div>
+          </div>
+          <button type="button" class="rep-btn rep-btn-secondary export-dl-btn" data-export-file="farmers.csv">
+            📥 Download farmers.csv
+          </button>
+        </div>
+
+        <div class="export-file-card">
+          <div class="export-file-head">
+            <span class="export-file-icon">📦</span>
+            <div>
+              <strong>orders.csv</strong>
+              <span>Direct trade orders &amp; settlement status</span>
+            </div>
+          </div>
+          <button type="button" class="rep-btn rep-btn-secondary export-dl-btn" data-export-file="orders.csv">
+            📥 Download orders.csv
+          </button>
+        </div>
+
+        <div class="export-file-card">
+          <div class="export-file-head">
+            <span class="export-file-icon">🌾</span>
+            <div>
+              <strong>prices_cache.csv</strong>
+              <span>Live APMC mandi min, max &amp; modal rates</span>
+            </div>
+          </div>
+          <button type="button" class="rep-btn rep-btn-secondary export-dl-btn" data-export-file="prices_cache.csv">
+            📥 Download prices_cache.csv
+          </button>
+        </div>
+
+        <div class="export-file-card">
+          <div class="export-file-head">
+            <span class="export-file-icon">📈</span>
+            <div>
+              <strong>price_history.csv</strong>
+              <span>Historical APMC trend &amp; prediction series</span>
+            </div>
+          </div>
+          <button type="button" class="rep-btn rep-btn-secondary export-dl-btn" data-export-file="price_history.csv">
+            📥 Download price_history.csv
+          </button>
+        </div>
+      </div>
+
+      <div class="rep-toast" id="exportToast" style="display:none;"></div>
+    </section>
 
   </main>
 
-  <script src="js/lang.js"></script>
-  <script src="js/auth.js"></script>
+  <!-- ========================================================================== -->
+  <!-- SECTION 4: FOOTER (Matches dashboard.html)                                 -->
+  <!-- ========================================================================== -->
+  <footer class="companion-footer">
+    <div class="footer-columns-grid">
+      <div class="footer-col">
+        <h4 class="footer-col-title">🌾 AgriConnect Companion</h4>
+        <p>Dignified fair commerce empowering Tamil Nadu and Indian agriculturists with zero intermediaries and APMC certified spot rates.</p>
+        <div>📞 Toll-Free Support: 1800-425-7890</div>
+        <div style="font-size:11px; opacity:0.8;">(Tamil / English / Hindi - 24/7 Field Support)</div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">🛡️ Official Mandi Settlement</h4>
+        <p>All transactions are secured via smart mandi escrow. Payout release occurs instantly upon verified electronic weighbridge OTP confirmation.</p>
+        <div style="font-size:11px; color:#4ade80;">RBI Regulated Escrow License #TN-PLM-2024-882</div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">🌱 Farmer Producer Ecosystem</h4>
+        <p>Integrated with e-NAM spot rates, NABARD-registered FPOs, and state agricultural university crop advisories.</p>
+        <div style="font-size:11px; color:#cbd5e1;">Regulated Mandi License: #TN-PLM-2024-882</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-row">
+      <div data-lang="footer.rights">© 2026 AgriConnect. Empowering Tamil Nadu Farmers. All rights reserved.</div>
+      <div class="footer-links-group">
+        <a href="trust.html">Privacy Policy</a>
+        <a href="trust.html">Terms of Service</a>
+        <a href="advisory.html">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/lang.js?v=5.0"></script>
+  <script src="js/auth.js?v=5.0"></script>
   <script>
     // Route guard — redirect to login if no valid session
     (function() {
@@ -123,6 +359,6 @@ TOTAL EARNED:  ₹12,700
       }
     })();
   </script>
-  <script src="js/reports.js"></script>
+  <script src="js/reports.js?v=5.0"></script>
 </body>
 </html>

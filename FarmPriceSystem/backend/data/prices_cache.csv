@@ -1,127 +1,120 @@
-crop,mandi,min_price,max_price,modal_price,date
-Tomato,Coimbatore,12,23,16,2026-03-20
-Tomato,Salem,11,22,16,2026-03-20
-Tomato,Madurai,15,23,18,2026-03-20
-Tomato,Chennai,12,21,17,2026-03-20
-Tomato,Trichy,16,25,19,2026-03-20
-Tomato,Dindigul,13,25,17,2026-03-20
-Tomato,Erode,15,23,19,2026-03-20
-Onion,Coimbatore,9,19,14,2026-03-20
-Onion,Salem,8,21,14,2026-03-20
-Onion,Madurai,10,19,15,2026-03-20
-Onion,Chennai,7,18,13,2026-03-20
-Onion,Trichy,9,18,13,2026-03-20
-Onion,Dindigul,8,19,14,2026-03-20
-Onion,Erode,7,18,13,2026-03-20
-Rice,Coimbatore,27,36,30,2026-03-20
-Rice,Salem,28,35,31,2026-03-20
-Rice,Madurai,27,37,30,2026-03-20
-Rice,Chennai,26,37,32,2026-03-20
-Rice,Trichy,28,39,34,2026-03-20
-Rice,Dindigul,26,38,30,2026-03-20
-Rice,Erode,23,35,29,2026-03-20
-Wheat,Coimbatore,17,30,23,2026-03-20
-Wheat,Salem,24,33,28,2026-03-20
-Wheat,Madurai,21,32,27,2026-03-20
-Wheat,Chennai,19,33,25,2026-03-20
-Wheat,Trichy,21,31,24,2026-03-20
-Wheat,Dindigul,19,31,24,2026-03-20
-Wheat,Erode,17,30,23,2026-03-20
-Sugarcane,Coimbatore,30,38,34,2026-03-20
-Sugarcane,Salem,30,40,34,2026-03-20
-Sugarcane,Madurai,34,41,37,2026-03-20
-Sugarcane,Chennai,32,42,35,2026-03-20
-Sugarcane,Trichy,29,38,32,2026-03-20
-Sugarcane,Dindigul,28,37,31,2026-03-20
-Sugarcane,Erode,31,43,37,2026-03-20
-Cotton,Coimbatore,55,65,61,2026-03-20
-Cotton,Salem,50,60,55,2026-03-20
-Cotton,Madurai,55,66,59,2026-03-20
-Cotton,Chennai,59,70,63,2026-03-20
-Cotton,Trichy,52,60,55,2026-03-20
-Cotton,Dindigul,55,66,59,2026-03-20
-Cotton,Erode,59,71,65,2026-03-20
-Banana,Coimbatore,16,24,19,2026-03-20
-Banana,Salem,15,24,18,2026-03-20
-Banana,Madurai,15,26,20,2026-03-20
-Banana,Chennai,15,25,20,2026-03-20
-Banana,Trichy,12,23,18,2026-03-20
-Banana,Dindigul,14,24,18,2026-03-20
-Banana,Erode,14,24,18,2026-03-20
-Mango,Coimbatore,45,57,50,2026-03-20
-Mango,Salem,48,60,54,2026-03-20
-Mango,Madurai,44,56,48,2026-03-20
-Mango,Chennai,48,59,53,2026-03-20
-Mango,Trichy,44,53,48,2026-03-20
-Mango,Dindigul,50,58,54,2026-03-20
-Mango,Erode,49,59,53,2026-03-20
-Potato,Coimbatore,13,24,19,2026-03-20
-Potato,Salem,15,22,18,2026-03-20
-Potato,Madurai,16,25,19,2026-03-20
-Potato,Chennai,14,23,18,2026-03-20
-Potato,Trichy,14,24,18,2026-03-20
-Potato,Dindigul,11,23,16,2026-03-20
-Potato,Erode,13,24,16,2026-03-20
-Chilli,Coimbatore,40,49,43,2026-03-20
-Chilli,Salem,37,50,43,2026-03-20
-Chilli,Madurai,41,52,47,2026-03-20
-Chilli,Chennai,40,53,45,2026-03-20
-Chilli,Trichy,37,47,40,2026-03-20
-Chilli,Dindigul,38,47,43,2026-03-20
-Chilli,Erode,41,48,44,2026-03-20
-Groundnut,Coimbatore,45,55,50,2026-03-20
-Groundnut,Salem,46,56,51,2026-03-20
-Groundnut,Madurai,52,64,57,2026-03-20
-Groundnut,Chennai,53,66,59,2026-03-20
-Groundnut,Trichy,51,59,55,2026-03-20
-Groundnut,Dindigul,44,56,49,2026-03-20
-Groundnut,Erode,54,62,58,2026-03-20
-Coconut,Coimbatore,9,21,15,2026-03-20
-Coconut,Salem,11,20,14,2026-03-20
-Coconut,Madurai,10,22,15,2026-03-20
-Coconut,Chennai,9,21,13,2026-03-20
-Coconut,Trichy,10,21,14,2026-03-20
-Coconut,Dindigul,8,18,14,2026-03-20
-Coconut,Erode,10,19,13,2026-03-20
-Turmeric,Coimbatore,93,101,97,2026-03-20
-Turmeric,Salem,88,99,94,2026-03-20
-Turmeric,Madurai,79,87,82,2026-03-20
-Turmeric,Chennai,82,95,87,2026-03-20
-Turmeric,Trichy,82,90,85,2026-03-20
-Turmeric,Dindigul,83,94,88,2026-03-20
-Turmeric,Erode,90,98,93,2026-03-20
-Maize,Coimbatore,19,32,24,2026-03-20
-Maize,Salem,16,29,21,2026-03-20
-Maize,Madurai,18,28,22,2026-03-20
-Maize,Chennai,16,26,22,2026-03-20
-Maize,Trichy,19,31,23,2026-03-20
-Maize,Dindigul,18,28,22,2026-03-20
-Maize,Erode,16,30,22,2026-03-20
-Carrot,Coimbatore,22,30,26,2026-03-20
-Carrot,Salem,17,30,23,2026-03-20
-Carrot,Madurai,18,28,24,2026-03-20
-Carrot,Chennai,20,27,23,2026-03-20
-Carrot,Trichy,18,29,23,2026-03-20
-Carrot,Dindigul,18,28,24,2026-03-20
-Carrot,Erode,17,28,23,2026-03-20
-Beetroot,Coimbatore,15,24,20,2026-03-20
-Beetroot,Salem,13,27,19,2026-03-20
-Beetroot,Madurai,13,26,18,2026-03-20
-Beetroot,Chennai,17,24,20,2026-03-20
-Beetroot,Trichy,16,24,19,2026-03-20
-Beetroot,Dindigul,18,26,21,2026-03-20
-Beetroot,Erode,16,26,21,2026-03-20
-Radish,Coimbatore,6,18,12,2026-03-20
-Radish,Salem,7,17,11,2026-03-20
-Radish,Madurai,10,17,13,2026-03-20
-Radish,Chennai,7,16,12,2026-03-20
-Radish,Trichy,8,18,11,2026-03-20
-Radish,Dindigul,5,15,10,2026-03-20
-Radish,Erode,6,17,11,2026-03-20
-Cabbage,Coimbatore,9,19,14,2026-03-20
-Cabbage,Salem,13,24,16,2026-03-20
-Cabbage,Madurai,10,19,14,2026-03-20
-Cabbage,Chennai,12,20,16,2026-03-20
-Cabbage,Trichy,9,23,15,2026-03-20
-Cabbage,Dindigul,12,21,15,2026-03-20
-Cabbage,Erode,10,22,14,2026-03-20
+crop,mandi,min_price,max_price,modal_price,date,district,market
+Tomato,Ariyalur,30,36,33,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
+Onion,Erode,55,60,58,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
+Rice,Thiruvannamalai,33,36,34,23/09/2026,Thiruvannamalai,Arani APMC
+Wheat,Coimbatore,23,31,27,2026-03-17,Coimbatore,Coimbatore APMC
+Wheat,Salem,24,33,28,2026-03-20,Salem,Salem APMC
+Wheat,Madurai,21,32,27,2026-03-20,Madurai,Madurai APMC
+Wheat,Chennai,19,33,25,2026-03-20,Chennai,Chennai APMC
+Wheat,Trichy,21,31,24,2026-03-20,Trichy,Trichy APMC
+Wheat,Dindigul,19,31,24,2026-03-20,Dindigul,Dindigul APMC
+Wheat,Erode,17,30,23,2026-03-20,Erode,Erode APMC
+Sugarcane,Coimbatore,28,38,33,2026-03-17,Coimbatore,Coimbatore APMC
+Sugarcane,Salem,30,40,34,2026-03-20,Salem,Salem APMC
+Sugarcane,Madurai,34,41,37,2026-03-20,Madurai,Madurai APMC
+Sugarcane,Chennai,32,42,35,2026-03-20,Chennai,Chennai APMC
+Sugarcane,Trichy,29,38,32,2026-03-20,Trichy,Trichy APMC
+Sugarcane,Dindigul,28,37,31,2026-03-20,Dindigul,Dindigul APMC
+Sugarcane,Erode,31,43,37,2026-03-20,Erode,Erode APMC
+Cotton,Coimbatore,55,65,61,2026-03-20,Coimbatore,Coimbatore APMC
+Cotton,Salem,50,60,55,2026-03-20,Salem,Salem APMC
+Cotton,Madurai,55,66,59,2026-03-20,Madurai,Madurai APMC
+Cotton,Chennai,59,70,63,2026-03-20,Chennai,Chennai APMC
+Cotton,Trichy,52,60,55,2026-03-20,Trichy,Trichy APMC
+Cotton,Dindigul,55,66,59,2026-03-20,Dindigul,Dindigul APMC
+Cotton,Erode,56,72,63,2026-03-17,Erode,Erode APMC
+Banana,Coimbatore,50,60,55,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Mango,Coimbatore,43,62,52,2026-03-17,Coimbatore,Coimbatore APMC
+Mango,Salem,48,60,54,2026-03-20,Salem,Salem APMC
+Mango,Madurai,44,56,48,2026-03-20,Madurai,Madurai APMC
+Mango,Chennai,48,59,53,2026-03-20,Chennai,Chennai APMC
+Mango,Trichy,44,53,48,2026-03-20,Trichy,Trichy APMC
+Mango,Dindigul,50,58,54,2026-03-20,Dindigul,Dindigul APMC
+Mango,Erode,49,59,53,2026-03-20,Erode,Erode APMC
+Potato,Dindigul,50,60,55,23/09/2026,Dindigul,Kodaikkanal(Uzhavar Sandhai)
+Chilli,Cuddalore,50,50,50,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
+Groundnut,Coimbatore,48,65,55,2026-03-17,Coimbatore,Coimbatore APMC
+Groundnut,Salem,46,56,51,2026-03-20,Salem,Salem APMC
+Groundnut,Madurai,52,64,57,2026-03-20,Madurai,Madurai APMC
+Groundnut,Chennai,53,66,59,2026-03-20,Chennai,Chennai APMC
+Groundnut,Trichy,51,59,55,2026-03-20,Trichy,Trichy APMC
+Groundnut,Dindigul,44,56,49,2026-03-20,Dindigul,Dindigul APMC
+Groundnut,Erode,54,62,58,2026-03-20,Erode,Erode APMC
+Coconut,Thiruchirappalli,40,50,45,28/11/2026,Thiruchirappalli,Thuraiyur RM
+Turmeric,Coimbatore,93,101,97,2026-03-20,Coimbatore,Coimbatore APMC
+Turmeric,Salem,88,99,94,2026-03-20,Salem,Salem APMC
+Turmeric,Madurai,79,87,82,2026-03-20,Madurai,Madurai APMC
+Turmeric,Chennai,82,95,87,2026-03-20,Chennai,Chennai APMC
+Turmeric,Trichy,82,90,85,2026-03-20,Trichy,Trichy APMC
+Turmeric,Dindigul,83,94,88,2026-03-20,Dindigul,Dindigul APMC
+Turmeric,Erode,82,108,92,2026-03-17,Erode,Erode APMC
+Maize,Coimbatore,19,27,23,2026-03-17,Coimbatore,Coimbatore APMC
+Maize,Salem,16,29,21,2026-03-20,Salem,Salem APMC
+Maize,Madurai,18,28,22,2026-03-20,Madurai,Madurai APMC
+Maize,Chennai,16,26,22,2026-03-20,Chennai,Chennai APMC
+Maize,Trichy,19,31,23,2026-03-20,Trichy,Trichy APMC
+Maize,Dindigul,18,28,22,2026-03-20,Dindigul,Dindigul APMC
+Maize,Erode,16,30,22,2026-03-20,Erode,Erode APMC
+Carrot,Coimbatore,30,40,35,28/11/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
+Beetroot,Coimbatore,15,24,20,2026-03-20,Coimbatore,Coimbatore APMC
+Beetroot,Salem,13,27,19,2026-03-20,Salem,Salem APMC
+Beetroot,Madurai,13,26,18,2026-03-20,Madurai,Madurai APMC
+Beetroot,Chennai,17,24,20,2026-03-20,Chennai,Chennai APMC
+Beetroot,Trichy,16,24,19,2026-03-20,Trichy,Trichy APMC
+Beetroot,Dindigul,18,26,21,2026-03-20,Dindigul,Dindigul APMC
+Beetroot,Erode,16,26,21,2026-03-20,Erode,Erode APMC
+Radish,Coimbatore,6,18,12,2026-03-20,Coimbatore,Coimbatore APMC
+Radish,Salem,7,17,11,2026-03-20,Salem,Salem APMC
+Radish,Madurai,10,17,13,2026-03-20,Madurai,Madurai APMC
+Radish,Chennai,7,16,12,2026-03-20,Chennai,Chennai APMC
+Radish,Trichy,8,18,11,2026-03-20,Trichy,Trichy APMC
+Radish,Dindigul,5,15,10,2026-03-20,Dindigul,Dindigul APMC
+Radish,Erode,6,17,11,2026-03-20,Erode,Erode APMC
+Cabbage,Coimbatore,15,20,18,28/11/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
+Tomato,Coimbatore,18,22,20,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Tomato,Salem,12,20,16,2026-03-17,Salem,Salem APMC
+Onion,Coimbatore,80,90,85,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Rice,Coimbatore,27,35,31,2026-03-17,Coimbatore,Coimbatore APMC
+Banana,Madurai,19,29,23,2026-03-17,Madurai,Madurai APMC
+Potato,Salem,16,23,19,2026-03-17,Salem,Salem APMC
+Chilli,Coimbatore,38,55,45,2026-03-17,Coimbatore,Coimbatore APMC
+Coconut,Coimbatore,13,21,17,2026-03-17,Coimbatore,Coimbatore APMC
+Brinjal,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Beans,Coimbatore,60,70,65,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Ridgeguard(Tori),Coimbatore,40,50,45,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Raddish,Coimbatore,15,20,18,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Green Avare(W),Coimbatore,80,90,85,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Drumstick,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Lemon,Coimbatore,280,300,290,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Amla(Nelli Kai),Coimbatore,70,80,75,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Papaya,Erode,30,34,32,14/09/2026,Erode,Perundurai(Uzhavar Sandhai )
+Tomato,Erode,26,30,28,14/09/2026,Erode,Perundurai(Uzhavar Sandhai )
+Potato,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Coriander(Leaves),Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Amaranthus,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Cowpea(Veg),Coimbatore,30,40,35,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Mint(Pudina),Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Ginger(Green),Erode,130,140,135,23/09/2026,Erode,Perundurai(Uzhavar Sandhai )
+Bottle gourd,Erode,15,18,17,23/09/2026,Erode,Perundurai(Uzhavar Sandhai )
+Cauliflower,Erode,25,30,28,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
+Amaranthus,Erode,35,40,38,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
+Cucumbar(Kheera),Erode,30,34,32,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
+Potato,Cuddalore,40,40,40,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
+Tomato,Cuddalore,25,35,30,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
+Pumpkin,Cuddalore,20,20,20,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
+Tapioca,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Snakeguard,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Guava,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
+Coriander(Leaves),Erode,35,40,38,23/09/2026,Erode,Perundurai(Uzhavar Sandhai )
+Cluster beans,Ariyalur,35,40,38,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
+Brinjal,Ariyalur,45,50,48,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
+Cabbage,Ariyalur,25,30,28,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
+Snakeguard,Ariyalur,30,35,33,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
+Chow Chow,Ariyalur,35,40,38,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
+Ginger(Green),Thiruchirappalli,65,75,70,28/11/2026,Thiruchirappalli,Thuraiyur RM
+Carrot,Thiruchirappalli,40,45,43,28/11/2026,Thiruchirappalli,Thuraiyur RM
+Papaya,Thiruchirappalli,30,40,35,28/11/2026,Thiruchirappalli,Thuraiyur RM
+Ginger(Green),Kallakurichi,80,80,80,28/11/2026,Kallakurichi,Ulundurpet RM
+Lemon,Kallakurichi,80,80,80,28/11/2026,Kallakurichi,Ulundurpet RM
+Mint(Pudina),Kallakurichi,30,30,30,28/11/2026,Kallakurichi,Ulundurpet RM
+Bottle gourd,Kallakurichi,15,15,15,28/11/2026,Kallakurichi,Ulundurpet RM

@@ -1,9 +1,16 @@
 import com.sun.net.httpserver.*;
 import java.io.*;
 import java.net.*;
+import java.net.http.*;
 import java.nio.file.*;
 import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.*;
 
@@ -50,17 +57,57 @@ import java.util.concurrent.*;
 public class Main {
 
     // ── Server configuration ────────────────────────────────────────────────
-    static final int    PORT          = 8080;
+    static final int    PORT          = resolvePort();
     static final String FRONTEND_DIR  = "../frontend";
     static final String LANGUAGES_DIR = "../languages";
     static final String DATA_DIR      = "data";
     static final String LOGS_DIR      = "logs";
     static final long   SERVER_START  = System.currentTimeMillis();
 
-    // ── Price cache (refreshed every 60s from prices_cache.csv) ────────────
-    static volatile List<Map<String, String>> PRICE_CACHE     = new ArrayList<>();
+    static int resolvePort() {
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.trim().isEmpty()) {
+            try { return Integer.parseInt(envPort.trim()); } catch (NumberFormatException ignored) {}
+        }
+        return 8080;
+    }
+
+    // ── Price cache (refreshed from live gov feed or prices_cache.csv) ──────
+    static volatile List<Map<String, String>> PRICE_CACHE      = new ArrayList<>();
     static volatile long                      PRICE_CACHE_TIME = 0;
-    static final long                         PRICE_CACHE_TTL  = 60_000L;
+    static final long                         PRICE_CACHE_TTL  = 5L * 60 * 1000L; // 5-min in-memory read cache
+
+    // ── Official Government Data API configuration (Secured on Backend) ──────
+    static final String DEFAULT_GOV_API_KEY   = "579b464db66ec23bdd000001cdd3946e44ce4aad7209ff7b23ac571b";
+    static final String DATA_GOV_API_KEY      = resolveGovApiKey();
+    static final String DATA_GOV_RESOURCE_ID  = "9ef84268-d588-465a-a308-a864a43d0070";
+    static volatile long LAST_GOV_FETCH_TIME  = 0;
+    static volatile long LAST_GOV_ATTEMPT_TIME = 0;
+    static volatile int  LAST_GOV_STATUS      = 0;
+    static volatile String LAST_GOV_SYNC_AT   = "Not yet synced";
+    static volatile int  LAST_GOV_RECORD_COUNT = 0;
+    static final long    GOV_FETCH_CACHE_TTL  = 6L * 60 * 60 * 1000L;  // 6-hour live sync window (4x/day)
+    static final long    GOV_RETRY_COOLDOWN_MS = 15L * 60 * 1000L;     // 15-min backoff on 429/network error
+
+    // ── Open-Meteo Weather cache (10-min TTL per rounded coordinate) ───────
+    static final Map<String, String> WEATHER_CACHE_JSON = new ConcurrentHashMap<>();
+    static final Map<String, Long>   WEATHER_CACHE_TIME = new ConcurrentHashMap<>();
+    static final long                WEATHER_CACHE_TTL  = 10L * 60 * 1000L;
+
+    static String resolveGovApiKey() {
+        String env = System.getenv("DATA_GOV_API_KEY");
+        if (env != null && !env.trim().isEmpty()) return env.trim();
+        File cfg = new File("config.properties");
+        if (cfg.exists()) {
+            try (FileInputStream fis = new FileInputStream(cfg)) {
+                Properties props = new Properties();
+                props.load(fis);
+                String k = props.getProperty("DATA_GOV_API_KEY");
+                if (k != null && !k.trim().isEmpty()) return k.trim();
+            } catch (Exception ignored) {}
+        }
+        return DEFAULT_GOV_API_KEY;
+    }
 
     // ── In-memory OTP store: orderId → {otpString, expiresAtMs} ───────────
     static final Map<String, String> OTP_VALUES  = new ConcurrentHashMap<>();
@@ -96,7 +143,11 @@ public class Main {
         // ── Prices ────────────────────────────────────────────────────────
         server.createContext("/api/prices/summary",          new PricesSummaryHandler());
         server.createContext("/api/prices/predict",          new PricesPredictHandler());
+        server.createContext("/api/prices/status",           new PricesStatusHandler());
         server.createContext("/api/prices",                  new PricesHandler());
+
+        // ── Real-Time Weather (Open-Meteo API) ────────────────────────────
+        server.createContext("/api/weather",                 new WeatherHandler());
 
         // ── Orders ────────────────────────────────────────────────────────
         server.createContext("/api/orders/update",           new UpdateOrderHandler());
@@ -127,18 +178,16 @@ public class Main {
         server.createContext("/",                            new StaticFileHandler());
 
         // ── Background maintenance ────────────────────────────────────────
-        // Runs every 60s: clean expired sessions, refresh price cache
+        // Runs every 5 min: clean expired sessions/OTPs, check daily/6h gov sync window
         new Timer("maintenance", true).scheduleAtFixedRate(new TimerTask() {
             @Override public void run() {
                 Auth.cleanExpiredSessions();
-                // Clean expired OTPs
                 long now = System.currentTimeMillis();
                 OTP_EXPIRY.entrySet().removeIf(e -> now > e.getValue());
                 OTP_VALUES.keySet().removeIf(k -> !OTP_EXPIRY.containsKey(k));
-                // Refresh price cache
-                try { refreshPriceCache(); } catch (Exception ignored) {}
+                try { getOrRefreshPriceCache(); } catch (Exception ignored) {}
             }
-        }, 60_000L, 60_000L);
+        }, 300_000L, 300_000L);
 
         server.start();
         Logger.info("SERVER", "AgriConnect started on http://localhost:" + PORT);
@@ -214,13 +263,21 @@ public class Main {
             applyCORS(ex);
             if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
             long uptimeSec = (System.currentTimeMillis() - SERVER_START) / 1000;
+            boolean govLive = (LAST_GOV_STATUS == 200) && (System.currentTimeMillis() - LAST_GOV_FETCH_TIME < 24L * 3600 * 1000);
             try {
                 int farmers = new CsvStore(DATA_DIR + "/farmers.csv").count();
                 int orders  = new CsvStore(DATA_DIR + "/orders.csv").count();
                 String data = "{\"status\":\"ok\",\"uptime_sec\":" + uptimeSec
                             + ",\"farmers\":" + farmers
                             + ",\"orders\":"  + orders
-                            + ",\"version\":\"2.0.0\""
+                            + ",\"gov_api\":{\"status\":" + LAST_GOV_STATUS
+                            + ",\"is_live\":" + govLive
+                            + ",\"last_sync\":" + ApiResponse.str(LAST_GOV_SYNC_AT)
+                            + ",\"records_synced\":" + LAST_GOV_RECORD_COUNT
+                            + ",\"using_custom_key\":" + (!DEFAULT_GOV_API_KEY.equals(DATA_GOV_API_KEY))
+                            + "}"
+                            + ",\"weather_api\":{\"provider\":\"Open-Meteo\",\"https\":true}"
+                            + ",\"version\":\"2.1.0\""
                             + ",\"timestamp\":" + ApiResponse.str(now()) + "}";
                 sendJSON(ex, 200, ApiResponse.ok(data, "Server is healthy"));
             } catch (Exception e) {
@@ -466,7 +523,7 @@ public class Main {
     }
 
     // ───────────────────────────────────────────────────────────────────────
-    // GET /api/prices — Query price for a specific crop + mandi + quantity
+    // GET /api/prices — Query price for a specific crop + mandi/district + qty
     // ───────────────────────────────────────────────────────────────────────
     static class PricesHandler implements HttpHandler {
         @Override
@@ -477,54 +534,128 @@ public class Main {
 
             long t0 = System.currentTimeMillis();
             Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
-            String crop  = q.getOrDefault("crop",  "").trim();
-            String mandi = q.getOrDefault("mandi", "").trim();
-            String qtyStr= q.getOrDefault("qty",   "1").trim();
+            String crop     = Validator.sanitize(q.getOrDefault("crop",     "")).trim();
+            String mandi    = Validator.sanitize(q.getOrDefault("mandi",    "")).trim();
+            String district = Validator.sanitize(q.getOrDefault("district", "")).trim();
+            String qtyStr   = q.getOrDefault("qty", "1").trim();
 
-            if (crop.isEmpty() || mandi.isEmpty()) {
-                sendJSON(ex, 400, ApiResponse.validationError("Both 'crop' and 'mandi' query params are required"));
+            if (crop.isEmpty()) {
+                sendJSON(ex, 400, ApiResponse.validationError("The 'crop' query parameter is required"));
                 return;
             }
 
-            // Find matching price record from cache
-            Map<String, String> found = null;
-            for (Map<String, String> row : getOrRefreshPriceCache()) {
-                if (crop.equalsIgnoreCase(row.getOrDefault("crop", ""))
-                 && mandi.equalsIgnoreCase(row.getOrDefault("mandi", ""))) {
-                    found = row;
+            List<Map<String, String>> cache = getOrRefreshPriceCache();
+
+            // Match priority: 1. Exact crop+mandi, 2. Crop+district/market, 3. Same crop in Tamil Nadu
+            Map<String, String> exactMandiMatch = null;
+            Map<String, String> districtMatch   = null;
+            Map<String, String> stateFallback   = null;
+
+            for (Map<String, String> row : cache) {
+                String c = row.getOrDefault("crop", "");
+                if (!c.equalsIgnoreCase(crop)) continue;
+
+                String m   = row.getOrDefault("mandi", "");
+                String d   = row.getOrDefault("district", "");
+                String mkt = row.getOrDefault("market", "");
+
+                if (!mandi.isEmpty() && (m.equalsIgnoreCase(mandi)
+                        || m.toLowerCase().contains(mandi.toLowerCase())
+                        || d.equalsIgnoreCase(mandi)
+                        || mkt.toLowerCase().contains(mandi.toLowerCase()))) {
+                    exactMandiMatch = row;
                     break;
+                }
+                if (!district.isEmpty() && districtMatch == null && (d.equalsIgnoreCase(district)
+                        || d.toLowerCase().contains(district.toLowerCase())
+                        || m.equalsIgnoreCase(district))) {
+                    districtMatch = row;
+                }
+                if (stateFallback == null) {
+                    stateFallback = row;
                 }
             }
 
+            Map<String, String> found = exactMandiMatch != null ? exactMandiMatch
+                                      : (districtMatch != null ? districtMatch : stateFallback);
+            String matchedBy = exactMandiMatch != null ? "exact_mandi"
+                             : (districtMatch != null ? "district" : "state_fallback");
+
             if (found == null) {
-                sendJSON(ex, 404, ApiResponse.notFound("Price data for " + crop + " at " + mandi));
+                sendJSON(ex, 404, ApiResponse.notFound("No APMC price record found for crop: " + crop));
+                Logger.logRequest("GET", "/api/prices", 404, t0);
                 return;
             }
 
-            // Calculate total for given quantity
-            double qty      = parseDouble(qtyStr, 1.0);
-            double modal    = parseDouble(found.getOrDefault("modal_price","0"), 0);
-            double total    = modal * qty;
-            double min      = parseDouble(found.getOrDefault("min_price","0"), 0);
-            double max      = parseDouble(found.getOrDefault("max_price","0"), 0);
+            double qty   = Math.max(1.0, parseDouble(qtyStr, 1.0));
+            double min   = parseDouble(found.getOrDefault("min_price", "0"), 0);
+            double max   = parseDouble(found.getOrDefault("max_price", "0"), 0);
+            double modal = parseDouble(found.getOrDefault("modal_price", "0"), 0);
+            double total = modal * qty;
+
+            boolean isLive = (LAST_GOV_STATUS == 200) && (System.currentTimeMillis() - LAST_GOV_FETCH_TIME < 24L * 3600 * 1000);
+            String actualMandi = found.getOrDefault("mandi", "Tamil Nadu");
+            String actualDist  = found.getOrDefault("district", actualMandi);
+            if (actualDist.isEmpty()) actualDist = actualMandi;
+            String actualMkt   = found.getOrDefault("market", actualMandi + " APMC");
+            if (actualMkt.isEmpty()) actualMkt = actualMandi + " APMC";
+
+            String source = isLive
+                ? "Government APMC Agmarknet (data.gov.in Live)"
+                : "APMC Cached Dataset (data.gov.in rate-limited/cached)";
 
             String data = "{"
-                + "\"crop\":"        + ApiResponse.str(found.get("crop"))
-                + ",\"mandi\":"      + ApiResponse.str(found.get("mandi"))
-                + ",\"min_price\":"  + min
-                + ",\"max_price\":"  + max
-                + ",\"modal_price\":" + modal
-                + ",\"quantity\":"   + qty
-                + ",\"total\":"      + String.format("%.2f", total)
-                + ",\"date\":"       + ApiResponse.str(found.getOrDefault("date", today()))
+                + "\"crop\":"            + ApiResponse.str(found.getOrDefault("crop", crop))
+                + ",\"mandi\":"          + ApiResponse.str(actualMandi)
+                + ",\"requested_mandi\":" + ApiResponse.str(mandi)
+                + ",\"matched_by\":"     + ApiResponse.str(matchedBy)
+                + ",\"district\":"       + ApiResponse.str(actualDist)
+                + ",\"market\":"         + ApiResponse.str(actualMkt)
+                + ",\"min_price\":"      + min
+                + ",\"max_price\":"      + max
+                + ",\"modal_price\":"    + modal
+                + ",\"unit\":\"INR/kg\""
+                + ",\"quantity\":"       + qty
+                + ",\"total\":"          + String.format(Locale.US, "%.2f", total)
+                + ",\"date\":"           + ApiResponse.str(found.getOrDefault("date", today()))
+                + ",\"is_live\":"        + isLive
+                + ",\"last_synced\":"    + ApiResponse.str(LAST_GOV_SYNC_AT)
+                + ",\"source\":"         + ApiResponse.str(source)
                 + "}";
-            sendJSON(ex, 200, ApiResponse.ok(data, "Price fetched successfully"));
+
+            sendJSON(ex, 200, ApiResponse.ok(data, isLive ? "Live APMC price fetched" : "Cached APMC price loaded"));
             Logger.logRequest("GET", "/api/prices", 200, t0);
         }
     }
 
     // ───────────────────────────────────────────────────────────────────────
-    // GET /api/prices/summary — All crops at a selected mandi
+    // GET /api/prices/status — Truthful APMC API availability & freshness status
+    // ───────────────────────────────────────────────────────────────────────
+    static class PricesStatusHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange ex) throws IOException {
+            applyCORS(ex);
+            if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
+            if (!isMethod(ex, "GET")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
+
+            boolean isLive = (LAST_GOV_STATUS == 200) && (System.currentTimeMillis() - LAST_GOV_FETCH_TIME < 24L * 3600 * 1000);
+            String data = "{"
+                + "\"gov_api_provider\":\"data.gov.in (Agmarknet Daily APMC)\""
+                + ",\"resource_id\":"    + ApiResponse.str(DATA_GOV_RESOURCE_ID)
+                + ",\"https\":true"
+                + ",\"key_configured\":" + (DATA_GOV_API_KEY != null && !DATA_GOV_API_KEY.isEmpty())
+                + ",\"using_custom_key\":" + (!DEFAULT_GOV_API_KEY.equals(DATA_GOV_API_KEY))
+                + ",\"last_http_status\":" + LAST_GOV_STATUS
+                + ",\"is_live\":"        + isLive
+                + ",\"last_sync_at\":"   + ApiResponse.str(LAST_GOV_SYNC_AT)
+                + ",\"cached_rows\":"    + PRICE_CACHE.size()
+                + "}";
+            sendJSON(ex, 200, ApiResponse.ok(data, "APMC API status"));
+        }
+    }
+
+    // ───────────────────────────────────────────────────────────────────────
+    // GET /api/prices/summary — Summary across commodities for a mandi
     // ───────────────────────────────────────────────────────────────────────
     static class PricesSummaryHandler implements HttpHandler {
         @Override
@@ -535,34 +666,61 @@ public class Main {
 
             long t0 = System.currentTimeMillis();
             Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
-            String mandi = q.getOrDefault("mandi", "Coimbatore").trim();
+            String mandi = Validator.sanitize(q.getOrDefault("mandi", "Coimbatore")).trim();
+            if ("true".equalsIgnoreCase(q.get("refresh"))) {
+                syncGovMandiPrices();
+            }
 
             List<Map<String, String>> prices = getOrRefreshPriceCache();
-            // Group by crop, pick the requested mandi or first available
             Map<String, Map<String, String>> byCrop = new LinkedHashMap<>();
             for (Map<String, String> row : prices) {
                 String c = row.getOrDefault("crop", "");
                 String m = row.getOrDefault("mandi", "");
-                if (!byCrop.containsKey(c) || mandi.equalsIgnoreCase(m))
-                    byCrop.put(c, row);
+                String d = row.getOrDefault("district", "");
+                String key = c.toLowerCase();
+                boolean matchesMandi = !mandi.isEmpty() && (m.equalsIgnoreCase(mandi) || d.equalsIgnoreCase(mandi));
+                if (!byCrop.containsKey(key) || matchesMandi) {
+                    byCrop.put(key, row);
+                }
             }
+
+            // Read history once for authentic trend calculation
+            List<Map<String, String>> allHistory = new CsvStore(DATA_DIR + "/price_history.csv").readAll();
+            boolean isLive = (LAST_GOV_STATUS == 200) && (System.currentTimeMillis() - LAST_GOV_FETCH_TIME < 24L * 3600 * 1000);
 
             StringBuilder arr = new StringBuilder("[");
             boolean first = true;
             for (Map<String, String> row : byCrop.values()) {
                 if (!first) arr.append(",");
+                String crop  = row.getOrDefault("crop", "");
+                String rowM  = row.getOrDefault("mandi", mandi);
                 double min   = parseDouble(row.getOrDefault("min_price",   "0"), 0);
                 double max   = parseDouble(row.getOrDefault("max_price",   "0"), 0);
                 double modal = parseDouble(row.getOrDefault("modal_price", "0"), 0);
-                // Compute trend vs simulated yesterday (modal ± 5%)
-                double yesterday = modal * (0.92 + Math.random() * 0.16);
-                String trend = modal > yesterday ? "up" : modal < yesterday ? "down" : "stable";
-                arr.append("{\"crop\":"   + ApiResponse.str(row.get("crop"))
-                         + ",\"mandi\":"  + ApiResponse.str(row.get("mandi"))
-                         + ",\"min\":"    + min
-                         + ",\"max\":"    + max
-                         + ",\"modal\":"  + modal
-                         + ",\"trend\":"  + ApiResponse.str(trend) + "}");
+
+                List<Double> series = extractSeries(allHistory, crop, rowM);
+                String trend = "stable";
+                double trendPct = 0.0;
+                if (series.size() >= 2) {
+                    double prev = series.get(series.size() - 2);
+                    if (prev > 0) {
+                        trendPct = Math.round(((modal - prev) / prev) * 1000.0) / 10.0;
+                        if (modal > prev) trend = "up";
+                        else if (modal < prev) trend = "down";
+                    }
+                }
+
+                arr.append("{\"crop\":"        + ApiResponse.str(crop)
+                         + ",\"mandi\":"       + ApiResponse.str(rowM)
+                         + ",\"district\":"    + ApiResponse.str(row.getOrDefault("district", rowM))
+                         + ",\"min\":"         + min
+                         + ",\"max\":"         + max
+                         + ",\"modal\":"       + modal
+                         + ",\"trend\":"       + ApiResponse.str(trend)
+                         + ",\"trend_percent\":" + String.format(Locale.US, "%.1f", trendPct)
+                         + ",\"is_live\":"     + isLive
+                         + ",\"date\":"        + ApiResponse.str(row.getOrDefault("date", today()))
+                         + "}");
                 first = false;
             }
             arr.append("]");
@@ -572,78 +730,310 @@ public class Main {
     }
 
     // ───────────────────────────────────────────────────────────────────────
-    // POST /api/prices/predict — Simple linear price prediction for tomorrow
+    // POST or GET /api/prices/predict — District-Level Regression + Advisory Link
     // ───────────────────────────────────────────────────────────────────────
     static class PricesPredictHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange ex) throws IOException {
             applyCORS(ex);
             if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
-            if (!isMethod(ex, "POST")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
+            if (!isMethod(ex, "POST") && !isMethod(ex, "GET")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
 
             long t0 = System.currentTimeMillis();
-            Map<String, String> p = readBody(ex);
-            String crop  = Validator.sanitize(p.getOrDefault("crop",  "")).trim();
-            String mandi = Validator.sanitize(p.getOrDefault("mandi", "")).trim();
-            if (crop.isEmpty() || mandi.isEmpty()) {
-                sendJSON(ex, 400, ApiResponse.validationError("crop and mandi are required"));
+            Map<String, String> p = isMethod(ex, "POST") ? readBody(ex) : new LinkedHashMap<>();
+            Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
+            String crop  = Validator.sanitize(p.getOrDefault("crop",  q.getOrDefault("crop", ""))).trim();
+            String mandi = Validator.sanitize(p.getOrDefault("mandi", q.getOrDefault("mandi", ""))).trim();
+            if (crop.isEmpty()) {
+                sendJSON(ex, 400, ApiResponse.validationError("The 'crop' parameter is required"));
                 return;
             }
 
-            // Fetch price history from CSV for linear regression
-            CsvStore history = new CsvStore(DATA_DIR + "/price_history.csv");
-            List<Map<String, String>> rows = history.findAll("crop", crop);
-
+            // Look up current modal from active cache (case-insensitive, mandi-specific priority)
             double currentModal = 0;
+            String matchedMandi = mandi;
+            String canonicalCrop = crop;
             for (Map<String, String> row : getOrRefreshPriceCache()) {
-                if (crop.equalsIgnoreCase(row.get("crop")) && mandi.equalsIgnoreCase(row.get("mandi")))
-                    currentModal = parseDouble(row.get("modal_price"), 0);
+                if (crop.equalsIgnoreCase(row.getOrDefault("crop", ""))) {
+                    canonicalCrop = row.getOrDefault("crop", crop);
+                    String rowM = row.getOrDefault("mandi", "");
+                    String rowD = row.getOrDefault("district", "");
+                    if (!mandi.isEmpty() && (mandi.equalsIgnoreCase(rowM) || mandi.equalsIgnoreCase(rowD))) {
+                        currentModal = parseDouble(row.get("modal_price"), 0);
+                        matchedMandi = rowM;
+                        break;
+                    }
+                    if (currentModal <= 0) {
+                        currentModal = parseDouble(row.get("modal_price"), 0);
+                        matchedMandi = rowM;
+                    }
+                }
             }
 
-            // Simple prediction: moving average of last 7 days ± festival boost
-            double predicted;
-            double confidence;
-            String trend;
-            if (rows.size() >= 3) {
-                double sum = 0;
-                int cnt = Math.min(rows.size(), 7);
-                List<Map<String, String>> recent = rows.subList(Math.max(0, rows.size()-cnt), rows.size());
-                for (Map<String, String> r : recent)
-                    sum += parseDouble(r.getOrDefault("modal_price", "0"), 0);
-                double avg = sum / recent.size();
-                // Trend: compare last 3 vs first 3 of the window
-                double early = parseDouble(recent.get(0).getOrDefault("modal_price","0"), 0);
-                double late  = parseDouble(recent.get(recent.size()-1).getOrDefault("modal_price","0"), 0);
-                double slope = (late - early) / recent.size();
-                predicted  = Math.max(0, avg + slope);
-                confidence = Math.min(92, 60 + rows.size() * 4);
-                trend      = slope > 0.5 ? "up" : slope < -0.5 ? "down" : "stable";
-            } else {
-                // Insufficient history — simulate a slight rise
-                predicted  = currentModal > 0 ? currentModal * 1.03 : 20;
-                confidence = 55;
-                trend      = "stable";
+            if (currentModal <= 0) {
+                sendJSON(ex, 404, ApiResponse.notFound("No APMC price data available to predict for crop: " + crop));
+                Logger.logRequest("POST", "/api/prices/predict", 404, t0);
+                return;
             }
+
+            // Build deduplicated time series from price_history.csv (mandi-specific first, else state aggregate)
+            List<Map<String, String>> allHistory = new CsvStore(DATA_DIR + "/price_history.csv").readAll();
+            List<Double> mandiSeries = extractSeries(allHistory, canonicalCrop, matchedMandi);
+            String scope = "mandi_specific";
+            List<Double> series = mandiSeries;
+            if (series.size() < 3) {
+                List<Double> stateSeries = extractSeries(allHistory, canonicalCrop, "");
+                if (stateSeries.size() > series.size()) {
+                    series = stateSeries;
+                    scope = "state_aggregate";
+                }
+            }
+
+            // Anchor on latest currentModal if different from last point
+            if (series.isEmpty() || Math.abs(series.get(series.size() - 1) - currentModal) > 0.01) {
+                series = new ArrayList<>(series);
+                series.add(currentModal);
+            }
+
+            double predicted = currentModal;
+            double confidence = 0;
+            String trend = "stable";
+
+            if (series.size() >= 2) {
+                int n = Math.min(series.size(), 14);
+                List<Double> recent = series.subList(series.size() - n, series.size());
+                double sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+                for (int i = 0; i < recent.size(); i++) {
+                    double x = i + 1;
+                    double y = recent.get(i);
+                    sumX  += x;
+                    sumY  += y;
+                    sumXY += x * y;
+                    sumX2 += x * x;
+                    sumY2 += y * y;
+                }
+                int N = recent.size();
+                double denom = (N * sumX2 - sumX * sumX);
+                double slope = denom != 0 ? (N * sumXY - sumX * sumY) / denom : 0;
+                double intercept = (sumY - slope * sumX) / N;
+                double rawPred = Math.max(1.0, intercept + slope * (N + 1));
+
+                // Clamp single-day jump to +/-15% of current modal for realistic agricultural bounds
+                predicted = Math.max(currentModal * 0.85, Math.min(currentModal * 1.15, rawPred));
+
+                double varX = N * sumX2 - sumX * sumX;
+                double varY = N * sumY2 - sumY * sumY;
+                double r2;
+                if (varY == 0) {
+                    r2 = 0.75; // flat historical price series
+                } else {
+                    double r = (N * sumXY - sumX * sumY) / Math.sqrt(varX * varY);
+                    r2 = r * r;
+                }
+                // Scale confidence by sample size + R^2 (2 points -> low confidence, >=6 points -> higher)
+                double sampleFactor = Math.min(1.0, N / 6.0);
+                confidence = Math.round(Math.max(40, Math.min(95, (r2 * 60 + 35) * sampleFactor)));
+                double pctMove = ((predicted - currentModal) / currentModal) * 100.0;
+                trend = pctMove > 1.0 ? "up" : pctMove < -1.0 ? "down" : "stable";
+            } else {
+                confidence = 35;
+            }
+
+            // Link prediction to upcoming festival demand if within 30 days
+            String festivalNote = "";
+            try {
+                List<Map<String, String>> fests = loadComputedFestivals();
+                for (Map<String, String> f : fests) {
+                    long daysAway = (long) parseDouble(f.get("days_away"), 999);
+                    String impactCrop = f.getOrDefault("impact_crop", "");
+                    if (daysAway >= 0 && daysAway <= 30 && impactCrop.toLowerCase().contains(canonicalCrop.toLowerCase())) {
+                        festivalNote = f.get("festival") + " in " + daysAway + " days (" + f.get("impact_percent") + "% demand factor)";
+                        break;
+                    }
+                }
+            } catch (Exception ignored) {}
+
+            double changePct = currentModal > 0 ? Math.round(((predicted - currentModal) / currentModal) * 1000.0) / 10.0 : 0.0;
+            String advice = generateAdvice(trend, predicted, currentModal, canonicalCrop, festivalNote);
+            boolean isLive = (LAST_GOV_STATUS == 200) && (System.currentTimeMillis() - LAST_GOV_FETCH_TIME < 24L * 3600 * 1000);
 
             String data = "{"
-                + "\"crop\":"        + ApiResponse.str(crop)
-                + ",\"mandi\":"      + ApiResponse.str(mandi)
-                + ",\"current\":"    + String.format("%.2f", currentModal)
-                + ",\"predicted\":"  + String.format("%.2f", predicted)
-                + ",\"trend\":"      + ApiResponse.str(trend)
-                + ",\"confidence\":" + String.format("%.0f", confidence)
-                + ",\"advice\":"     + ApiResponse.str(generateAdvice(trend, predicted, currentModal))
+                + "\"crop\":"           + ApiResponse.str(canonicalCrop)
+                + ",\"mandi\":"         + ApiResponse.str(matchedMandi.isEmpty() ? "Tamil Nadu" : matchedMandi)
+                + ",\"current\":"       + String.format(Locale.US, "%.2f", currentModal)
+                + ",\"predicted\":"     + String.format(Locale.US, "%.2f", predicted)
+                + ",\"change_percent\":" + String.format(Locale.US, "%.1f", changePct)
+                + ",\"trend\":"         + ApiResponse.str(trend)
+                + ",\"confidence\":"    + String.format(Locale.US, "%.0f", confidence)
+                + ",\"data_points\":"   + series.size()
+                + ",\"scope\":"         + ApiResponse.str(scope)
+                + ",\"festival_note\":" + ApiResponse.str(festivalNote)
+                + ",\"is_live\":"       + isLive
+                + ",\"advice\":"        + ApiResponse.str(advice)
                 + "}";
-            sendJSON(ex, 200, ApiResponse.ok(data, "Prediction generated"));
+            sendJSON(ex, 200, ApiResponse.ok(data, "Prediction generated from APMC time-series"));
             Logger.logRequest("POST", "/api/prices/predict", 200, t0);
         }
 
-        private String generateAdvice(String trend, double pred, double current) {
+        private String generateAdvice(String trend, double pred, double current, String crop, String festivalNote) {
+            String base;
             if ("up".equals(trend))
-                return "Prices are rising. Consider waiting 1-2 days before selling.";
-            if ("down".equals(trend))
-                return "Prices may fall. Consider selling today at the current rate.";
-            return "Prices are stable. Sell when convenient.";
+                base = "Prices for " + crop + " are trending upward (₹" + Math.round(current) + " → ₹" + Math.round(pred) + "/kg). Consider holding for 24-48 hours.";
+            else if ("down".equals(trend))
+                base = "Prices for " + crop + " show downward pressure (₹" + Math.round(current) + " → ₹" + Math.round(pred) + "/kg). Consider selling harvested lot today.";
+            else
+                base = "Market rates for " + crop + " are stable around ₹" + Math.round(current) + "/kg. Proceed based on harvest readiness.";
+            if (!festivalNote.isEmpty()) base += " Seasonal alert: " + festivalNote + ".";
+            return base;
+        }
+    }
+
+    // ───────────────────────────────────────────────────────────────────────
+    // GET /api/weather — Real-Time Weather & Soil Moisture via Open-Meteo API
+    // ───────────────────────────────────────────────────────────────────────
+    static class WeatherHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange ex) throws IOException {
+            applyCORS(ex);
+            if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
+            if (!isMethod(ex, "GET")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
+
+            long t0 = System.currentTimeMillis();
+            Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
+            double lat = parseDouble(q.get("lat"), 11.0168); // default to Coimbatore
+            double lng = parseDouble(q.get("lng"), 76.9558);
+            String district = Validator.sanitize(q.getOrDefault("district", "Coimbatore")).trim();
+            if (district.isEmpty()) district = "Coimbatore";
+
+            String cacheKey = String.format(Locale.US, "%.2f,%.2f:%s", lat, lng, district.toLowerCase());
+            Long cachedAt = WEATHER_CACHE_TIME.get(cacheKey);
+            String cachedJson = WEATHER_CACHE_JSON.get(cacheKey);
+            if (cachedAt != null && cachedJson != null && (System.currentTimeMillis() - cachedAt < WEATHER_CACHE_TTL)) {
+                sendJSON(ex, 200, ApiResponse.ok(cachedJson, "Real-time weather loaded (cached)"));
+                Logger.logRequest("GET", "/api/weather", 200, t0);
+                return;
+            }
+
+            try {
+                HttpClient client = HttpClient.newBuilder()
+                    .connectTimeout(Duration.ofSeconds(4))
+                    .build();
+                String url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat
+                    + "&longitude=" + lng
+                    + "&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation"
+                    + "&hourly=soil_moisture_0_to_1cm,soil_temperature_0cm"
+                    + "&forecast_days=1&timezone=Asia%2FKolkata";
+                HttpRequest req = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .timeout(Duration.ofSeconds(6))
+                    .GET()
+                    .build();
+                HttpResponse<String> resp = client.send(req, HttpResponse.BodyHandlers.ofString());
+                if (resp.statusCode() == 200) {
+                    String body = resp.body();
+                    int curIdx = body.indexOf("\"current\":");
+                    if (curIdx != -1) {
+                        int bOpen = body.indexOf('{', curIdx);
+                        int bClose = body.indexOf('}', bOpen);
+                        if (bOpen != -1 && bClose != -1) {
+                            String curJson = body.substring(bOpen, bClose + 1);
+                            Map<String, String> cur = parseJSON(curJson);
+                            double temp = parseDouble(cur.get("temperature_2m"), Double.NaN);
+                            double hum  = parseDouble(cur.get("relative_humidity_2m"), Double.NaN);
+                            double wind = parseDouble(cur.get("wind_speed_10m"), 0.0);
+                            double rain = parseDouble(cur.get("precipitation"), 0.0);
+                            int wCode   = (int) parseDouble(cur.get("weather_code"), 0);
+
+                            if (!Double.isNaN(temp) && !Double.isNaN(hum)) {
+                                int istHour = ZonedDateTime.now(ZoneId.of("Asia/Kolkata")).getHour();
+                                double soilMoistRatio = extractHourlyArrayValue(body, "soil_moisture_0_to_1cm", istHour, -1.0);
+                                double soilTempC      = extractHourlyArrayValue(body, "soil_temperature_0cm", istHour, Double.NaN);
+                                String soilMoistStr   = soilMoistRatio >= 0
+                                    ? Math.round(soilMoistRatio * 100.0) + "%"
+                                    : "N/A";
+                                String soilTempStr    = !Double.isNaN(soilTempC)
+                                    ? String.format(Locale.US, "%.1f°C", soilTempC)
+                                    : "N/A";
+
+                                String condEn = "Clear", condTa = "தெளிவான வானம்", condHi = "साफ मौसम", icon = "☀️";
+                                if (wCode >= 1 && wCode <= 3) {
+                                    condEn = "Partly Cloudy"; condTa = "மேகமூட்டம்"; condHi = "आंशिक बादल"; icon = "⛅";
+                                } else if (wCode >= 45 && wCode <= 48) {
+                                    condEn = "Foggy & Dewy"; condTa = "பனிமூட்டம்"; condHi = "कोहरा"; icon = "🌫️";
+                                } else if (wCode >= 51 && wCode <= 67) {
+                                    condEn = "Rain Shower"; condTa = "மழைப் பொழிவு"; condHi = "वर्षा"; icon = "🌧️";
+                                } else if (wCode >= 80) {
+                                    condEn = "Heavy Rain"; condTa = "கனமழை"; condHi = "भारी बारिश"; icon = "⛈️";
+                                }
+
+                                String advEn, advTa, advHi;
+                                if (rain > 1.5) {
+                                    advEn = "Rain detected (" + rain + "mm). Delay spraying & protect harvested produce.";
+                                    advTa = "மழை பதிவாகியுள்ளது (" + rain + "mm). பூச்சிக்கொல்லி தெளிப்பதை தள்ளிப்போடவும்.";
+                                    advHi = "बारिश दर्ज (" + rain + "mm). कीटनाशक छिड़काव स्थगित करें।";
+                                } else if (hum > 85) {
+                                    advEn = "High humidity (" + (int)hum + "%). Inspect crops for fungal risk.";
+                                    advTa = "அதிக ஈரப்பதம் (" + (int)hum + "%). பூஞ்சான் நோய் தாக்கம் உன்னிப்பாக கண்காணிக்கவும்.";
+                                    advHi = "अधिक आर्द्रता (" + (int)hum + "%). फंगल रोग से बचाव हेतु निगरानी रखें।";
+                                } else if (temp > 33) {
+                                    advEn = "High temperature (" + temp + "°C). Run drip irrigation early morning to protect root zone.";
+                                    advTa = "அதிக வெப்பநிலை (" + temp + "°C). வேர் வெப்பத்தை குறைக்க அதிகாலை நீர் பாய்ச்சவும்.";
+                                    advHi = "उच्च तापमान (" + temp + "°C). सुबह ड्रिप सिंचाई करें।";
+                                } else {
+                                    advEn = "Favorable weather (" + temp + "°C, soil moisture " + soilMoistStr + "). Good window for harvest and mandi transport.";
+                                    advTa = "சாதகமான வானிலை (" + temp + "°C, மண் ஈரப்பதம் " + soilMoistStr + "). அறுவடை செய்து மண்டிக்கு அனுப்ப உகந்த நேரம்.";
+                                    advHi = "अनुकूल मौसम (" + temp + "°C). फसल कटाई और मंडी परिवहन के लिए सही समय।";
+                                }
+
+                                String outData = "{"
+                                    + "\"available\":true"
+                                    + ",\"is_live\":true"
+                                    + ",\"temperature\":"      + temp
+                                    + ",\"humidity\":"         + hum
+                                    + ",\"wind_speed\":"       + wind
+                                    + ",\"precipitation\":"    + rain
+                                    + ",\"weather_code\":"     + wCode
+                                    + ",\"soil_moisture\":"    + ApiResponse.str(soilMoistStr)
+                                    + ",\"soil_temperature\":" + ApiResponse.str(soilTempStr)
+                                    + ",\"condition\":"        + ApiResponse.str(condEn)
+                                    + ",\"condition_ta\":"     + ApiResponse.str(condTa)
+                                    + ",\"condition_hi\":"     + ApiResponse.str(condHi)
+                                    + ",\"icon\":"             + ApiResponse.str(icon)
+                                    + ",\"district\":"         + ApiResponse.str(district)
+                                    + ",\"advisory\":"         + ApiResponse.str(advEn)
+                                    + ",\"advisory_ta\":"      + ApiResponse.str(advTa)
+                                    + ",\"advisory_hi\":"      + ApiResponse.str(advHi)
+                                    + ",\"source\":"           + ApiResponse.str("Open-Meteo Real-Time Weather")
+                                    + ",\"timestamp\":"        + ApiResponse.str(now())
+                                    + "}";
+
+                                WEATHER_CACHE_JSON.put(cacheKey, outData);
+                                WEATHER_CACHE_TIME.put(cacheKey, System.currentTimeMillis());
+
+                                sendJSON(ex, 200, ApiResponse.ok(outData, "Real-time weather loaded"));
+                                Logger.logRequest("GET", "/api/weather", 200, t0);
+                                return;
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                Logger.warn("WEATHER", "Open-Meteo fetch failed: " + e.getMessage());
+            }
+
+            // Honest unavailable response — no fake weather readings
+            String outUnavailable = "{"
+                + "\"available\":false"
+                + ",\"is_live\":false"
+                + ",\"district\":" + ApiResponse.str(district)
+                + ",\"advisory\":\"Live weather feed temporarily unavailable. Please retry shortly.\""
+                + ",\"advisory_ta\":\"நேரலை வானிலை சேவை தற்காலிகமாக கிடைக்கவில்லை. சற்று நேரத்தில் மீண்டும் முயற்சிக்கவும்.\""
+                + ",\"advisory_hi\":\"लाइव मौसम डेटा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद पुनः प्रयास करें।\""
+                + ",\"source\":\"Open-Meteo Unavailable\""
+                + ",\"timestamp\":" + ApiResponse.str(now())
+                + "}";
+            sendJSON(ex, 503, "{\"success\":false,\"data\":" + outUnavailable + ",\"message\":\"Real-time weather service unavailable\",\"code\":\"WEATHER_UNAVAILABLE\"}");
+            Logger.logRequest("GET", "/api/weather", 503, t0);
         }
     }
 
@@ -1182,7 +1572,7 @@ public class Main {
     }
 
     // ───────────────────────────────────────────────────────────────────────
-    // GET /api/advisory/top-crops — Top performing crops this week
+    // GET /api/advisory/top-crops — Top performing crops linked with APMC + history
     // ───────────────────────────────────────────────────────────────────────
     static class AdvisoryTopCropsHandler implements HttpHandler {
         @Override
@@ -1191,39 +1581,70 @@ public class Main {
             if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
             if (!isMethod(ex, "GET")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
 
-            // Aggregate price data: crop → average modal price across all mandis
+            long t0 = System.currentTimeMillis();
+            List<Map<String, String>> cache = getOrRefreshPriceCache();
+            List<Map<String, String>> allHistory = new CsvStore(DATA_DIR + "/price_history.csv").readAll();
+
+            // Aggregate per crop: average modal price + top mandi
             Map<String, List<Double>> cropPrices = new LinkedHashMap<>();
-            for (Map<String, String> row : getOrRefreshPriceCache()) {
-                String c = row.get("crop");
-                double m = parseDouble(row.getOrDefault("modal_price","0"), 0);
+            Map<String, String> bestMandi = new LinkedHashMap<>();
+            Map<String, Double> bestMandiPrice = new LinkedHashMap<>();
+            for (Map<String, String> row : cache) {
+                String c = row.getOrDefault("crop", "");
+                if (c.isEmpty()) continue;
+                double m = parseDouble(row.getOrDefault("modal_price", "0"), 0);
+                if (m <= 0) continue;
                 cropPrices.computeIfAbsent(c, k -> new ArrayList<>()).add(m);
+                if (m > bestMandiPrice.getOrDefault(c, -1.0)) {
+                    bestMandiPrice.put(c, m);
+                    bestMandi.put(c, row.getOrDefault("mandi", "Tamil Nadu"));
+                }
             }
 
-            // Sort by average modal price descending
             List<Map.Entry<String, List<Double>>> sorted = new ArrayList<>(cropPrices.entrySet());
             sorted.sort((a, b) -> {
-                double avgA = a.getValue().stream().mapToDouble(v->v).average().orElse(0);
-                double avgB = b.getValue().stream().mapToDouble(v->v).average().orElse(0);
+                double avgA = a.getValue().stream().mapToDouble(v -> v).average().orElse(0);
+                double avgB = b.getValue().stream().mapToDouble(v -> v).average().orElse(0);
                 return Double.compare(avgB, avgA);
             });
 
+            boolean isLive = (LAST_GOV_STATUS == 200) && (System.currentTimeMillis() - LAST_GOV_FETCH_TIME < 24L * 3600 * 1000);
             StringBuilder arr = new StringBuilder("[");
             int rank = 1;
             for (Map.Entry<String, List<Double>> e : sorted.subList(0, Math.min(5, sorted.size()))) {
-                double avg = e.getValue().stream().mapToDouble(v->v).average().orElse(0);
+                String cropName = e.getKey();
+                double avg = e.getValue().stream().mapToDouble(v -> v).average().orElse(0);
+                List<Double> series = extractSeries(allHistory, cropName, "");
+                String trend = "stable";
+                double trendPerc = 0.0;
+                if (series.size() >= 2) {
+                    double prev = series.get(series.size() - 2);
+                    double curr = series.get(series.size() - 1);
+                    if (prev > 0) {
+                        trendPerc = Math.round(((curr - prev) / prev) * 1000.0) / 10.0;
+                        if (trendPerc > 0.5) trend = "up";
+                        else if (trendPerc < -0.5) trend = "down";
+                    }
+                }
                 if (rank > 1) arr.append(",");
-                arr.append("{\"rank\":"  + rank
-                         + ",\"crop\":"  + ApiResponse.str(e.getKey())
-                         + ",\"price\":" + String.format("%.2f", avg) + "}");
+                arr.append("{\"rank\":"       + rank
+                         + ",\"crop\":"        + ApiResponse.str(cropName)
+                         + ",\"mandi\":"       + ApiResponse.str(bestMandi.getOrDefault(cropName, "Tamil Nadu"))
+                         + ",\"price\":"       + String.format(Locale.US, "%.2f", avg)
+                         + ",\"trend\":"       + ApiResponse.str(trend)
+                         + ",\"trend_percent\":" + String.format(Locale.US, "%.1f", trendPerc)
+                         + ",\"is_live\":"     + isLive
+                         + "}");
                 rank++;
             }
             arr.append("]");
             sendJSON(ex, 200, ApiResponse.ok(arr.toString(), "Top crops loaded"));
+            Logger.logRequest("GET", "/api/advisory/top-crops", 200, t0);
         }
     }
 
     // ───────────────────────────────────────────────────────────────────────
-    // GET /api/advisory/festivals — Upcoming festival price alerts
+    // GET /api/advisory/festivals — Upcoming festival price alerts (real dates)
     // ───────────────────────────────────────────────────────────────────────
     static class AdvisoryFestivalsHandler implements HttpHandler {
         @Override
@@ -1232,45 +1653,28 @@ public class Main {
             if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
             if (!isMethod(ex, "GET")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
 
-            List<Map<String, String>> festivals = new CsvStore(DATA_DIR + "/festivals.csv").readAll();
-            if (festivals.isEmpty()) {
-                // Seed with default festival data if CSV is empty
-                festivals = getDefaultFestivals();
-            }
+            List<Map<String, String>> festivals = loadComputedFestivals();
             sendJSON(ex, 200, ApiResponse.ok(CsvStore.listToJSON(festivals), "Festival alerts loaded"));
-        }
-
-        private List<Map<String, String>> getDefaultFestivals() {
-            List<Map<String, String>> list = new ArrayList<>();
-            // Default festival data (matches festivals.csv seed data)
-            String[][] data = {
-                {"Pongal",       "2026-01-14", "sugarcane,turmeric,coconut", "+40%,+35%,+25%",  "8",  "Do not sell before Pongal"},
-                {"Diwali",       "2026-10-20", "sugarcane,coconut,banana",   "+30%,+20%,+15%",  "30", "Hold stock for 2 more weeks"},
-                {"Onam",         "2026-09-07", "banana,coconut,rice",        "+25%,+20%,+10%",  "45", "Good time to negotiate prices"},
-                {"Tamil New Year","2026-04-14","mango,banana",               "+20%,+15%",        "14", "Sell mangoes now for best price"}
-            };
-            for (String[] row : data) {
-                Map<String, String> m = new LinkedHashMap<>();
-                m.put("name",       row[0]);
-                m.put("date",       row[1]);
-                m.put("crops",      row[2]);
-                m.put("price_rise", row[3]);
-                m.put("days_away",  row[4]);
-                m.put("advice",     row[5]);
-                list.add(m);
-            }
-            return list;
         }
     }
 
     // ───────────────────────────────────────────────────────────────────────
-    // POST /api/advisory/crowd-report — Submit a local price report [AUTH]
+    // GET & POST /api/advisory/crowd-report — Community & CSC mandi reports
     // ───────────────────────────────────────────────────────────────────────
     static class AdvisoryCrowdReportHandler implements HttpHandler {
         @Override
         public void handle(HttpExchange ex) throws IOException {
             applyCORS(ex);
             if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
+
+            CsvStore reports = new CsvStore(DATA_DIR + "/crowd_reports.csv");
+            if (isMethod(ex, "GET")) {
+                List<Map<String, String>> all = reports.readAll();
+                Collections.reverse(all);
+                if (all.size() > 15) all = all.subList(0, 15);
+                sendJSON(ex, 200, ApiResponse.ok(CsvStore.listToJSON(all), "Crowd reports loaded"));
+                return;
+            }
             if (!isMethod(ex, "POST")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
 
             Map<String, String> session = Auth.requireAuth(ex);
@@ -1286,7 +1690,6 @@ public class Main {
             String err = Validator.validatePrice(priceStr);
             if (err != null) { sendJSON(ex, 400, ApiResponse.validationError(err)); return; }
 
-            CsvStore reports = new CsvStore(DATA_DIR + "/crowd_reports.csv");
             Map<String, String> row = new LinkedHashMap<>();
             row.put("farmer_id",  session.get("user_id"));
             row.put("crop",       crop);
@@ -1295,7 +1698,7 @@ public class Main {
             row.put("created_at", now());
             reports.append(row);
 
-            sendJSON(ex, 201, ApiResponse.okNull("Price report submitted. Thank you!"));
+            sendJSON(ex, 201, ApiResponse.ok(CsvStore.mapToJSON(row), "Price report submitted. Thank you!"));
         }
     }
 
@@ -1427,20 +1830,314 @@ public class Main {
         return map;
     }
 
-    /** Get or refresh the in-memory price cache from prices_cache.csv. */
+    /** Get or refresh the in-memory price cache from prices_cache.csv / live gov feed. */
     static List<Map<String, String>> getOrRefreshPriceCache() {
-        if (System.currentTimeMillis() - PRICE_CACHE_TIME > PRICE_CACHE_TTL) {
+        if (System.currentTimeMillis() - PRICE_CACHE_TIME > PRICE_CACHE_TTL || PRICE_CACHE.isEmpty()) {
             try { refreshPriceCache(); } catch (Exception e) { Logger.error("PRICE_CACHE", e.getMessage()); }
         }
         return PRICE_CACHE;
     }
 
     static void refreshPriceCache() throws IOException {
-        List<Map<String, String>> fresh = new CsvStore(DATA_DIR + "/prices_cache.csv").readAll();
-        if (!fresh.isEmpty()) {
-            PRICE_CACHE      = fresh;
-            PRICE_CACHE_TIME = System.currentTimeMillis();
+        syncGovMandiPrices();
+    }
+
+    /**
+     * Synchronize live Tamil Nadu APMC Mandi prices from official data.gov.in Agmarknet API.
+     * Uses composite (crop + mandi) upsert so district rows are NEVER overwritten across mandis.
+     * Applies 15-min backoff on HTTP 429/errors and 6-hour TTL on successful sync.
+     */
+    static synchronized void syncGovMandiPrices() {
+        long nowMs = System.currentTimeMillis();
+        if (nowMs - LAST_GOV_FETCH_TIME < GOV_FETCH_CACHE_TTL && !PRICE_CACHE.isEmpty()) {
+            return; // Live cache still fresh
         }
+        if (LAST_GOV_ATTEMPT_TIME > 0 && (nowMs - LAST_GOV_ATTEMPT_TIME < GOV_RETRY_COOLDOWN_MS) && !PRICE_CACHE.isEmpty()) {
+            return; // Backoff active after 429 / network failure
+        }
+        LAST_GOV_ATTEMPT_TIME = nowMs;
+
+        boolean govSynced = false;
+        try {
+            HttpClient client = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(5))
+                .build();
+            String url = "https://api.data.gov.in/resource/" + DATA_GOV_RESOURCE_ID
+                + "?api-key=" + DATA_GOV_API_KEY
+                + "&format=json&limit=200&filters%5Bstate%5D=Tamil%20Nadu";
+            HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .header("Accept", "application/json")
+                .header("User-Agent", "AgriConnect-FarmPriceSystem/2.1")
+                .timeout(Duration.ofSeconds(8))
+                .GET()
+                .build();
+            HttpResponse<String> resp = client.send(request, HttpResponse.BodyHandlers.ofString());
+            LAST_GOV_STATUS = resp.statusCode();
+            if (resp.statusCode() == 200) {
+                List<Map<String, String>> records = parseGovJsonRecords(resp.body());
+                if (!records.isEmpty()) {
+                    CsvStore cacheStore = new CsvStore(DATA_DIR + "/prices_cache.csv");
+                    CsvStore historyStore = new CsvStore(DATA_DIR + "/price_history.csv");
+
+                    List<Map<String, String>> cacheRows = cacheStore.readAll();
+                    Map<String, Map<String, String>> cacheByKey = new LinkedHashMap<>();
+                    for (Map<String, String> existing : cacheRows) {
+                        String key = (existing.getOrDefault("crop", "") + "|" + existing.getOrDefault("mandi", "")).toLowerCase();
+                        Map<String, String> norm = new LinkedHashMap<>();
+                        norm.put("crop",        existing.getOrDefault("crop", ""));
+                        norm.put("mandi",       existing.getOrDefault("mandi", ""));
+                        norm.put("min_price",   existing.getOrDefault("min_price", "0"));
+                        norm.put("max_price",   existing.getOrDefault("max_price", "0"));
+                        norm.put("modal_price", existing.getOrDefault("modal_price", "0"));
+                        norm.put("date",        existing.getOrDefault("date", today()));
+                        norm.put("district",    existing.getOrDefault("district", existing.getOrDefault("mandi", "")));
+                        norm.put("market",      existing.getOrDefault("market", existing.getOrDefault("mandi", "") + " APMC"));
+                        cacheByKey.put(key, norm);
+                    }
+
+                    List<Map<String, String>> histRows = historyStore.readAll();
+                    Set<String> histKeys = new HashSet<>();
+                    for (Map<String, String> h : histRows) {
+                        histKeys.add((h.getOrDefault("crop", "") + "|" + h.getOrDefault("mandi", "") + "|" + h.getOrDefault("date", "")).toLowerCase());
+                    }
+
+                    for (Map<String, String> r : records) {
+                        String crop = r.get("crop");
+                        String mandi = r.get("mandi");
+                        Map<String, String> row = new LinkedHashMap<>();
+                        row.put("crop", crop);
+                        row.put("mandi", mandi);
+                        row.put("min_price", r.get("min_price"));
+                        row.put("max_price", r.get("max_price"));
+                        row.put("modal_price", r.get("modal_price"));
+                        row.put("date", r.get("date"));
+                        row.put("district", r.getOrDefault("district", mandi));
+                        row.put("market", r.getOrDefault("market", mandi + " APMC"));
+
+                        String key = (crop + "|" + mandi).toLowerCase();
+                        cacheByKey.put(key, row);
+
+                        String hKey = (crop + "|" + mandi + "|" + row.get("date")).toLowerCase();
+                        if (!histKeys.contains(hKey)) {
+                            histKeys.add(hKey);
+                            historyStore.append(row);
+                        }
+                    }
+
+                    List<Map<String, String>> updatedCache = new ArrayList<>(cacheByKey.values());
+                    cacheStore.writeAll("crop,mandi,min_price,max_price,modal_price,date,district,market", updatedCache);
+
+                    PRICE_CACHE = updatedCache;
+                    PRICE_CACHE_TIME = nowMs;
+                    LAST_GOV_FETCH_TIME = nowMs;
+                    LAST_GOV_SYNC_AT = now();
+                    LAST_GOV_RECORD_COUNT = records.size();
+                    govSynced = true;
+                    Logger.info("GOV_API", "Live APMC sync successful: " + records.size() + " commodity records updated.");
+                }
+            } else if (resp.statusCode() == 429) {
+                Logger.warn("GOV_API", "Government API rate limit active (429). Backing off 15 min & using local cached APMC data.");
+            } else {
+                Logger.warn("GOV_API", "Government API returned HTTP status " + resp.statusCode());
+            }
+        } catch (Exception e) {
+            LAST_GOV_STATUS = -1;
+            Logger.warn("GOV_API", "Government API fetch skipped: " + e.getMessage() + ". Using local cached APMC data.");
+        }
+
+        if (!govSynced) {
+            try {
+                PRICE_CACHE = new CsvStore(DATA_DIR + "/prices_cache.csv").readAll();
+                PRICE_CACHE_TIME = nowMs;
+            } catch (Exception ignored) {}
+        }
+    }
+
+    /** Extract deduplicated numeric modal_price time-series for a crop (and optional mandi). */
+    static List<Double> extractSeries(List<Map<String, String>> history, String crop, String mandi) {
+        List<Double> out = new ArrayList<>();
+        String lastKey = "";
+        for (Map<String, String> row : history) {
+            if (!crop.equalsIgnoreCase(row.getOrDefault("crop", ""))) continue;
+            if (mandi != null && !mandi.isEmpty()) {
+                String rm = row.getOrDefault("mandi", "");
+                String rd = row.getOrDefault("district", "");
+                if (!mandi.equalsIgnoreCase(rm) && !mandi.equalsIgnoreCase(rd)) continue;
+            }
+            double val = parseDouble(row.getOrDefault("modal_price", "0"), 0);
+            if (val <= 0) continue;
+            String d = row.getOrDefault("date", "") + "|" + val;
+            if (!d.equals(lastKey)) {
+                out.add(val);
+                lastKey = d;
+            }
+        }
+        return out;
+    }
+
+    /** Extract a numeric value at index from an Open-Meteo hourly JSON array. */
+    static double extractHourlyArrayValue(String body, String fieldName, int idx, double def) {
+        try {
+            int hourlyIdx = body.indexOf("\"hourly\":");
+            int searchFrom = hourlyIdx != -1 ? hourlyIdx : 0;
+            int keyIdx = body.indexOf("\"" + fieldName + "\":", searchFrom);
+            if (keyIdx == -1) return def;
+            int arrStart = body.indexOf('[', keyIdx);
+            int arrEnd = body.indexOf(']', arrStart);
+            if (arrStart == -1 || arrEnd == -1) return def;
+            String[] parts = body.substring(arrStart + 1, arrEnd).split(",");
+            if (parts.length == 0) return def;
+            int safeIdx = Math.max(0, Math.min(idx, parts.length - 1));
+            return parseDouble(parts[safeIdx], def);
+        } catch (Exception e) {
+            return def;
+        }
+    }
+
+    /** Load festivals from festivals.csv and compute real days_away relative to today (rolling next occurrence if past). */
+    static List<Map<String, String>> loadComputedFestivals() throws IOException {
+        List<Map<String, String>> raw = new CsvStore(DATA_DIR + "/festivals.csv").readAll();
+        LocalDate todayDate = LocalDate.now(ZoneId.of("Asia/Kolkata"));
+        List<Map<String, String>> computed = new ArrayList<>();
+        for (Map<String, String> r : raw) {
+            String festName = r.getOrDefault("festival", r.getOrDefault("name", "Festival"));
+            String dateStr  = r.getOrDefault("date", todayDate.toString());
+            long daysAway   = 30;
+            try {
+                LocalDate fDate = LocalDate.parse(dateStr.trim());
+                while (ChronoUnit.DAYS.between(todayDate, fDate) < -7) {
+                    fDate = fDate.plusYears(1);
+                }
+                dateStr  = fDate.toString();
+                daysAway = ChronoUnit.DAYS.between(todayDate, fDate);
+            } catch (Exception ignored) {}
+
+            Map<String, String> m = new LinkedHashMap<>();
+            m.put("festival",       festName);
+            m.put("name",           festName);
+            m.put("date",           dateStr);
+            m.put("region",         r.getOrDefault("region", "Tamil Nadu"));
+            m.put("impact_crop",    r.getOrDefault("impact_crop", r.getOrDefault("crops", "")));
+            m.put("crops",          r.getOrDefault("impact_crop", r.getOrDefault("crops", "")));
+            m.put("impact_percent", r.getOrDefault("impact_percent", r.getOrDefault("price_rise", "+20")));
+            m.put("price_rise",     r.getOrDefault("impact_percent", r.getOrDefault("price_rise", "+20")));
+            m.put("type",           r.getOrDefault("type", "price_rise"));
+            m.put("days_away",      String.valueOf(daysAway));
+            m.put("advice",         daysAway >= 0 && daysAway <= 21
+                ? festName + " is in " + daysAway + " days — demand surge expected for " + m.get("impact_crop") + "."
+                : "Upcoming seasonal demand window for " + m.get("impact_crop") + ".");
+            computed.add(m);
+        }
+        computed.sort(Comparator.comparingLong(a -> (long) parseDouble(a.get("days_away"), 999)));
+        return computed;
+    }
+
+    static List<Map<String, String>> parseGovJsonRecords(String json) {
+        List<Map<String, String>> result = new ArrayList<>();
+        if (json == null || json.isEmpty()) return result;
+        int recIdx = json.indexOf("\"records\"");
+        if (recIdx == -1) return result;
+        int startBracket = json.indexOf('[', recIdx);
+        if (startBracket == -1) return result;
+
+        int endBracket = -1;
+        int depth = 0;
+        for (int i = startBracket; i < json.length(); i++) {
+            if (json.charAt(i) == '[') depth++;
+            else if (json.charAt(i) == ']') {
+                depth--;
+                if (depth == 0) { endBracket = i; break; }
+            }
+        }
+        if (endBracket == -1) return result;
+
+        String arrayContent = json.substring(startBracket + 1, endBracket);
+        int i = 0;
+        while (i < arrayContent.length()) {
+            int objStart = arrayContent.indexOf('{', i);
+            if (objStart == -1) break;
+            int objEnd = -1;
+            int objDepth = 0;
+            for (int j = objStart; j < arrayContent.length(); j++) {
+                if (arrayContent.charAt(j) == '{') objDepth++;
+                else if (arrayContent.charAt(j) == '}') {
+                    objDepth--;
+                    if (objDepth == 0) { objEnd = j; break; }
+                }
+            }
+            if (objEnd == -1) break;
+            String objStr = arrayContent.substring(objStart, objEnd + 1);
+            Map<String, String> parsed = parseJSON(objStr);
+            if (parsed.containsKey("commodity")) {
+                String comm = parsed.get("commodity");
+                String dist = parsed.getOrDefault("district", "");
+                String mkt  = parsed.getOrDefault("market", "");
+                String normCrop = normalizeCropName(comm);
+                String normMandi = normalizeMandiName(mkt, dist);
+
+                double minQ = parseDouble(parsed.get("min_price"), 0);
+                double maxQ = parseDouble(parsed.get("max_price"), 0);
+                double modQ = parseDouble(parsed.get("modal_price"), 0);
+
+                // Convert from ₹/Quintal to ₹/kg
+                double minKg = Math.round(minQ / 100.0);
+                double maxKg = Math.round(maxQ / 100.0);
+                double modKg = Math.round(modQ / 100.0);
+
+                String arrDate = parsed.getOrDefault("arrival_date", today()).replace("\\/", "/");
+
+                Map<String, String> row = new LinkedHashMap<>();
+                row.put("crop", normCrop);
+                row.put("mandi", normMandi);
+                row.put("min_price", String.format(Locale.US, "%.0f", Math.max(1, minKg)));
+                row.put("max_price", String.format(Locale.US, "%.0f", Math.max(1, maxKg)));
+                row.put("modal_price", String.format(Locale.US, "%.0f", Math.max(1, modKg)));
+                row.put("date", arrDate);
+                row.put("district", dist);
+                row.put("market", mkt);
+                result.add(row);
+            }
+            i = objEnd + 1;
+        }
+        return result;
+    }
+
+    static String normalizeCropName(String raw) {
+        if (raw == null) return "Unknown";
+        String lower = raw.toLowerCase();
+        if (lower.contains("tomato")) return "Tomato";
+        if (lower.contains("onion")) return "Onion";
+        if (lower.contains("banana")) return "Banana";
+        if (lower.contains("rice") || lower.contains("paddy")) return "Rice";
+        if (lower.contains("wheat")) return "Wheat";
+        if (lower.contains("sugarcane")) return "Sugarcane";
+        if (lower.contains("cotton")) return "Cotton";
+        if (lower.contains("mango")) return "Mango";
+        if (lower.contains("potato")) return "Potato";
+        if (lower.contains("chilli") || lower.contains("chili")) return "Chilli";
+        if (lower.contains("groundnut")) return "Groundnut";
+        if (lower.contains("coconut")) return "Coconut";
+        if (lower.contains("turmeric")) return "Turmeric";
+        if (lower.contains("maize") || lower.contains("corn")) return "Maize";
+        if (lower.contains("carrot")) return "Carrot";
+        if (lower.contains("beetroot")) return "Beetroot";
+        if (lower.contains("radish")) return "Radish";
+        if (lower.contains("cabbage")) return "Cabbage";
+        return raw;
+    }
+
+    static String normalizeMandiName(String mkt, String dist) {
+        String combined = (mkt + " " + dist).toLowerCase();
+        if (combined.contains("tiruppur") || combined.contains("thirupur") || combined.contains("coimbatore")) return "Coimbatore";
+        if (combined.contains("erode")) return "Erode";
+        if (combined.contains("salem")) return "Salem";
+        if (combined.contains("madurai")) return "Madurai";
+        if (combined.contains("chennai") || combined.contains("koyambedu")) return "Chennai";
+        if (combined.contains("trichy") || combined.contains("tiruchirappalli")) return "Trichy";
+        if (combined.contains("dindigul")) return "Dindigul";
+        if (combined.contains("tirunelveli")) return "Tirunelveli";
+        return dist != null && !dist.isEmpty() ? dist : "Coimbatore";
     }
 
     static double parseDouble(String s, double def) {

@@ -1,0 +1,17 @@
+.git/
+.gitignore
+*.class
+out/
+logs/
+*.log
+FarmPriceSystem/out/
+FarmPriceSystem/logs/
+FarmPriceSystem/backend/out/
+FarmPriceSystem/backend/logs/
+FarmPriceSystem/backend/config.properties
+config.properties
+.env
+node_modules/
+scratch/
+.DS_Store
+Thumbs.db

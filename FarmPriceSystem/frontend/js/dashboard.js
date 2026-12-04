@@ -151,23 +151,38 @@ const Dashboard = (() => {
       initials = words[0].substring(0, 2).toUpperCase();
     }
 
+    const producerLabel = Lang.get('profile.certified_producer') || 'Certified Producer';
+    const greetingWord = Lang.get(getGreetingKey()) || Lang.get('companion.good_morning') || 'Good Morning';
+    const commandCenterLabel = Lang.get('companion.greeting_sub') || 'Farmer Command Center';
+    const farmLocLabel = Lang.get('dossier.farm_location') || 'Farm Location:';
+
     // 1. Header User Profile Card Widget
     const headerUserName = document.getElementById('headerName') || document.querySelector('.user-profile-auth-widget .user-name');
     const headerUserRole = document.getElementById('headerRole') || document.querySelector('.user-profile-auth-widget .user-role');
     const headerAvatar = document.getElementById('headerAvatar') || document.querySelector('.user-profile-auth-widget .avatar-circle');
 
     if (headerUserName) headerUserName.textContent = name;
-    if (headerUserRole) headerUserRole.textContent = `${location} • Certified Producer`;
+    if (headerUserRole) headerUserRole.textContent = `${location} • ${producerLabel}`;
     if (headerAvatar) headerAvatar.textContent = initials;
 
     // 2. Main Greeting Card
     const mainHeading = document.getElementById('mainGreetingHeading') || document.querySelector('.greeting-main-heading');
     const tamilSubheading = document.getElementById('mainGreetingSubheading') || document.querySelector('.greeting-tamil-subheading');
     const metaStripLoc = document.getElementById('mainGreetingLocation') || document.querySelector('.greeting-meta-strip span:first-child');
+    const metaStripDate = document.getElementById('mainGreetingDate');
 
-    if (mainHeading) mainHeading.innerHTML = `Good Morning, ${name} 👨‍🌾`;
-    if (tamilSubheading) tamilSubheading.textContent = `காலை வணக்கம் • ${location} உழவர் மையம்`;
+    if (mainHeading) mainHeading.innerHTML = `${greetingWord}, ${name} 👨‍🌾`;
+    if (tamilSubheading) tamilSubheading.textContent = `${greetingWord} • ${location} ${commandCenterLabel}`;
     if (metaStripLoc) metaStripLoc.textContent = `📍 ${location}`;
+    if (metaStripDate) {
+      const now = new Date();
+      const lang = (window.Lang && window.Lang.getCurrent) ? Lang.getCurrent() : 'en';
+      const locale = lang === 'tamil' ? 'ta-IN' : lang === 'hindi' ? 'hi-IN' : 'en-IN';
+      metaStripDate.textContent = `📅 ${now.toLocaleDateString(locale, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}`;
+    }
+
+    // Trigger Live Real-Time Weather Fetch
+    fetchAndRenderWeather(farmer);
 
     // 3. CERTIFIED PRODUCER DOSSIER CARD
     const dossierAvatar = document.getElementById('dossierAvatar') || document.querySelector('.dossier-farmer-row .avatar-circle');
@@ -178,7 +193,7 @@ const Dashboard = (() => {
     if (dossierAvatar) dossierAvatar.textContent = initials;
     if (dossierName) dossierName.textContent = name;
     if (dossierLic) dossierLic.textContent = `APMC Lic #TN-FARM-${phone.slice(-4)}`;
-    if (dossierReg) dossierReg.textContent = `Farm Location: ${location}`;
+    if (dossierReg) dossierReg.textContent = `${farmLocLabel} ${location}`;
 
     // 4. Personal Details & Profile Display
     const personalNameEl = document.querySelector('#personalDetailsGrid .detail-item:first-child .detail-value');
@@ -195,7 +210,70 @@ const Dashboard = (() => {
     const sellerNames = document.querySelectorAll('.seller-profile-row span');
     
     sellerAvatars.forEach(av => av.textContent = initials);
-    sellerNames.forEach(sn => sn.textContent = `${name} • ${location}`);
+    sellerNames.forEach(sn => sn.textContent = `${name} • ${location} (${producerLabel})`);
+  }
+
+  // ============================
+  // REAL-TIME WEATHER FETCHER (Open-Meteo via Backend API)
+  // ============================
+  async function fetchAndRenderWeather(farmer) {
+    try {
+      const loc = (farmer && farmer.location) ? farmer.location : 'Coimbatore';
+      let lat = 11.0168, lon = 76.9558;
+      let district = 'Coimbatore';
+      if (loc) {
+        const parts = loc.split(',').map(s => s.trim());
+        if (parts.length > 1) district = parts[parts.length - 1];
+        else if (parts.length === 1 && parts[0]) district = parts[0];
+      }
+
+      try {
+        const storedGps = JSON.parse(localStorage.getItem('fps_farmer_gps') || sessionStorage.getItem('fps_farmer_gps') || 'null');
+        if (storedGps && storedGps.lat && storedGps.lon) {
+          lat = Number(storedGps.lat);
+          lon = Number(storedGps.lon);
+        }
+      } catch(e){}
+
+      const res = await fetch(`/api/weather?district=${encodeURIComponent(district)}&lat=${lat}&lng=${lon}`, {
+        signal: AbortSignal.timeout(7000)
+      });
+      const json = await res.json();
+      const data = (json && json.data) ? json.data : json;
+      if (!res.ok || !data || data.available === false) {
+        const condTag = document.querySelector('.weather-widget-zone .weather-condition-tag');
+        if (condTag) condTag.textContent = 'Weather feed unavailable';
+        const advisoryPill = document.querySelector('.weather-widget-zone .weather-advisory-pill');
+        if (advisoryPill) advisoryPill.textContent = (data && data.advisory) || 'Live weather temporarily unavailable';
+        return;
+      }
+
+      const tempLarge = document.querySelector('.weather-widget-zone .temp-large');
+      if (tempLarge) tempLarge.innerHTML = `${Math.round(Number(data.temperature))}<span>°C</span>`;
+
+      const condTag = document.querySelector('.weather-widget-zone .weather-condition-tag');
+      if (condTag) condTag.innerHTML = `${data.icon || '⛅'} ${data.condition || 'Clear'}`;
+
+      const windVal = Number(data.wind_speed ?? data.windSpeed ?? 0).toFixed(1);
+      const soilVal = data.soil_moisture || data.soilMoisture || 'N/A';
+
+      const gridDetails = document.querySelector('.weather-widget-zone .weather-grid-details');
+      if (gridDetails) {
+        gridDetails.innerHTML = `
+          <span>💧 Humidity: ${Math.round(Number(data.humidity))}%</span>
+          <span>💨 Wind: ${windVal} km/h</span>
+          <span>🌱 Soil: ${soilVal}</span>
+          <span>🛰️ ${data.district || 'Live'}</span>
+        `;
+      }
+
+      const advisoryPill = document.querySelector('.weather-widget-zone .weather-advisory-pill');
+      if (advisoryPill) {
+        advisoryPill.innerHTML = `💡 ${data.advisory}`;
+      }
+    } catch (err) {
+      console.warn('Live weather render fallback:', err);
+    }
   }
 
   // ============================
@@ -261,11 +339,31 @@ const Dashboard = (() => {
     renderSmartAlertCard();
   }
 
-  function renderTopPriceCard() {
+  async function renderTopPriceCard() {
     const el = document.getElementById('topPriceCard');
     if (!el) return;
 
-    // Find highest priced crop
+    try {
+      const res = await fetch('/api/prices/summary');
+      if (res.ok) {
+        const summary = await res.json();
+        if (summary && summary.commodities && summary.commodities.length > 0) {
+          const highest = summary.commodities.reduce((prev, curr) => (curr.avgPrice > prev.avgPrice) ? curr : prev, summary.commodities[0]);
+          const cropName = Lang.get(`crop.${highest.name.toLowerCase()}`) || highest.name;
+          el.innerHTML = `
+            <div class="sc-label" data-lang="dashboard.top_price_label">${Lang.get('dashboard.top_price_label') || 'Top Mandi Price'}</div>
+            <div class="sc-value">${cropName} — ₹${highest.avgPrice.toFixed(1)}/kg</div>
+            <div class="sc-sub">${highest.mandi || 'Tamil Nadu'} Mandi</div>
+            <span class="sc-trend up">↑ Live Gov Mandi Feed</span>
+          `;
+          return;
+        }
+      }
+    } catch(e) {
+      console.warn('Summary price fetch fallback:', e);
+    }
+
+    // Find highest priced crop from fallback
     let topCrop = null, topPrice = 0;
     for (const [crop, data] of Object.entries(PRICE_DATA)) {
       if (data.price > topPrice) {
@@ -573,14 +671,21 @@ const Dashboard = (() => {
       const unitStr = crop.unit || 'kg';
       const qtyText = `${qtyNum} ${unitStr}`;
 
-      let cropName = crop.name;
-      if (!cropName || cropName === cropId) {
-        cropName = Lang.get(`crop.${cropId}`) || cropId;
+      // Translate crop name
+      let cropName = Lang.get(`crop.${cropId}`);
+      if (!cropName || cropName === `crop.${cropId}`) {
+        cropName = crop.name || cropId;
       }
 
-      const stage = crop.stage || (idx % 2 === 0 ? 'Vegetative Stage' : 'Maturation Stage');
+      // Localize stage name
+      let stageKey = idx % 2 === 0 ? 'crops.stage_veg' : 'crops.stage_flower';
+      if (crop.stage && crop.stage.toLowerCase().includes('matur')) stageKey = 'crops.stage_mat';
+      const stage = Lang.get(stageKey) || crop.stage || 'Vegetative Stage';
+
       const health = crop.health || (90 + (idx * 3) % 9);
       const days = crop.daysToHarvest || (14 + (idx * 6) % 25);
+      const daysWord = Lang.get('crops.days_left') || 'Days';
+      const stockPrefix = Lang.get('crops.stock_prefix') || 'கையிருப்பு அளவு / Stock:';
       const moisture = 55 + (idx * 7) % 28;
       const soilTemp = 26 + (idx * 2) % 5;
 
@@ -600,7 +705,7 @@ const Dashboard = (() => {
         <div class="crop-card-body">
           <div class="crop-card-title-row">
             <span class="crop-card-name">${cropName}</span>
-            <span class="days-harvest-tag">⏳ ${days} Days</span>
+            <span class="days-harvest-tag">⏳ ${days} ${daysWord}</span>
           </div>
           <div class="crop-details-box">
             <span>💧 Moisture: ${moisture}%</span>
@@ -609,7 +714,7 @@ const Dashboard = (() => {
           <div class="crop-card-stock-block">
             <div class="stock-label-line">
               <span class="stock-icon">📦</span>
-              <span class="stock-label">கையிருப்பு அளவு / Stock:</span>
+              <span class="stock-label">${stockPrefix}</span>
             </div>
             <div class="stock-value-line">
               <strong class="stock-qty-number">${qtyNum}</strong>
@@ -729,6 +834,20 @@ const Dashboard = (() => {
       updateAllDashboardFarmerDetails(farmer);
     }).catch(() => {
       updateAllDashboardFarmerDetails(farmer);
+    });
+
+    // Re-render and re-apply on language switch
+    window.addEventListener('fps_language_changed', () => {
+      const activeFarmer = getFarmerProfile(checkAuth() || {});
+      updateAllDashboardFarmerDetails(activeFarmer);
+      renderGreeting(activeFarmer);
+      renderSummaryCards(activeFarmer);
+      renderPersonalDetails(activeFarmer);
+      renderLandDetails(activeFarmer);
+      renderCropCards(activeFarmer);
+      renderSalesHistory();
+      Lang.applyTranslations();
+      updateAllDashboardFarmerDetails(activeFarmer);
     });
 
     // Logout button
