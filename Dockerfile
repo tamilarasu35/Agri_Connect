@@ -17,4 +17,4 @@ ENV PORT=8080
 EXPOSE 8080
 
 # Seed any missing CSVs into mounted volume before starting server
-CMD ["sh", "-c", "mkdir -p data logs && for f in /app/seed-data/*.csv; do [ -e \"$f\" ] && [ ! -e \"data/$(basename \"$f\")\" ] && cp \"$f\" \"data/$(basename \"$f\")\"; done; exec java -Dfile.encoding=UTF-8 -cp out Main"]
+CMD ["sh", "-c", "mkdir -p data logs && for f in /app/seed-data/*.csv; do [ -e \"$f\" ] && [ ! -e \"data/$(basename \"$f\")\" ] && cp \"$f\" \"data/$(basename \"$f\")\"; done; exec java -Djava.net.preferIPv4Stack=true -Dfile.encoding=UTF-8 -cp out Main"]

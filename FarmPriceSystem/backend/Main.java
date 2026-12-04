@@ -668,6 +668,9 @@ public class Main {
             Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
             String mandi = Validator.sanitize(q.getOrDefault("mandi", "Coimbatore")).trim();
             if ("true".equalsIgnoreCase(q.get("refresh"))) {
+                if (LAST_GOV_STATUS != 200 && (System.currentTimeMillis() - LAST_GOV_ATTEMPT_TIME > 30_000L)) {
+                    LAST_GOV_ATTEMPT_TIME = 0;
+                }
                 syncGovMandiPrices();
             }
 
