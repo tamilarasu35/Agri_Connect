@@ -1,804 +1,844 @@
-crop,mandi,min_price,max_price,modal_price,date,district,market
-Tomato,Coimbatore,13,22,17,2026-03-17,Coimbatore,Coimbatore APMC
-Tomato,Salem,12,20,16,2026-03-17,Salem,Salem APMC
-Onion,Coimbatore,11,19,15,2026-03-17,Coimbatore,Coimbatore APMC
-Rice,Coimbatore,27,35,31,2026-03-17,Coimbatore,Coimbatore APMC
-Wheat,Coimbatore,23,31,27,2026-03-17,Coimbatore,Coimbatore APMC
-Sugarcane,Coimbatore,28,38,33,2026-03-17,Coimbatore,Coimbatore APMC
-Cotton,Erode,56,72,63,2026-03-17,Erode,Erode APMC
-Banana,Madurai,19,29,23,2026-03-17,Madurai,Madurai APMC
-Mango,Coimbatore,43,62,52,2026-03-17,Coimbatore,Coimbatore APMC
-Potato,Salem,16,23,19,2026-03-17,Salem,Salem APMC
-Chilli,Coimbatore,38,55,45,2026-03-17,Coimbatore,Coimbatore APMC
-Groundnut,Coimbatore,48,65,55,2026-03-17,Coimbatore,Coimbatore APMC
-Coconut,Coimbatore,13,21,17,2026-03-17,Coimbatore,Coimbatore APMC
-Turmeric,Erode,82,108,92,2026-03-17,Erode,Erode APMC
-Maize,Coimbatore,19,27,23,2026-03-17,Coimbatore,Coimbatore APMC
-Brinjal,Coimbatore,50,60,55,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Beans,Coimbatore,60,70,65,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Ridgeguard(Tori),Coimbatore,40,50,45,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Raddish,Coimbatore,15,20,18,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Green Avare(W),Coimbatore,50,60,55,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Drumstick,Coimbatore,25,30,28,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Lemon,Coimbatore,280,300,290,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Amla(Nelli Kai),Coimbatore,70,80,75,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Papaya,Erode,30,34,32,14/09/2026,Erode,Perundurai(Uzhavar Sandhai )
-Tomato,Erode,26,30,28,14/09/2026,Erode,Perundurai(Uzhavar Sandhai )
-Potato,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Coriander(Leaves),Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Tomato,Coimbatore,18,22,20,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Amaranthus,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Cowpea(Veg),Coimbatore,30,40,35,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Raddish,Coimbatore,15,20,18,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Onion,Coimbatore,80,90,85,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Mint(Pudina),Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Ginger(Green),Erode,130,140,135,23/09/2026,Erode,Perundurai(Uzhavar Sandhai )
-Bottle gourd,Erode,15,18,17,23/09/2026,Erode,Perundurai(Uzhavar Sandhai )
-Onion,Erode,55,60,58,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
-Cauliflower,Erode,25,30,28,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
-Amaranthus,Erode,35,40,38,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
-Cucumbar(Kheera),Erode,30,34,32,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai )
-Potato,Cuddalore,40,40,40,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Tomato,Cuddalore,25,35,30,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Pumpkin,Cuddalore,20,20,20,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Chilli,Cuddalore,50,50,50,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Banana,Coimbatore,50,60,55,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Brinjal,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Tapioca,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Snakeguard,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Drumstick,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Green Avare(W),Coimbatore,80,90,85,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Guava,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai )
-Coriander(Leaves),Erode,35,40,38,23/09/2026,Erode,Perundurai(Uzhavar Sandhai )
-Tomato,Ariyalur,30,36,33,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
-Cluster beans,Ariyalur,35,40,38,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
-Brinjal,Ariyalur,45,50,48,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
-Cabbage,Ariyalur,25,30,28,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
-Snakeguard,Ariyalur,30,35,33,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
-Chow Chow,Ariyalur,35,40,38,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai)
-Rice,Thiruvannamalai,33,36,34,23/09/2026,Thiruvannamalai,Arani APMC
-Potato,Dindigul,50,60,55,23/09/2026,Dindigul,Kodaikkanal(Uzhavar Sandhai)
-Ginger(Green),Thiruchirappalli,65,75,70,28/11/2026,Thiruchirappalli,Thuraiyur RM
-Carrot,Thiruchirappalli,40,45,43,28/11/2026,Thiruchirappalli,Thuraiyur RM
-Coconut,Thiruchirappalli,40,50,45,28/11/2026,Thiruchirappalli,Thuraiyur RM
-Papaya,Thiruchirappalli,30,40,35,28/11/2026,Thiruchirappalli,Thuraiyur RM
-Ginger(Green),Kallakurichi,80,80,80,28/11/2026,Kallakurichi,Ulundurpet RM
-Lemon,Kallakurichi,80,80,80,28/11/2026,Kallakurichi,Ulundurpet RM
-Mint(Pudina),Kallakurichi,30,30,30,28/11/2026,Kallakurichi,Ulundurpet RM
-Bottle gourd,Kallakurichi,15,15,15,28/11/2026,Kallakurichi,Ulundurpet RM
-Carrot,Coimbatore,30,40,35,28/11/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Cabbage,Coimbatore,15,20,18,28/11/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Bhindi(Ladies Finger),Thiruchirappalli,30,35,33,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Beans,Thiruchirappalli,35,40,38,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Cabbage,Thiruchirappalli,25,30,28,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Beetroot,Thiruchirappalli,40,45,43,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Coconut,Thiruchirappalli,40,50,45,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Tomato,Kallakurichi,24,24,24,04/12/2026,Kallakurichi,Ulundurpet RM
-Papaya,Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Ulundurpet RM
-Pumpkin,Kallakurichi,25,25,25,04/12/2026,Kallakurichi,Ulundurpet RM
-Mango,Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Ulundurpet RM
-Guava,Kallakurichi,80,80,80,04/12/2026,Kallakurichi,Ulundurpet RM
-Coconut,Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Ulundurpet RM
-Onion,Kallakurichi,45,45,45,04/12/2026,Kallakurichi,Ulundurpet RM
-Brinjal,Coimbatore,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Papaya,Coimbatore,20,30,25,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Tomato,Coimbatore,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Chilli,Coimbatore,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Carrot,Coimbatore,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Cabbage,Coimbatore,15,20,18,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Snakeguard,Coimbatore,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Coimbatore,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Lemon,Coimbatore,130,150,140,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Onion,Coimbatore,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Banana,Coimbatore,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Potato,Coimbatore,40,50,45,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Cauliflower,Erode,25,30,28,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Brinjal,Erode,30,34,32,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Chikoos(Sapota),Erode,35,38,37,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Ashgourd,Erode,18,20,19,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Raddish,Erode,20,25,23,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Green Avare(W),Erode,45,50,48,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Chow Chow,Erode,20,25,23,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Red gram/Arhar/Tur(whole),Dharmapuri,56,60,58,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Papaya,Dharmapuri,32,35,34,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Amaranthus,Dharmapuri,22,25,24,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Ridgeguard(Tori),Dharmapuri,34,36,35,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Green Avare(W),Dharmapuri,32,35,34,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Knool Khol,Dharmapuri,56,58,57,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Indian Beans(Seam),Dharmapuri,72,75,74,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Amla(Nelli Kai),Dharmapuri,56,60,58,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Groundnut,Dharmapuri,56,60,58,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Garlic,Dharmapuri,246,250,248,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai )
-Coriander(Leaves),Dharmapuri,58,60,59,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Dharmapuri,26,28,27,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Ashgourd,Dharmapuri,15,18,17,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Pumpkin,Dharmapuri,18,20,19,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Ginger(Green),Dharmapuri,86,90,88,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Raddish,Dharmapuri,16,18,17,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Lemon,Dharmapuri,145,150,148,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Potato,Dharmapuri,28,30,29,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Coconut,Dharmapuri,70,80,75,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai )
-Snakeguard,Dharmapuri,32,35,34,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai )
-Beetroot,Dharmapuri,45,50,48,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai )
-Capsicum,Dharmapuri,65,70,68,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai )
-Chow Chow,Dharmapuri,45,50,48,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai )
-Brinjal,Dindigul,45,50,48,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Papaya,Dindigul,40,50,45,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Cluster beans,Dindigul,35,40,38,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Chilli,Dindigul,70,80,75,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Ginger(Green),Dindigul,70,80,75,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Cabbage,Dindigul,35,40,38,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Dindigul,50,60,55,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Onion,Dindigul,60,70,65,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai )
-Bottle gourd,Dindigul,25,30,28,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Beans,Dindigul,50,60,55,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Coconut,Dindigul,60,65,63,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Carrot,Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Beetroot,Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Yam(Ratalu),Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Lemon,Dindigul,100,120,110,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Groundnut,Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai )
-Bitter gourd,Dindigul,40,45,43,04/12/2026,Dindigul,Palani(Uzhavar Sandhai )
-Garlic,Dindigul,220,250,235,04/12/2026,Dindigul,Palani(Uzhavar Sandhai )
-Coriander(Leaves),Erode,25,30,28,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai )
-Cluster beans,Erode,22,26,24,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai )
-Coconut,Erode,30,45,38,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai )
-Lemon,Erode,120,130,125,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai )
-Cluster beans,Kallakurichi,50,50,50,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Bitter gourd,Kallakurichi,70,70,70,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Chilli,Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Beans,Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Carrot,Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Amla(Nelli Kai),Kallakurichi,100,100,100,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Mint(Pudina),Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Maize,Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Banana,Kallakurichi,50,50,50,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai )
-Bottle gourd,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Kancheepuram,35,40,38,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai )
-Coconut,Kancheepuram,50,60,55,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai )
-Raddish,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai )
-Onion,Kancheepuram,50,60,55,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai )
-Potato,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai )
-Tomato,Kancheepuram,30,32,31,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai )
-Ashgourd,Kancheepuram,20,25,23,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai )
-Amaranthus,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai )
-Yam(Ratalu),Kancheepuram,40,50,45,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai )
-Banana,Kancheepuram,50,50,50,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai )
-Beans,Kancheepuram,35,50,43,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai )
-Cabbage,Kancheepuram,18,25,22,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai )
-Beetroot,Kancheepuram,30,40,35,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai )
-Pomegranate,Kancheepuram,180,240,210,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai )
-Lemon,Kancheepuram,80,100,90,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai )
-Thondekai,Kancheepuram,40,40,40,04/12/2026,Kancheepuram,Sunguvarchatram(Uzhavar Sandhai )
-Colacasia,Kancheepuram,40,40,40,04/12/2026,Kancheepuram,Sunguvarchatram(Uzhavar Sandhai )
-Papaya,Krishnagiri,25,30,28,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai )
-Ashgourd,Krishnagiri,20,25,23,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai )
-Cowpea(Veg),Krishnagiri,55,60,58,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai )
-Potato,Krishnagiri,55,60,58,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai )
-Tamarind Fruit,Krishnagiri,140,150,145,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai )
-Yam(Ratalu),Krishnagiri,35,40,38,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai )
-Mint(Pudina),Krishnagiri,35,40,38,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai )
-Tomato,Dharmapuri,20,25,23,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai)
-Cabbage,Dharmapuri,25,30,28,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai)
-Cucumbar(Kheera),Dharmapuri,40,45,43,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai)
-Bottle gourd,Mayiladuthurai,25,30,28,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai )
-Ashgourd,Mayiladuthurai,25,30,28,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai )
-Beans,Mayiladuthurai,70,80,75,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai )
-Potato,Mayiladuthurai,75,80,78,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai )
-Lime,Mayiladuthurai,35,40,38,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai )
-Banana,Mayiladuthurai,40,50,45,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai )
-Beetroot,Krishnagiri,25,30,28,04/12/2026,Krishnagiri,Denkanikottai(Uzhavar Sandhai )
-Raddish,Krishnagiri,16,18,17,04/12/2026,Krishnagiri,Denkanikottai(Uzhavar Sandhai )
-Chow Chow,Krishnagiri,16,18,17,04/12/2026,Krishnagiri,Denkanikottai(Uzhavar Sandhai )
-Tomato,Krishnagiri,20,25,23,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Chilli,Krishnagiri,50,55,53,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Betal Leaves,Krishnagiri,100,120,110,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Coconut,Krishnagiri,45,50,48,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Tube Flower,Krishnagiri,1400,1600,1500,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Colacasia,Krishnagiri,55,60,58,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Maize,Krishnagiri,25,30,28,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Apple,Krishnagiri,140,160,150,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Cauliflower,Krishnagiri,20,25,23,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai )
-Coriander(Leaves),Madurai,45,50,48,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Chikoos(Sapota),Madurai,90,100,95,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Tomato,Madurai,20,25,23,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Ashgourd,Madurai,16,18,17,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Carrot,Madurai,35,50,43,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Cabbage,Madurai,18,20,19,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Raddish,Madurai,28,30,29,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Thondekai,Madurai,30,36,33,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Green Avare(W),Madurai,50,55,53,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Mango,Madurai,60,70,65,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Pomegranate,Madurai,220,240,230,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Amla(Nelli Kai),Madurai,40,50,45,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Banana,Madurai,50,60,55,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Brinjal,Madurai,32,36,34,04/12/2026,Madurai,Usilampatti(Uzhavar Sandhai )
-Bottle gourd,Madurai,24,26,25,04/12/2026,Madurai,Usilampatti(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Namakkal,37,45,41,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Amaranthus,Namakkal,45,50,48,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Raddish,Namakkal,52,60,56,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Drumstick,Namakkal,115,120,118,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Namakkal,30,35,33,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Amla(Nelli Kai),Namakkal,85,90,88,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Mint(Pudina),Namakkal,45,50,48,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Pumpkin,Namakkal,21,25,23,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai )
-Banana,Namakkal,35,40,38,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai )
-Ridgeguard(Tori),Namakkal,54,60,57,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai )
-Green Avare(W),Namakkal,72,80,76,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai )
-Onion,Namakkal,54,60,57,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai )
-Cauliflower,Namakkal,20,35,28,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai )
-Coriander(Leaves),Namakkal,65,70,68,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai )
-Bitter gourd,Namakkal,60,64,62,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai )
-Cucumbar(Kheera),Namakkal,70,90,80,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai )
-Yam(Ratalu),Namakkal,70,75,73,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai )
-Pineapple,Namakkal,100,120,110,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai )
-Garlic,Namakkal,240,300,270,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Trichy,30,35,33,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Beans,Trichy,35,40,38,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Cabbage,Trichy,25,30,28,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Beetroot,Trichy,40,45,43,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Coconut,Trichy,40,50,45,04/12/2026,Thiruchirappalli,Thuraiyur RM
-Brinjal,Tiruppur,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Papaya,Tiruppur,20,30,25,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Tomato,Tiruppur,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Chilli,Tiruppur,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Carrot,Tiruppur,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Cabbage,Tiruppur,15,20,18,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Snakeguard,Tiruppur,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Tiruppur,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Lemon,Tiruppur,130,150,140,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Onion,Tiruppur,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Banana,Tiruppur,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Potato,Tiruppur,40,50,45,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai )
-Radish,Erode,20,25,23,04/12/2026,Erode,Perundurai(Uzhavar Sandhai )
-Radish,Dharmapuri,16,18,17,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai )
-Radish,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai )
-Radish,Krishnagiri,16,18,17,04/12/2026,Krishnagiri,Denkanikottai(Uzhavar Sandhai )
-Radish,Madurai,28,30,29,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai )
-Radish,Namakkal,52,60,56,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai )
-Brinjal,Namakkal,30,34,32,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai )
-Papaya,Namakkal,35,40,38,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai )
-Ginger(Green),Namakkal,80,85,83,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai )
-Capsicum,Namakkal,50,60,55,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai )
-Lemon,Namakkal,90,100,95,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai )
-Water Melon,Namakkal,18,20,19,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai )
-Beetroot,Namakkal,65,70,68,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai )
-Groundnut,Namakkal,55,60,58,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai )
-Beans,Thanjavur,46,46,46,04/12/2026,Thanjavur,Tirukattupalli(Uzhavar Sandhai )
-Snakeguard,Thanjavur,34,34,34,04/12/2026,Thanjavur,Tirukattupalli(Uzhavar Sandhai )
-Pumpkin,Madurai,16,18,17,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai )
-Ridgeguard(Tori),Madurai,30,50,40,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai )
-Colacasia,Madurai,50,60,55,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai )
-Mint(Pudina),Madurai,50,55,53,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai )
-Cauliflower,Madurai,25,30,28,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai )
-Amaranthus,Madurai,15,20,18,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Coconut,Madurai,62,62,62,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Beetroot,Madurai,46,50,48,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Cucumbar(Kheera),Madurai,36,36,36,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Capsicum,Madurai,48,50,49,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Yam(Ratalu),Madurai,54,54,54,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Indian Beans(Seam),Madurai,70,76,73,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Onion,Madurai,140,150,145,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Apple,Madurai,160,200,180,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Pineapple,Madurai,75,75,75,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Grapes,Madurai,100,100,100,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai )
-Brinjal,Perambalur,28,28,28,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Cluster beans,Perambalur,44,48,46,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Pumpkin,Perambalur,14,18,16,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Perambalur,35,40,38,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Amaranthus,Perambalur,25,30,28,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Chilli,Perambalur,52,56,54,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Beetroot,Perambalur,50,60,55,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Radish,Perambalur,25,28,27,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Green Avare(W),Perambalur,56,88,72,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Lemon,Perambalur,120,150,135,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Mushroom,Perambalur,275,275,275,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Apple,Perambalur,180,190,185,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai )
-Potato,Salem,35,40,38,04/12/2026,Salem,Mecheri(Uzhavar Sandhai)
-Coriander(Leaves),Ranipet,30,30,30,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Green Peas,Ranipet,80,80,80,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Chikoos(Sapota),Ranipet,50,60,55,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Ranipet,25,25,25,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Cowpea(Veg),Ranipet,60,60,60,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Coconut,Ranipet,40,50,45,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Guava,Ranipet,60,60,60,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Indian Beans(Seam),Ranipet,70,70,70,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Amla(Nelli Kai),Ranipet,50,60,55,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Onion,Ranipet,160,160,160,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Mint(Pudina),Ranipet,30,30,30,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Cauliflower,Ranipet,40,50,45,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai )
-Tomato,Ranipet,25,30,28,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Red gram/Arhar/Tur(whole),Ranipet,60,60,60,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Cucumbar(Kheera),Ranipet,20,25,23,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Chow Chow,Ranipet,30,30,30,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Mango,Ranipet,40,60,50,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Knool Khol,Ranipet,35,35,35,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Marigold(Calcutta),Ranipet,200,240,220,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Colacasia,Ranipet,30,40,35,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Rose(Local),Ranipet,180,240,210,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Banana,Ranipet,90,90,90,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai )
-Coriander(Leaves),Salem,16,18,17,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Tapioca,Salem,32,35,34,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Ginger(Green),Salem,66,70,68,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Beetroot,Salem,55,60,58,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Ridgeguard(Tori),Salem,38,40,39,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Chow Chow,Salem,32,35,34,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Drumstick,Salem,110,120,115,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Mint(Pudina),Salem,40,42,41,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Maize,Salem,32,35,34,04/12/2026,Salem,Ammapet(Uzhavar Sandhai )
-Cowpea(Veg),Salem,55,60,58,04/12/2026,Salem,Mettur(Uzhavar Sandhai )
-Cabbage,Salem,25,30,28,04/12/2026,Salem,Mettur(Uzhavar Sandhai )
-Radish,Salem,20,25,23,04/12/2026,Salem,Mettur(Uzhavar Sandhai )
-Garlic,Salem,250,280,265,04/12/2026,Salem,Mettur(Uzhavar Sandhai )
-Cauliflower,Salem,30,40,35,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Brinjal,Salem,20,24,22,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Mousambi(Sweet Lime),Salem,30,35,33,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Thondekai,Salem,45,50,48,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Capsicum,Salem,45,50,48,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Green Avare(W),Salem,45,48,47,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Salem,45,50,48,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Onion,Salem,60,65,63,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai )
-Papaya,Salem,25,30,28,04/12/2026,Salem,Thammampatti (Uzhavar Sandhai )
-Tomato,Salem,20,25,23,04/12/2026,Salem,Thammampatti (Uzhavar Sandhai )
-Cluster beans,Salem,35,40,38,04/12/2026,Salem,Thammampatti (Uzhavar Sandhai )
-Carrot,Salem,65,70,68,04/12/2026,Salem,Thammampatti (Uzhavar Sandhai )
-Snakeguard,Salem,26,30,28,04/12/2026,Salem,Thammampatti (Uzhavar Sandhai )
-Red gram/Arhar/Tur(whole),Salem,70,80,75,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai )
-Pumpkin,Salem,15,20,18,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Salem,35,40,38,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai )
-Knool Khol,Salem,40,46,43,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai )
-Lemon,Salem,180,200,190,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai )
-Amla(Nelli Kai),Salem,65,70,68,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai )
-Rose(Local),Salem,100,120,110,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai )
-Bitter gourd,Theni,54,54,54,04/12/2026,Theni,Chinnamanur(Uzhavar Sandhai )
-Snakeguard,Theni,27,27,27,04/12/2026,Theni,Chinnamanur(Uzhavar Sandhai )
-Beetroot,Theni,33,33,33,04/12/2026,Theni,Chinnamanur(Uzhavar Sandhai )
-Radish,Theni,24,24,24,04/12/2026,Theni,Chinnamanur(Uzhavar Sandhai )
-Chow Chow,Theni,24,24,24,04/12/2026,Theni,Chinnamanur(Uzhavar Sandhai )
-Green Peas,Theni,62,62,62,04/12/2026,Theni,Kambam(Uzhavar Sandhai )
-Tomato,Theni,25,25,25,04/12/2026,Theni,Kambam(Uzhavar Sandhai )
-Cluster beans,Theni,20,24,22,04/12/2026,Theni,Kambam(Uzhavar Sandhai )
-Amaranthus,Theni,20,25,23,04/12/2026,Theni,Kambam(Uzhavar Sandhai )
-Coconut,Theni,52,52,52,04/12/2026,Theni,Kambam(Uzhavar Sandhai )
-Carrot,Theni,40,42,41,04/12/2026,Theni,Kambam(Uzhavar Sandhai )
-Cabbage,Theni,25,25,25,04/12/2026,Theni,Kambam(Uzhavar Sandhai )
-Brinjal,Theni,20,24,22,04/12/2026,Theni,Theni(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Theni,30,34,32,04/12/2026,Theni,Theni(Uzhavar Sandhai )
-Banana,Theni,30,30,30,04/12/2026,Theni,Theni(Uzhavar Sandhai )
-Drumstick,Theni,120,150,135,04/12/2026,Theni,Theni(Uzhavar Sandhai )
-Mushroom,Theni,275,275,275,04/12/2026,Theni,Theni(Uzhavar Sandhai )
-Maize,Theni,50,50,50,04/12/2026,Theni,Theni(Uzhavar Sandhai )
-Grapes,Theni,100,100,100,04/12/2026,Theni,Theni(Uzhavar Sandhai )
-Pumpkin,Tirunelveli,10,12,11,04/12/2026,Tirunelveli,Kandiyaperi(Uzhavar Sandhai )
-Brinjal,Tirunelveli,20,25,23,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Coriander(Leaves),Tirunelveli,48,50,49,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Bitter gourd,Tirunelveli,45,55,50,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Bottle gourd,Tirunelveli,8,10,9,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Ashgourd,Tirunelveli,12,14,13,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Tapioca,Tirunelveli,35,40,38,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Cucumbar(Kheera),Tirunelveli,25,30,28,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Mint(Pudina),Tirunelveli,60,65,63,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Onion,Tirunelveli,45,56,51,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Banana,Tirunelveli,90,100,95,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai )
-Tomato,Tirunelveli,34,36,35,04/12/2026,Tirunelveli,NGO Colony(Uzhavar Sandhai )
-Green Peas,Tirunelveli,70,80,75,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Beans,Tirunelveli,35,40,38,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Coconut,Tirunelveli,56,58,57,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Snakeguard,Tirunelveli,18,20,19,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Beetroot,Tirunelveli,40,50,45,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Guava,Tirunelveli,60,80,70,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Yam(Ratalu),Tirunelveli,50,60,55,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Custard Apple(Sharifa),Tirunelveli,80,90,85,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Orange,Tirunelveli,100,120,110,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai )
-Coconut,Tiruppur,50,54,52,04/12/2026,Thiruppur,Kangayam(Uzhavar Sandhai )
-Cauliflower,Tiruppur,30,36,33,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai )
-Coriander(Leaves),Tiruppur,35,40,38,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai )
-Bottle gourd,Tiruppur,18,22,20,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai )
-Bhindi(Ladies Finger),Tiruppur,50,54,52,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai )
-Tapioca,Tiruppur,25,30,28,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai )
-Bitter gourd,Thiruvannamalai,50,60,55,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Ashgourd,Thiruvannamalai,16,20,18,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Amaranthus,Thiruvannamalai,12,15,14,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Thiruvannamalai,25,30,28,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Ginger(Green),Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Capsicum,Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Yam(Ratalu),Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Custard Apple(Sharifa),Thiruvannamalai,42,50,46,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Rose(Local),Thiruvannamalai,100,120,110,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Groundnut,Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai )
-Coconut,Thiruvannamalai,50,50,50,04/12/2026,Thiruvannamalai,Keelpennathur(Uzhavar Sandhai )
-Jasmine,Thiruvannamalai,250,350,300,04/12/2026,Thiruvannamalai,Keelpennathur(Uzhavar Sandhai )
-Potato,Thiruvannamalai,40,40,40,04/12/2026,Thiruvannamalai,Keelpennathur(Uzhavar Sandhai )
-Banana,Dharmapuri,30,32,31,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai )
-Beans,Dharmapuri,40,42,41,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai )
-Thondekai,Dharmapuri,50,52,51,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai )
-Onion,Dharmapuri,115,120,118,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai )
-Maize,Dharmapuri,28,30,29,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai )
-Coriander(Leaves),Thiruvannamalai,40,50,45,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai )
-Papaya,Thiruvannamalai,35,40,38,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai )
-Water Melon,Thiruvannamalai,30,36,33,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai )
-Cabbage,Thiruvannamalai,16,20,18,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai )
-Green Avare(W),Thiruvannamalai,40,50,45,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai )
-Banana,Thiruvannamalai,50,60,55,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai )
-Garlic,Thiruvannamalai,180,200,190,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai )
-Brinjal,Thiruvannamalai,35,40,38,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai )
-Tomato,Thiruvannamalai,30,35,33,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai )
-Beans,Thiruvannamalai,40,48,44,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai )
-Radish,Thiruvannamalai,20,24,22,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai )
-Knool Khol,Thiruvannamalai,35,40,38,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai )
-Coriander(Leaves),Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai )
-Chilli,Tiruvarur,50,50,50,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai )
-Cabbage,Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai )
-Lime,Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai )
-Lemon,Tiruvarur,120,120,120,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai )
-Papaya,Pudukkottai,35,40,38,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Cluster beans,Pudukkottai,45,50,48,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Pumpkin,Pudukkottai,10,15,13,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Chilli,Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Banana,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Radish,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Drumstick,Pudukkottai,80,90,85,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Onion,Pudukkottai,60,70,65,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Potato,Pudukkottai,60,70,65,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai )
-Brinjal,Cuddalore,50,50,50,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai )
-Bitter gourd,Cuddalore,50,50,50,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai )
-Pumpkin,Cuddalore,20,20,20,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Cuddalore,30,30,30,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai )
-Snakeguard,Cuddalore,30,30,30,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai )
-Ridgeguard(Tori),Cuddalore,60,60,60,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai )
-Guava,Cuddalore,50,50,50,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai )
-Coriander(Leaves),Cuddalore,50,50,50,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai )
-Bottle gourd,Cuddalore,25,25,25,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai )
-Onion,Cuddalore,120,120,120,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai )
-Banana,Cuddalore,70,80,75,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai )
-Potato,Cuddalore,40,50,45,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai )
-Bottle gourd,Thanjavur,25,25,25,04/12/2026,Thanjavur,Peravurani(Uzhavar Sandhai)
-Coconut,Thanjavur,50,50,50,04/12/2026,Thanjavur,Peravurani(Uzhavar Sandhai)
-Radish,Thanjavur,34,34,34,04/12/2026,Thanjavur,Peravurani(Uzhavar Sandhai)
-Green Avare(W),Thanjavur,54,54,54,04/12/2026,Thanjavur,Peravurani(Uzhavar Sandhai)
-Brinjal,Karur,40,50,45,04/12/2026,Karur,Pallapatti (Uzhavar Sandhai )
-Bhindi(Ladies Finger),Karur,35,40,38,04/12/2026,Karur,Pallapatti (Uzhavar Sandhai )
-Lemon,Karur,80,100,90,04/12/2026,Karur,Pallapatti (Uzhavar Sandhai )
-Bitter gourd,Karur,40,50,45,04/12/2026,Karur,Velayuthampalayam(Uzhavar Sandhai )
-Coconut,Karur,50,60,55,04/12/2026,Karur,Velayuthampalayam(Uzhavar Sandhai )
-Snakeguard,Karur,32,40,36,04/12/2026,Karur,Velayuthampalayam(Uzhavar Sandhai )
-Onion,Karur,120,130,125,04/12/2026,Karur,Velayuthampalayam(Uzhavar Sandhai )
-Coriander(Leaves),Karur,45,50,48,04/12/2026,Karur,Vengamedu(Uzhavar Sandhai )
-Banana,Karur,25,30,28,04/12/2026,Karur,Vengamedu(Uzhavar Sandhai )
-Ridgeguard(Tori),Karur,50,55,53,04/12/2026,Karur,Vengamedu(Uzhavar Sandhai )
-Coriander(Leaves),Theni,35,35,35,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Bottle gourd,Theni,15,15,15,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Ashgourd,Theni,15,15,15,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Pumpkin,Theni,18,18,18,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Chilli,Theni,60,60,60,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Ridgeguard(Tori),Theni,36,36,36,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Knool Khol,Theni,34,34,34,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Indian Beans(Seam),Theni,58,58,58,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Cauliflower,Theni,35,35,35,04/12/2026,Theni,Devaram(Uzhavar Sandhai )
-Chikoos(Sapota),Salem,40,50,45,04/12/2026,Salem,Attayampatti(Uzhavar Sandhai )
-Bitter gourd,Salem,40,50,45,04/12/2026,Salem,Attayampatti(Uzhavar Sandhai )
-Banana,Salem,25,30,28,04/12/2026,Salem,Attayampatti(Uzhavar Sandhai )
-Brinjal,Sivagangai,34,38,36,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Coriander(Leaves),Sivagangai,46,52,49,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Chikoos(Sapota),Sivagangai,42,62,52,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Ashgourd,Sivagangai,18,20,19,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Bhindi(Ladies Finger),Sivagangai,28,32,30,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Onion,Sivagangai,54,64,59,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Papaya,Sivagangai,46,52,49,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Knool Khol,Sivagangai,46,52,49,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Lemon,Sivagangai,145,155,150,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai )
-Bottle gourd,Sivagangai,28,30,29,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai )
-Pumpkin,Sivagangai,20,22,21,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai )
-Ridgeguard(Tori),Sivagangai,40,42,41,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai )
-Ashgourd,Salem,18,20,19,04/12/2026,Salem,Edapadi (Uzhavar Sandhai )
-Chilli,Salem,45,50,48,04/12/2026,Salem,Edapadi (Uzhavar Sandhai )
-Amaranthus,Salem,20,24,22,04/12/2026,Salem,Elampillai(Uzhavar Sandhai )
-Marigold(Calcutta),Salem,70,80,75,04/12/2026,Salem,Elampillai(Uzhavar Sandhai )
-Beans,Salem,40,50,45,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai )
-Colacasia,Salem,55,60,58,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai )
-Apple,Salem,140,150,145,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai )
-Amaranthus,Sivagangai,30,40,35,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai )
-Carrot,Sivagangai,36,52,44,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai )
-Chow Chow,Sivagangai,22,26,24,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai )
-Potato,Sivagangai,56,62,59,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai )
-Tomato,Sivagangai,26,30,28,04/12/2026,Sivagangai,Karaikudi(Uzhavar Sandhai )
-Green Avare(W),Sivagangai,50,60,55,04/12/2026,Sivagangai,Karaikudi(Uzhavar Sandhai )
-Yam(Ratalu),Sivagangai,60,70,65,04/12/2026,Sivagangai,Karaikudi(Uzhavar Sandhai )
-Coconut,Sivagangai,65,68,67,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai )
-Drumstick,Sivagangai,90,95,93,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Sivagangai,45,50,48,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai )
-Brinjal,Thanjavur,34,44,39,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Tomato,Thanjavur,34,34,34,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Ashgourd,Thanjavur,30,30,30,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Chilli,Thanjavur,54,54,54,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Tapioca,Thanjavur,30,30,30,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Capsicum,Thanjavur,60,60,60,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Mango,Thanjavur,80,110,95,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Yam(Ratalu),Thanjavur,70,70,70,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Onion,Thanjavur,50,70,60,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Potato,Thanjavur,34,34,34,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Garlic,Thanjavur,200,200,200,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai )
-Pumpkin,Thanjavur,20,20,20,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Banana,Thanjavur,50,50,50,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Ginger(Green),Thanjavur,90,200,145,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Carrot,Thanjavur,70,70,70,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Beetroot,Thanjavur,50,50,50,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Guava,Thanjavur,100,100,100,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Indian Beans(Seam),Thanjavur,76,76,76,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Apple,Thanjavur,200,200,200,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai )
-Ashgourd,Trichy,16,16,16,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Banana,Trichy,30,30,30,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Tapioca,Trichy,48,48,48,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Potato,Trichy,60,66,63,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Chow Chow,Trichy,32,32,32,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Drumstick,Trichy,130,150,140,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Lime,Trichy,40,40,40,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Pomegranate,Trichy,200,200,200,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Indian Beans(Seam),Trichy,70,70,70,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Onion,Trichy,120,160,140,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Maize,Trichy,30,30,30,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai )
-Bottle gourd,Trichy,24,24,24,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai )
-Knool Khol,Trichy,36,36,36,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai )
-Guava,Trichy,90,90,90,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Trichy,36,36,36,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai )
-Amla(Nelli Kai),Trichy,70,70,70,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai )
-Cauliflower,Trichy,40,40,40,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai )
-Coriander(Leaves),Trichy,30,30,30,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai )
-Pumpkin,Trichy,15,15,15,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai )
-Snakeguard,Trichy,30,36,33,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai )
-Radish,Trichy,30,35,33,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai )
-Thondekai,Trichy,40,40,40,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai )
-Lemon,Trichy,150,150,150,04/12/2026,Thiruchirappalli,Manapparai(Uzhavar Sandhai )
-Papaya,Trichy,30,36,33,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai )
-Green Avare(W),Trichy,46,60,53,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai )
-Mint(Pudina),Trichy,50,60,55,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai )
-Bitter gourd,Trichy,56,56,56,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai )
-Cowpea(Veg),Trichy,46,46,46,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai )
-Carrot,Trichy,64,64,64,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai )
-Papaya,Virudhunagar,40,45,43,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Bottle gourd,Virudhunagar,15,20,18,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Pumpkin,Virudhunagar,25,30,28,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Virudhunagar,25,30,28,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Beans,Virudhunagar,50,60,55,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Chow Chow,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Yam(Ratalu),Virudhunagar,60,70,65,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Turnip,Virudhunagar,60,70,65,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Mint(Pudina),Virudhunagar,60,65,63,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai )
-Chikoos(Sapota),Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Sathur(Uzhavar Sandhai )
-Ashgourd,Virudhunagar,20,25,23,04/12/2026,Virudhunagar,Sathur(Uzhavar Sandhai )
-Amaranthus,Virudhunagar,25,30,28,04/12/2026,Virudhunagar,Sathur(Uzhavar Sandhai )
-Ridgeguard(Tori),Virudhunagar,45,50,48,04/12/2026,Virudhunagar,Sathur(Uzhavar Sandhai )
-Green Avare(W),Virudhunagar,90,100,95,04/12/2026,Virudhunagar,Sathur(Uzhavar Sandhai )
-Cauliflower,Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Sathur(Uzhavar Sandhai )
-Carrot,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Sivakasi(Uzhavar Sandhai )
-Cabbage,Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Sivakasi(Uzhavar Sandhai )
-Banana,Virudhunagar,40,50,45,04/12/2026,Virudhunagar,Sivakasi(Uzhavar Sandhai )
-Potato,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Sivakasi(Uzhavar Sandhai )
-Brinjal,Virudhunagar,40,50,45,04/12/2026,Virudhunagar,Thalavaipuram(Uzhavar Sandhai )
-Bitter gourd,Virudhunagar,55,60,58,04/12/2026,Virudhunagar,Virudhunagar(Uzhavar Sandhai )
-Brinjal,Chengalpet,35,40,38,04/12/2026,Chengalpet,Chengalpet(Uzhavar Sandhai )
-Cluster beans,Chengalpet,40,50,45,04/12/2026,Chengalpet,Chengalpet(Uzhavar Sandhai )
-Ginger(Green),Chengalpet,160,180,170,04/12/2026,Chengalpet,Chengalpet(Uzhavar Sandhai )
-Snakeguard,Chengalpet,35,40,38,04/12/2026,Chengalpet,Chengalpet(Uzhavar Sandhai )
-Capsicum,Chengalpet,50,60,55,04/12/2026,Chengalpet,Chengalpet(Uzhavar Sandhai )
-Bitter gourd,Chengalpet,40,40,40,04/12/2026,Chengalpet,Madhuranthagam(Uzhavar Sandhai )
-Mint(Pudina),Chengalpet,30,30,30,04/12/2026,Chengalpet,Madhuranthagam(Uzhavar Sandhai )
-Banana,Chengalpet,32,32,32,04/12/2026,Chengalpet,Medavakkam(Uzhavar Sandhai )
-Rose(Local),Chengalpet,90,110,100,04/12/2026,Chengalpet,Medavakkam(Uzhavar Sandhai )
-Onion,Chengalpet,50,60,55,04/12/2026,Chengalpet,Medavakkam(Uzhavar Sandhai )
-Pumpkin,Chengalpet,30,35,33,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai )
-Carrot,Chengalpet,40,40,40,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai )
-Radish,Chengalpet,40,40,40,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai )
-Drumstick,Chengalpet,80,80,80,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai )
-Potato,Chengalpet,40,40,40,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai )
-Amaranthus,Chengalpet,25,30,28,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai )
-Thondekai,Chengalpet,40,50,45,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai )
-Lemon,Chengalpet,120,140,130,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai )
-Ashgourd,Kannyiakumari,22,25,24,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Kannyiakumari,55,60,58,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Chilli,Kannyiakumari,85,90,88,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Banana,Kannyiakumari,55,60,58,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Coconut,Kannyiakumari,52,55,54,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Snakeguard,Kannyiakumari,35,40,38,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Drumstick,Kannyiakumari,130,140,135,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Onion,Kannyiakumari,140,150,145,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai )
-Tomato,Chengalpet,30,35,33,04/12/2026,Chengalpet,Jameenrayapettai(Uzhavar Sandhai )
-Tube Rose(Loose),Chengalpet,80,100,90,04/12/2026,Chengalpet,Jameenrayapettai(Uzhavar Sandhai )
-Apple,Chengalpet,180,200,190,04/12/2026,Chengalpet,Jameenrayapettai(Uzhavar Sandhai )
-Tomato,Tiruvarur,30,34,32,04/12/2026,Tiruvarur,Valangaiman RM
-Bhindi(Ladies Finger),Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Valangaiman RM
-Banana,Tiruvarur,50,50,50,04/12/2026,Tiruvarur,Valangaiman RM
-Snakeguard,Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Valangaiman RM
-Radish,Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Valangaiman RM
-Rice,Villupuram,23,42,33,04/12/2026,Villupuram,Avalurpet RM
-Bitter gourd,Villupuram,50,50,50,04/12/2026,Villupuram,Tindivanam RM
-Chilli,Villupuram,50,50,50,04/12/2026,Villupuram,Tindivanam RM
-Cowpea(Veg),Villupuram,60,60,60,04/12/2026,Villupuram,Tindivanam RM
-Coconut,Villupuram,60,60,60,04/12/2026,Villupuram,Tindivanam RM
-Cabbage,Villupuram,35,35,35,04/12/2026,Villupuram,Tindivanam RM
-Snakeguard,Villupuram,30,30,30,04/12/2026,Villupuram,Tindivanam RM
-Beetroot,Villupuram,40,40,40,04/12/2026,Villupuram,Tindivanam RM
-Capsicum,Villupuram,50,50,50,04/12/2026,Villupuram,Tindivanam RM
-Chow Chow,Villupuram,36,36,36,04/12/2026,Villupuram,Tindivanam RM
-Yam(Ratalu),Villupuram,60,60,60,04/12/2026,Villupuram,Tindivanam RM
-Rose(Local),Villupuram,300,300,300,04/12/2026,Villupuram,Tindivanam RM
-Onion,Villupuram,58,58,58,04/12/2026,Villupuram,Tindivanam RM
-Ashgourd,Tiruppur,15,24,20,04/12/2026,Thiruppur,Udumalpettai RM
-Guava,Tiruppur,90,105,98,04/12/2026,Thiruppur,Udumalpettai RM
-Papaya,Vellore,25,30,28,04/12/2026,Vellore,Vellore RM
-Cluster beans,Vellore,50,50,50,04/12/2026,Vellore,Vellore RM
-Amaranthus,Vellore,40,40,40,04/12/2026,Vellore,Vellore RM
-Marigold(Calcutta),Vellore,40,50,45,04/12/2026,Vellore,Vellore RM
-Indian Beans(Seam),Vellore,50,60,55,04/12/2026,Vellore,Vellore RM
-Onion,Vellore,130,140,135,04/12/2026,Vellore,Vellore RM
-Rose(Local),Vellore,110,120,115,04/12/2026,Vellore,Vellore RM
-Red gram/Arhar/Tur(whole),Thirupathur,60,60,60,04/12/2026,Thirupathur,Thirupathur RM
-Green Peas,Thirupathur,80,80,80,04/12/2026,Thirupathur,Thirupathur RM
-Bottle gourd,Thirupathur,20,20,20,04/12/2026,Thirupathur,Thirupathur RM
-Chilli,Thirupathur,50,50,50,04/12/2026,Thirupathur,Thirupathur RM
-Chow Chow,Thirupathur,30,30,30,04/12/2026,Thirupathur,Thirupathur RM
-Coconut,Thirupathur,30,30,30,04/12/2026,Thirupathur,Thirupathur RM
-Maize,Thirupathur,40,40,40,04/12/2026,Thirupathur,Thirupathur RM
-Green Peas,Madurai,60,65,63,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai )
-Mousambi(Sweet Lime),Madurai,65,70,68,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Madurai,26,30,28,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai )
-Beans,Madurai,45,50,48,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai )
-Tapioca,Madurai,36,40,38,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai )
-Drumstick,Madurai,90,160,125,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai )
-Guava,Madurai,70,80,75,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai )
-Onion,Erode,100,120,110,04/12/2026,Erode,Thalavadi(Uzhavar Sandhai )
-Potato,Erode,36,40,38,04/12/2026,Erode,Thalavadi(Uzhavar Sandhai )
-Tomato,Cuddalore,35,35,35,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Ashgourd,Cuddalore,20,25,23,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Amaranthus,Cuddalore,20,25,23,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Coconut,Cuddalore,60,60,60,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Carrot,Cuddalore,60,60,60,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Lemon,Cuddalore,120,120,120,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Mint(Pudina),Cuddalore,50,50,50,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai )
-Chikoos(Sapota),Krishnagiri,35,40,38,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Water Melon,Krishnagiri,20,25,23,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Krishnagiri,30,34,32,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Onion,Krishnagiri,50,55,53,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Beans,Krishnagiri,40,45,43,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Tapioca,Krishnagiri,25,30,28,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Knool Khol,Krishnagiri,45,50,48,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Indian Beans(Seam),Krishnagiri,60,65,63,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Garlic,Krishnagiri,220,240,230,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Nagapattinam,50,60,55,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai )
-Banana,Nagapattinam,29,33,31,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai )
-Beetroot,Nagapattinam,40,45,43,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai )
-Cucumbar(Kheera),Nagapattinam,97,97,97,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai )
-Drumstick,Nagapattinam,70,70,70,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai )
-Tamarind Fruit,Nagapattinam,142,160,151,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai )
-Brinjal,Thenkasi,75,80,78,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Papaya,Thenkasi,30,35,33,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Cluster beans,Thenkasi,35,40,38,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Amaranthus,Thenkasi,15,20,18,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Thenkasi,45,50,48,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Yam(Ratalu),Thenkasi,60,65,63,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Amla(Nelli Kai),Thenkasi,65,70,68,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Mint(Pudina),Thenkasi,75,80,78,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Onion,Thenkasi,60,65,63,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai )
-Coriander(Leaves),Thenkasi,50,50,50,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Bitter gourd,Thenkasi,50,60,55,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Pumpkin,Thenkasi,15,15,15,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Banana,Thenkasi,30,35,33,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Beans,Thenkasi,50,50,50,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Radish,Thenkasi,35,35,35,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Drumstick,Thenkasi,120,120,120,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Mango,Thenkasi,50,50,50,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Colacasia,Thenkasi,60,60,60,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai )
-Brinjal,Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Coriander(Leaves),Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Beetroot,Pudukkottai,60,65,63,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Chow Chow,Pudukkottai,30,35,33,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Coconut,Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Yam(Ratalu),Pudukkottai,60,70,65,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Lemon,Pudukkottai,120,130,125,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Mushroom,Pudukkottai,240,250,245,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai )
-Cluster beans,Thanjavur,36,36,36,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai )
-Lemon,Thanjavur,200,200,200,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai )
-Green Peas,The Nilgiris,80,100,90,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Tomato,The Nilgiris,30,35,33,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Amaranthus,The Nilgiris,55,60,58,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Beans,The Nilgiris,45,50,48,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Cucumbar(Kheera),The Nilgiris,25,30,28,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Thondekai,The Nilgiris,35,40,38,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Knool Khol,The Nilgiris,25,30,28,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Lemon,The Nilgiris,100,110,105,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Amla(Nelli Kai),The Nilgiris,80,90,85,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Onion,The Nilgiris,50,55,53,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Banana,The Nilgiris,35,50,43,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Grapes,The Nilgiris,100,120,110,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai )
-Ginger(Green),Theni,55,60,58,04/12/2026,Theni,Andipatti(Uzhavar Sandhai )
-Colacasia,Theni,58,60,59,04/12/2026,Theni,Andipatti(Uzhavar Sandhai )
-Mint(Pudina),Theni,58,60,59,04/12/2026,Theni,Andipatti(Uzhavar Sandhai )
-Onion,Theni,56,60,58,04/12/2026,Theni,Andipatti(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Theni,40,40,40,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai )
-Lemon,Theni,110,110,110,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai )
-Potato,Theni,28,28,28,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai )
-Coconut,Tiruvarur,44,44,44,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai )
-Drumstick,Tiruvarur,130,130,130,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai )
-Onion,Tiruvarur,44,44,44,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai )
-Cluster beans,Tiruvarur,38,38,38,04/12/2026,Tiruvarur,Tiruvarur(Uzhavar Sandhai )
-Mint(Pudina),Tiruvarur,50,50,50,04/12/2026,Tiruvarur,Tiruvarur(Uzhavar Sandhai )
-Radish,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Aruppukottai(Uzhavar Sandhai )
-Thondekai,Virudhunagar,40,45,43,04/12/2026,Virudhunagar,Aruppukottai(Uzhavar Sandhai )
-Coriander(Leaves),Villupuram,40,40,40,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai )
-Cucumbar(Kheera),Villupuram,45,45,45,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai )
-Thondekai,Villupuram,46,46,46,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai )
-Mint(Pudina),Villupuram,50,50,50,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai )
-Groundnut,Villupuram,70,70,70,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai )
-Beetroot,Thiruvallur,50,50,50,04/12/2026,Thiruvallur,Tiruthani(Uzhavar Sandhai )
-Chow Chow,Thiruvallur,40,40,40,04/12/2026,Thiruvallur,Tiruthani(Uzhavar Sandhai )
-Mint(Pudina),Thiruvallur,60,60,60,04/12/2026,Thiruvallur,Tiruthani(Uzhavar Sandhai )
-Lemon,Virudhunagar,150,160,155,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai )
-Coconut,Virudhunagar,55,60,58,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai )
-Snakeguard,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai )
-Guava,Virudhunagar,45,50,48,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai )
-Onion,Virudhunagar,150,160,155,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai )
-Bitter gourd,Thiruvallur,50,50,50,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai )
-Ashgourd,Thiruvallur,30,30,30,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai )
-Banana,Thiruvallur,40,40,40,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai )
-Coconut,Thiruvallur,30,30,30,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai )
-Onion,Thiruvallur,60,60,60,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai )
-Ashgourd,Vellore,30,30,30,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai )
-Chilli,Vellore,45,50,48,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai )
-Grapes,Vellore,100,100,100,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai )
-Chilli,Madurai,60,65,63,04/12/2026,Madurai,Thirumangalam(Uzhavar Sandhai )
-Lemon,Madurai,140,150,145,04/12/2026,Madurai,Thirumangalam(Uzhavar Sandhai )
-Elephant Yam(Suran)/Amorphophallus,Madurai,40,45,43,04/12/2026,Madurai,Melur(Uzhavar Sandhai )
-Bottle gourd,Karur,15,20,18,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai)
-Tapioca,Karur,30,35,33,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai)
-Chow Chow,Karur,30,35,33,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai)
-Guava,Karur,80,100,90,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai)
-Elephant Yam(Suran)/Amorphophallus,Karur,35,40,38,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai)
-Yam(Ratalu),Karur,60,70,65,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai)
-Amla(Nelli Kai),Karur,60,70,65,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai)
-Coconut,Salem,55,60,58,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai)
-Custard Apple(Sharifa),Salem,30,35,33,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai)
-Groundnut,Salem,80,80,80,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai)
-Bitter gourd,Pudukkottai,40,50,45,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai )
-Bottle gourd,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai )
-Ashgourd,Pudukkottai,10,15,13,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai )
-Snakeguard,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai )
-Ridgeguard(Tori),Pudukkottai,30,40,35,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai )
-Tomato,Nagapattinam,40,45,43,04/12/2026,Nagapattinam,Vedaranyam(Uzhavar Sandhai)
-Ginger(Green),Nagapattinam,195,200,198,04/12/2026,Nagapattinam,Vedaranyam(Uzhavar Sandhai)
-Mango,Nagapattinam,42,45,44,04/12/2026,Nagapattinam,Vedaranyam(Uzhavar Sandhai)
-Bhindi(Ladies Finger),Vellore,35,40,38,04/12/2026,Vellore,Perampet(Uzhavar Sandhai)
-Knool Khol,Vellore,30,36,33,04/12/2026,Vellore,Perampet(Uzhavar Sandhai)
-Coconut,Vellore,25,30,28,04/12/2026,Vellore,Perampet(Uzhavar Sandhai)
-Lemon,Vellore,130,140,135,04/12/2026,Vellore,Perampet(Uzhavar Sandhai)
-Potato,Vellore,30,36,33,04/12/2026,Vellore,Perampet(Uzhavar Sandhai)
-Groundnut,Vellore,65,70,68,04/12/2026,Vellore,Perampet(Uzhavar Sandhai)
-Banana,Vellore,60,60,60,04/12/2026,Vellore,Perampet(Uzhavar Sandhai)
-Chilli,Karur,54,60,57,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Ginger(Green),Karur,75,80,78,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Beetroot,Karur,45,50,48,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Thondekai,Karur,45,50,48,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Drumstick,Karur,70,80,75,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Mango,Karur,70,80,75,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Mint(Pudina),Karur,50,60,55,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Maize,Karur,45,50,48,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai )
-Coriander(Leaves),Chengalpet,50,60,55,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai )
-Bhindi(Ladies Finger),Chengalpet,50,60,55,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai )
-Tapioca,Chengalpet,40,50,45,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai )
-Coconut,Chengalpet,60,70,65,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai )
-Pomegranate,Chengalpet,180,190,185,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai )
-Garlic,Chengalpet,260,300,280,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai )
-Cluster beans,Thirupathur,40,40,40,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai )
-Amaranthus,Thirupathur,30,30,30,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai )
-Mango,Thirupathur,60,60,60,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai )
-Guava,Thirupathur,40,40,40,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai )
-Onion,Thirupathur,150,150,150,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai )
-Pumpkin,Tiruppur,20,25,23,04/12/2026,Thiruppur,Dharapuram(Uzhavar Sandhai )
-Cowpea(Veg),Tiruppur,35,40,38,04/12/2026,Thiruppur,Dharapuram(Uzhavar Sandhai )
-Beans,Tiruppur,55,60,58,04/12/2026,Thiruppur,Dharapuram(Uzhavar Sandhai )
-Mango,Tiruppur,70,80,75,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai )
-Beetroot,Tiruppur,30,35,33,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai )
-Radish,Tiruppur,35,40,38,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai )
-Chow Chow,Tiruppur,25,30,28,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai )
-Drumstick,Tiruppur,90,100,95,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai )
-Coriander(Leaves),Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Kallakurichi(Uzhavar Sandhai )
-Chikoos(Sapota),Kallakurichi,50,50,50,04/12/2026,Kallakurichi,Kallakurichi(Uzhavar Sandhai )
+crop,mandi,min_price,max_price,modal_price,date,district,market,variety
+Tomato,Coimbatore,13,22,17,2026-03-17,Coimbatore,Coimbatore APMC,
+Tomato,Salem,12,20,16,2026-03-17,Salem,Salem APMC,
+Onion,Coimbatore,11,19,15,2026-03-17,Coimbatore,Coimbatore APMC,
+Rice,Coimbatore,27,35,31,2026-03-17,Coimbatore,Coimbatore APMC,
+Wheat,Coimbatore,23,31,27,2026-03-17,Coimbatore,Coimbatore APMC,
+Sugarcane,Coimbatore,28,38,33,2026-03-17,Coimbatore,Coimbatore APMC,
+Cotton,Erode,56,72,63,2026-03-17,Erode,Erode APMC,
+Banana,Madurai,19,29,23,2026-03-17,Madurai,Madurai APMC,
+Mango,Coimbatore,43,62,52,2026-03-17,Coimbatore,Coimbatore APMC,
+Potato,Salem,16,23,19,2026-03-17,Salem,Salem APMC,
+Chilli,Coimbatore,38,55,45,2026-03-17,Coimbatore,Coimbatore APMC,
+Groundnut,Coimbatore,48,65,55,2026-03-17,Coimbatore,Coimbatore APMC,
+Coconut,Coimbatore,13,21,17,2026-03-17,Coimbatore,Coimbatore APMC,
+Turmeric,Erode,82,108,92,2026-03-17,Erode,Erode APMC,
+Maize,Coimbatore,19,27,23,2026-03-17,Coimbatore,Coimbatore APMC,
+Brinjal,Coimbatore,50,60,55,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Beans,Coimbatore,60,70,65,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Ridgeguard(Tori),Coimbatore,40,50,45,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Raddish,Coimbatore,15,20,18,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Green Avare(W),Coimbatore,50,60,55,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Drumstick,Coimbatore,25,30,28,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Lemon,Coimbatore,280,300,290,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Amla(Nelli Kai),Coimbatore,70,80,75,14/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Papaya,Erode,30,34,32,14/09/2026,Erode,Perundurai(Uzhavar Sandhai ),
+Tomato,Erode,26,30,28,14/09/2026,Erode,Perundurai(Uzhavar Sandhai ),
+Potato,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Coriander(Leaves),Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Tomato,Coimbatore,18,22,20,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Amaranthus,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Cowpea(Veg),Coimbatore,30,40,35,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Raddish,Coimbatore,15,20,18,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Onion,Coimbatore,80,90,85,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Mint(Pudina),Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Ginger(Green),Erode,130,140,135,23/09/2026,Erode,Perundurai(Uzhavar Sandhai ),
+Bottle gourd,Erode,15,18,17,23/09/2026,Erode,Perundurai(Uzhavar Sandhai ),
+Onion,Erode,55,60,58,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai ),
+Cauliflower,Erode,25,30,28,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai ),
+Amaranthus,Erode,35,40,38,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai ),
+Cucumbar(Kheera),Erode,30,34,32,23/09/2026,Erode,Thalavadi(Uzhavar Sandhai ),
+Potato,Cuddalore,40,40,40,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),
+Tomato,Cuddalore,25,35,30,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),
+Pumpkin,Cuddalore,20,20,20,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),
+Chilli,Cuddalore,50,50,50,23/09/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),
+Banana,Coimbatore,50,60,55,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Brinjal,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Tapioca,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Snakeguard,Coimbatore,25,30,28,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Drumstick,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Green Avare(W),Coimbatore,80,90,85,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Guava,Coimbatore,40,50,45,23/09/2026,Thirupur,Tiruppur (South) (Uzhavar Sandhai ),
+Coriander(Leaves),Erode,35,40,38,23/09/2026,Erode,Perundurai(Uzhavar Sandhai ),
+Tomato,Ariyalur,30,36,33,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai),
+Cluster beans,Ariyalur,35,40,38,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai),
+Brinjal,Ariyalur,45,50,48,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai),
+Cabbage,Ariyalur,25,30,28,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai),
+Snakeguard,Ariyalur,30,35,33,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai),
+Chow Chow,Ariyalur,35,40,38,23/09/2026,Ariyalur,Ariyalur(Uzhavar Sandhai),
+Rice,Thiruvannamalai,33,36,34,23/09/2026,Thiruvannamalai,Arani APMC,
+Potato,Dindigul,50,60,55,23/09/2026,Dindigul,Kodaikkanal(Uzhavar Sandhai),
+Ginger(Green),Thiruchirappalli,65,75,70,28/11/2026,Thiruchirappalli,Thuraiyur RM,
+Carrot,Thiruchirappalli,40,45,43,28/11/2026,Thiruchirappalli,Thuraiyur RM,
+Coconut,Thiruchirappalli,40,50,45,28/11/2026,Thiruchirappalli,Thuraiyur RM,
+Papaya,Thiruchirappalli,30,40,35,28/11/2026,Thiruchirappalli,Thuraiyur RM,
+Ginger(Green),Kallakurichi,80,80,80,28/11/2026,Kallakurichi,Ulundurpet RM,
+Lemon,Kallakurichi,80,80,80,28/11/2026,Kallakurichi,Ulundurpet RM,
+Mint(Pudina),Kallakurichi,30,30,30,28/11/2026,Kallakurichi,Ulundurpet RM,
+Bottle gourd,Kallakurichi,15,15,15,28/11/2026,Kallakurichi,Ulundurpet RM,
+Carrot,Coimbatore,30,40,35,28/11/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Cabbage,Coimbatore,15,20,18,28/11/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Bhindi(Ladies Finger),Thiruchirappalli,30,35,33,04/12/2026,Thiruchirappalli,Thuraiyur RM,
+Beans,Thiruchirappalli,35,40,38,04/12/2026,Thiruchirappalli,Thuraiyur RM,
+Cabbage,Thiruchirappalli,25,30,28,04/12/2026,Thiruchirappalli,Thuraiyur RM,
+Beetroot,Thiruchirappalli,40,45,43,04/12/2026,Thiruchirappalli,Thuraiyur RM,
+Coconut,Thiruchirappalli,40,50,45,04/12/2026,Thiruchirappalli,Thuraiyur RM,
+Brinjal,Coimbatore,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Papaya,Coimbatore,20,30,25,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Tomato,Coimbatore,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Chilli,Coimbatore,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Carrot,Coimbatore,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Cabbage,Coimbatore,15,20,18,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Snakeguard,Coimbatore,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Elephant Yam(Suran)/Amorphophallus,Coimbatore,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Lemon,Coimbatore,130,150,140,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Potato,Coimbatore,40,50,45,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),
+Raddish,Erode,20,25,23,04/12/2026,Erode,Perundurai(Uzhavar Sandhai ),
+Raddish,Dharmapuri,16,18,17,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),
+Raddish,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai ),
+Raddish,Krishnagiri,16,18,17,04/12/2026,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),
+Raddish,Madurai,28,30,29,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai ),
+Raddish,Namakkal,52,60,56,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai ),
+Bhindi(Ladies Finger),Trichy,30,30,30,04/12/2026,Thiruchirappalli,Manapparai(Uzhavar Sandhai ),Bhindi
+Beans,Trichy,35,40,38,04/12/2026,Thiruchirappalli,Thuraiyur RM,Beans (Whole)
+Cabbage,Trichy,30,30,30,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Cabbage
+Beetroot,Trichy,40,45,43,04/12/2026,Thiruchirappalli,Thuraiyur RM,Beetroot
+Coconut,Trichy,40,50,45,04/12/2026,Thiruchirappalli,Thuraiyur RM,Tender Coconut
+Tomato,Kallakurichi,32,32,32,04/12/2026,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),Deshi
+Papaya,Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Ulundurpet RM,Papaya
+Pumpkin,Kallakurichi,25,25,25,04/12/2026,Kallakurichi,Ulundurpet RM,Pumpkin
+Mango,Kallakurichi,80,80,80,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Mango - Raw-Ripe
+Guava,Kallakurichi,80,80,80,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Guava Allahabad
+Coconut,Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Ulundurpet RM,Tender Coconut
+Onion,Kallakurichi,50,50,50,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Bellary
+Brinjal,Tiruppur,30,35,33,04/12/2026,Thiruppur,Udumalpettai RM,Other
+Papaya,Tiruppur,25,30,28,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Papaya
+Tomato,Tiruppur,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Local
+Chilli,Tiruppur,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Green Chilly
+Carrot,Tiruppur,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Pusakesar
+Cabbage,Tiruppur,15,20,18,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Cabbage
+Snakeguard,Tiruppur,25,30,28,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Snakeguard
+Elephant Yam(Suran)/Amorphophallus,Tiruppur,30,40,35,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Elephant Yam (Suran)
+Lemon,Tiruppur,150,180,165,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai ),Lemon
+Onion,Tiruppur,55,60,58,04/12/2026,Thiruppur,Dharapuram(Uzhavar Sandhai ),Bellary
+Banana,Tiruppur,50,60,55,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Red Banana
+Potato,Tiruppur,40,50,45,04/12/2026,Thiruppur,Tiruppur (South) (Uzhavar Sandhai ),Other
+Cauliflower,Erode,25,30,28,04/12/2026,Erode,Perundurai(Uzhavar Sandhai ),Ranchi
+Brinjal,Erode,26,30,28,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai ),Other
+Chikoos(Sapota),Erode,35,38,37,04/12/2026,Erode,Perundurai(Uzhavar Sandhai ),Sapota
+Ashgourd,Erode,18,20,19,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai ),Gouard
+Radish,Erode,20,25,23,04/12/2026,Erode,Perundurai(Uzhavar Sandhai ),Raddish
+Green Avare(W),Erode,35,40,38,04/12/2026,Erode,Thalavadi(Uzhavar Sandhai ),Other
+Chow Chow,Erode,20,25,23,04/12/2026,Erode,Perundurai(Uzhavar Sandhai ),Chow Chow
+Red gram/Arhar/Tur(whole),Dharmapuri,80,85,83,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Arhar (Whole)
+Papaya,Dharmapuri,28,30,29,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Papaya
+Amaranthus,Dharmapuri,20,25,23,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Amaranthus
+Ridgeguard(Tori),Dharmapuri,45,50,48,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai ),Ridgeguard(Tori)
+Green Avare(W),Dharmapuri,32,35,34,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),Green Avare (W)
+Knool Khol,Dharmapuri,56,58,57,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),Knool Khol
+Indian Beans(Seam),Dharmapuri,72,75,74,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),Indian Beans (Seam)
+Amla(Nelli Kai),Dharmapuri,55,60,58,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai),Amla
+Groundnut,Dharmapuri,56,60,58,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),Big (With Shell)
+Garlic,Dharmapuri,246,250,248,04/12/2026,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),Garlic
+Coriander(Leaves),Dharmapuri,58,60,59,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),I Sort
+Bhindi(Ladies Finger),Dharmapuri,26,28,27,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Bhindi
+Ashgourd,Dharmapuri,15,18,17,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Gouard
+Pumpkin,Dharmapuri,18,20,19,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Pumpkin
+Ginger(Green),Dharmapuri,86,90,88,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Green Ginger
+Radish,Dharmapuri,16,18,17,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Raddish
+Lemon,Dharmapuri,145,150,148,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Lemon
+Potato,Dharmapuri,28,30,29,04/12/2026,Dharmapuri,Palacode(Uzhavar Sandhai ),Other
+Coconut,Dharmapuri,70,80,75,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai ),Coconut
+Potato,Dharmapuri,40,45,43,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai),Hosur Red
+Snakeguard,Dharmapuri,18,20,19,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Snakeguard
+Beetroot,Dharmapuri,45,50,48,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai ),Beetroot
+Capsicum,Dharmapuri,65,70,68,04/12/2026,Dharmapuri,Pennagaram(Uzhavar Sandhai ),Capsicum
+Chow Chow,Dharmapuri,38,40,39,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Chow Chow
+Brinjal,Dindigul,45,50,48,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai ),Other
+Papaya,Dindigul,40,50,45,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai ),Papaya
+Cluster beans,Dindigul,24,30,27,04/12/2026,Dindigul,Palani(Uzhavar Sandhai ),Cluster Beans
+Chilli,Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Green Chilly
+Ginger(Green),Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Green Ginger
+Cabbage,Dindigul,35,40,38,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai ),Cabbage
+Elephant Yam(Suran)/Amorphophallus,Dindigul,50,60,55,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai ),Elephant Yam (Suran)
+Onion,Dindigul,60,70,65,04/12/2026,Dindigul,Chinnalapatti(Uzhavar Sandhai ),Bellary
+Bottle gourd,Dindigul,8,12,10,04/12/2026,Dindigul,Palani(Uzhavar Sandhai ),Bottle Gourd
+Beans,Dindigul,50,60,55,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Beans (Whole)
+Coconut,Dindigul,60,65,63,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Coconut
+Carrot,Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Pusakesar
+Beetroot,Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Beetroot
+Yam(Ratalu),Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Yam (Ratalu)
+Lemon,Dindigul,100,120,110,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Lemon
+Groundnut,Dindigul,70,80,75,04/12/2026,Dindigul,Dindigul(Uzhavar Sandhai ),Big (With Shell)
+Bitter gourd,Dindigul,40,45,43,04/12/2026,Dindigul,Palani(Uzhavar Sandhai ),Bitter Gourd
+Coconut,Dindigul,30,40,35,04/12/2026,Dindigul,Palani(Uzhavar Sandhai ),Tender Coconut
+Garlic,Dindigul,220,250,235,04/12/2026,Dindigul,Palani(Uzhavar Sandhai ),Garlic
+Coriander(Leaves),Erode,25,30,28,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai ),I Sort
+Cluster beans,Erode,22,26,24,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai ),Cluster Beans
+Coconut,Erode,30,45,38,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai ),Tender Coconut
+Lemon,Erode,120,130,125,04/12/2026,Erode,Periyar Nagar(Uzhavar Sandhai ),Lemon
+Cluster beans,Kallakurichi,50,50,50,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Cluster Beans
+Bitter gourd,Kallakurichi,70,70,70,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Bitter Gourd
+Chilli,Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Green Chilly
+Beans,Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Beans (Whole)
+Carrot,Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Pusakesar
+Amla(Nelli Kai),Kallakurichi,100,100,100,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Amla
+Mint(Pudina),Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Mint(Pudina)
+Maize,Kallakurichi,30,30,30,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Sweet Corn
+Banana,Kallakurichi,50,50,50,04/12/2026,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),Besrai
+Bottle gourd,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai ),Bottle Gourd
+Bhindi(Ladies Finger),Kancheepuram,30,35,33,04/12/2026,Kancheepuram,Sunguvarchatram(Uzhavar Sandhai ),Bhindi
+Coconut,Kancheepuram,50,60,55,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai ),Coconut
+Radish,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai ),Raddish
+Onion,Kancheepuram,50,60,55,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai ),Bellary
+Potato,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kancheepuram(Uzhavar Sandhai ),Other
+Tomato,Kancheepuram,30,32,31,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai ),Deshi
+Ashgourd,Kancheepuram,18,25,22,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai ),Gouard
+Amaranthus,Kancheepuram,30,30,30,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai ),Amaranthus
+Yam(Ratalu),Kancheepuram,40,50,45,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai ),Yam (Ratalu)
+Banana,Kancheepuram,50,50,50,04/12/2026,Kancheepuram,Kundrathur(Uzhavar Sandhai ),Karpura
+Beans,Kancheepuram,35,50,43,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai ),Beans (Whole)
+Cabbage,Kancheepuram,18,25,22,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai ),Cabbage
+Beetroot,Kancheepuram,30,35,33,04/12/2026,Kancheepuram,Sunguvarchatram(Uzhavar Sandhai ),Beetroot
+Pomegranate,Kancheepuram,180,240,210,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai ),Pomogranate
+Coconut,Kancheepuram,26,35,31,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai ),Tender Coconut
+Lemon,Kancheepuram,80,100,90,04/12/2026,Kancheepuram,Padappai(Uzhavar Sandhai ),Lemon
+Thondekai,Kancheepuram,40,40,40,04/12/2026,Kancheepuram,Sunguvarchatram(Uzhavar Sandhai ),Thondekai
+Colacasia,Kancheepuram,40,40,40,04/12/2026,Kancheepuram,Sunguvarchatram(Uzhavar Sandhai ),Colacasia
+Papaya,Krishnagiri,18,20,19,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Papaya
+Ashgourd,Krishnagiri,20,25,23,04/12/2026,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),Gouard
+Cowpea(Veg),Krishnagiri,55,60,58,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai ),Cowpea (Veg)
+Potato,Krishnagiri,55,60,58,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Hosur Red
+Tamarind Fruit,Krishnagiri,140,150,145,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai ),Tamarind Fruit
+Yam(Ratalu),Krishnagiri,35,40,38,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai ),Yam (Ratalu)
+Mint(Pudina),Krishnagiri,35,40,38,04/12/2026,Krishnagiri,Avallapalli(Uzhavar Sandhai ),Mint(Pudina)
+Tomato,Dharmapuri,20,25,23,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai),Deshi
+Cabbage,Dharmapuri,28,30,29,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Cabbage
+Cucumbar(Kheera),Dharmapuri,40,45,43,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai),Cucumbar
+Coconut,Dharmapuri,25,30,28,04/12/2026,Dharmapuri,Karimangalam(Uzhavar Sandhai),Tender Coconut
+Bottle gourd,Mayiladuthurai,25,30,28,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai ),Bottle Gourd
+Ashgourd,Mayiladuthurai,25,30,28,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai ),Gouard
+Beans,Mayiladuthurai,70,80,75,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai ),Beans (Whole)
+Potato,Mayiladuthurai,75,80,78,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai ),Hosur Red
+Lime,Mayiladuthurai,35,40,38,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai ),Lime
+Banana,Mayiladuthurai,40,50,45,04/12/2026,Mayiladuthurai,Sirkali(Uzhavar Sandhai ),Besrai
+Beetroot,Krishnagiri,25,30,28,04/12/2026,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),Beetroot
+Radish,Krishnagiri,14,16,15,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Raddish
+Chow Chow,Krishnagiri,35,40,38,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Chow Chow
+Tomato,Krishnagiri,20,25,23,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Deshi
+Chilli,Krishnagiri,50,55,53,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Green Chilly
+Betal Leaves,Krishnagiri,100,120,110,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Mysore
+Coconut,Krishnagiri,45,50,48,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Tender Coconut
+Tube Flower,Krishnagiri,1400,1600,1500,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Tube Flower
+Colacasia,Krishnagiri,55,60,58,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Colacasia
+Maize,Krishnagiri,25,30,28,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),Sweet Corn
+Apple,Krishnagiri,140,160,150,04/12/2026,Krishnagiri,Hosur(Uzhavar Sandhai ),American
+Cauliflower,Krishnagiri,40,44,42,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Ranchi
+Coriander(Leaves),Madurai,45,50,48,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai ),I Sort
+Chikoos(Sapota),Madurai,50,60,55,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Sapota
+Tomato,Madurai,20,25,23,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai ),Deshi
+Ashgourd,Madurai,16,18,17,04/12/2026,Madurai,Melur(Uzhavar Sandhai ),Gouard
+Carrot,Madurai,35,50,43,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai ),Pusakesar
+Cabbage,Madurai,18,20,19,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai ),Cabbage
+Radish,Madurai,28,30,29,04/12/2026,Madurai,Anaiyur(Uzhavar Sandhai ),Raddish
+Thondekai,Madurai,30,36,33,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Thondekai
+Green Avare(W),Madurai,50,55,53,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Green Avare (W)
+Mango,Madurai,70,110,90,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Mango - Raw-Ripe
+Pomegranate,Madurai,200,250,225,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai ),Pomogranate
+Amla(Nelli Kai),Madurai,45,50,48,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Amla
+Banana,Madurai,30,40,35,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai ),Besrai
+Brinjal,Madurai,32,36,34,04/12/2026,Madurai,Usilampatti(Uzhavar Sandhai ),Round
+Bottle gourd,Madurai,20,26,23,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Bottle Gourd
+Banana,Madurai,18,23,21,04/12/2026,Madurai,Melur(Uzhavar Sandhai ),Banana - Green
+Bhindi(Ladies Finger),Namakkal,42,48,45,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai ),Bhindi
+Amaranthus,Namakkal,54,60,57,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai ),Amaranthus
+Radish,Namakkal,42,45,44,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai ),Raddish
+Drumstick,Namakkal,115,120,118,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai ),Drumstick
+Elephant Yam(Suran)/Amorphophallus,Namakkal,30,35,33,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai ),Elephant Yam (Suran)
+Amla(Nelli Kai),Namakkal,85,90,88,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai ),Amla
+Mint(Pudina),Namakkal,45,50,48,04/12/2026,Namakkal,Kumarapalayam(Uzhavar Sandhai ),Mint(Pudina)
+Pumpkin,Namakkal,22,25,24,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai ),Pumpkin
+Banana,Namakkal,35,40,38,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai ),Banana - Green
+Ridgeguard(Tori),Namakkal,50,55,53,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai ),Ridgeguard(Tori)
+Green Avare(W),Namakkal,72,80,76,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai ),Other
+Onion,Namakkal,54,60,57,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai ),Bellary
+Banana,Namakkal,67,75,71,04/12/2026,Namakkal,Mohanur(Uzhavar Sandhai ),Red Banana
+Cauliflower,Namakkal,20,35,28,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai ),Ranchi
+Coriander(Leaves),Namakkal,65,70,68,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai ),I Sort
+Bitter gourd,Namakkal,60,65,63,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai ),Other
+Cucumbar(Kheera),Namakkal,70,90,80,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai ),Cucumbar
+Yam(Ratalu),Namakkal,70,75,73,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai ),Yam (Ratalu)
+Pineapple,Namakkal,100,120,110,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai ),Pine Apple
+Garlic,Namakkal,240,300,270,04/12/2026,Namakkal,Namakkal(Uzhavar Sandhai ),Garlic
+Brinjal,Namakkal,30,34,32,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai ),Other
+Papaya,Namakkal,35,40,38,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai ),Papaya
+Ginger(Green),Namakkal,80,85,83,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai ),Green Ginger
+Capsicum,Namakkal,50,60,55,04/12/2026,Namakkal,Paramathivelur(Uzhavar Sandhai ),Capsicum
+Lemon,Namakkal,110,120,115,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai ),Lemon
+Water Melon,Namakkal,18,20,19,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai ),Water Melon
+Beetroot,Namakkal,65,70,68,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai ),Beetroot
+Groundnut,Namakkal,55,60,58,04/12/2026,Namakkal,Rasipuram(Uzhavar Sandhai ),Big (With Shell)
+Beans,Thanjavur,46,46,46,04/12/2026,Thanjavur,Tirukattupalli(Uzhavar Sandhai ),Beans (Whole)
+Snakeguard,Thanjavur,34,34,34,04/12/2026,Thanjavur,Tirukattupalli(Uzhavar Sandhai ),Snakeguard
+Pumpkin,Madurai,14,16,15,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Pumpkin
+Ridgeguard(Tori),Madurai,30,50,40,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai ),Ridgeguard(Tori)
+Colacasia,Madurai,50,56,53,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Colacasia
+Mint(Pudina),Madurai,50,55,53,04/12/2026,Madurai,Palanganatham(Uzhavar Sandhai ),Mint(Pudina)
+Cauliflower,Madurai,30,35,33,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Ranchi
+Amaranthus,Madurai,30,36,33,04/12/2026,Madurai,Thirumangalam(Uzhavar Sandhai ),Amaranthus
+Coconut,Madurai,62,62,62,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Coconut
+Beetroot,Madurai,46,50,48,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Beetroot
+Cucumbar(Kheera),Madurai,36,45,41,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Cucumbar
+Capsicum,Madurai,48,50,49,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Capsicum
+Yam(Ratalu),Madurai,54,54,54,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Yam (Ratalu)
+Indian Beans(Seam),Madurai,70,76,73,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Indian Beans (Seam)
+Onion,Madurai,140,150,145,04/12/2026,Madurai,Melur(Uzhavar Sandhai ),Onion Green
+Apple,Madurai,160,200,180,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),American
+Pineapple,Madurai,60,70,65,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Pine Apple
+Grapes,Madurai,100,100,100,04/12/2026,Madurai,Anna nagar(Uzhavar Sandhai ),Annabesahai
+Brinjal,Perambalur,28,28,28,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Round
+Cluster beans,Perambalur,44,48,46,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Cluster Beans
+Pumpkin,Perambalur,14,18,16,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Pumpkin
+Bhindi(Ladies Finger),Perambalur,35,40,38,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Bhindi
+Amaranthus,Perambalur,25,30,28,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Amaranthus
+Chilli,Perambalur,52,56,54,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Green Chilly
+Beetroot,Perambalur,50,60,55,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Beetroot
+Radish,Perambalur,25,28,27,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Raddish
+Green Avare(W),Perambalur,56,88,72,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Green Avare (W)
+Lemon,Perambalur,120,150,135,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Lemon
+Mushroom,Perambalur,275,275,275,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),Mushroom
+Apple,Perambalur,180,190,185,04/12/2026,Perambalur,Perambalur(Uzhavar Sandhai ),American
+Potato,Salem,40,50,45,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai ),Hosur Red
+Coriander(Leaves),Ranipet,30,30,30,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),I Sort
+Green Peas,Ranipet,70,70,70,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Green Peas
+Chikoos(Sapota),Ranipet,50,60,55,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Sapota
+Bhindi(Ladies Finger),Ranipet,25,25,25,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Bhindi
+Cowpea(Veg),Ranipet,60,60,60,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Cowpea (Veg)
+Coconut,Ranipet,40,50,45,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Coconut
+Guava,Ranipet,60,60,60,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Guava Allahabad
+Indian Beans(Seam),Ranipet,70,70,70,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Indian Beans (Seam)
+Amla(Nelli Kai),Ranipet,50,60,55,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Amla
+Onion,Ranipet,160,160,160,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Onion Green
+Mint(Pudina),Ranipet,30,30,30,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Mint(Pudina)
+Cauliflower,Ranipet,40,50,45,04/12/2026,Ranipet,Arcot(Uzhavar Sandhai ),Ranchi
+Tomato,Ranipet,25,30,28,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Other
+Red gram/Arhar/Tur(whole),Ranipet,60,60,60,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Arhar (Whole)
+Cucumbar(Kheera),Ranipet,20,25,23,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Cucumbar
+Chow Chow,Ranipet,30,30,30,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Chow Chow
+Mango,Ranipet,40,60,50,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Mango - Raw-Ripe
+Knool Khol,Ranipet,35,35,35,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Knool Khol
+Marigold(Calcutta),Ranipet,200,240,220,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Marigold(Calcutta)
+Colacasia,Ranipet,30,40,35,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Colacasia
+Rose(Local),Ranipet,180,240,210,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Rose (Local)
+Banana,Ranipet,90,90,90,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Red Banana
+Onion,Ranipet,50,50,50,04/12/2026,Ranipet,Ranipettai(Uzhavar Sandhai ),Bellary
+Coriander(Leaves),Salem,18,20,19,04/12/2026,Salem,Edapadi (Uzhavar Sandhai ),I Sort
+Tapioca,Salem,35,40,38,04/12/2026,Salem,Thammampatti (Uzhavar Sandhai ),Tapioca
+Ginger(Green),Salem,140,160,150,04/12/2026,Salem,Jalagandapuram(Uzhavar Sandhai ),Green Ginger
+Beetroot,Salem,30,46,38,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Beetroot
+Ridgeguard(Tori),Salem,36,40,38,04/12/2026,Salem,Attayampatti(Uzhavar Sandhai ),Ridgeguard(Tori)
+Chow Chow,Salem,30,35,33,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Chow Chow
+Drumstick,Salem,110,120,115,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Drumstick
+Mint(Pudina),Salem,35,40,38,04/12/2026,Salem,Mettur(Uzhavar Sandhai ),Mint(Pudina)
+Maize,Salem,35,40,38,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Sweet Corn
+Cowpea(Veg),Salem,55,60,58,04/12/2026,Salem,Jalagandapuram(Uzhavar Sandhai ),Cowpea (Veg)
+Cabbage,Salem,30,32,31,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Cabbage
+Radish,Salem,20,25,23,04/12/2026,Salem,Mettur(Uzhavar Sandhai ),Raddish
+Garlic,Salem,235,250,243,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Garlic
+Cauliflower,Salem,30,40,35,04/12/2026,Salem,Sooramangalam(Uzhavar Sandhai ),Ranchi
+Brinjal,Salem,28,30,29,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Other
+Mousambi(Sweet Lime),Salem,28,30,29,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Mousambi
+Thondekai,Salem,55,60,58,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Thondekai
+Capsicum,Salem,40,50,45,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai ),Capsicum
+Green Avare(W),Salem,65,70,68,04/12/2026,Salem,Jalagandapuram(Uzhavar Sandhai ),Other
+Elephant Yam(Suran)/Amorphophallus,Salem,40,50,45,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai ),Elephant Yam (Suran)
+Onion,Salem,55,60,58,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Bellary
+Papaya,Salem,27,30,29,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Papaya
+Tomato,Salem,20,25,23,04/12/2026,Salem,Thammampatti (Uzhavar Sandhai ),Local
+Cluster beans,Salem,26,28,27,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Cluster Beans
+Carrot,Salem,65,70,68,04/12/2026,Salem,Jalagandapuram(Uzhavar Sandhai ),Pusakesar
+Snakeguard,Salem,32,38,35,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Snakeguard
+Brinjal,Salem,26,30,28,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai ),Round
+Red gram/Arhar/Tur(whole),Salem,70,80,75,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai ),Arhar (Whole)
+Pumpkin,Salem,20,20,20,04/12/2026,Salem,Attayampatti(Uzhavar Sandhai ),Pumpkin
+Bhindi(Ladies Finger),Salem,30,35,33,04/12/2026,Salem,Jalagandapuram(Uzhavar Sandhai ),Bhindi
+Knool Khol,Salem,45,50,48,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Knool Khol
+Lemon,Salem,50,60,55,04/12/2026,Salem,Elampillai(Uzhavar Sandhai ),Lemon
+Amla(Nelli Kai),Salem,75,80,78,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Amla
+Rose(Local),Salem,100,120,110,04/12/2026,Salem,Thathakapatti(Uzhavar Sandhai ),Rose (Local)
+Bitter gourd,Theni,54,54,54,04/12/2026,Theni,Chinnamanur(Uzhavar Sandhai ),Other
+Snakeguard,Theni,26,28,27,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Snakeguard
+Beetroot,Theni,34,34,34,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai ),Beetroot
+Radish,Theni,24,24,24,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai ),Raddish
+Chow Chow,Theni,22,24,23,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Chow Chow
+Green Peas,Theni,62,62,62,04/12/2026,Theni,Kambam(Uzhavar Sandhai ),Green Peas
+Tomato,Theni,25,25,25,04/12/2026,Theni,Kambam(Uzhavar Sandhai ),Deshi
+Cluster beans,Theni,22,24,23,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Cluster Beans
+Amaranthus,Theni,25,25,25,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai ),Amaranthus
+Coconut,Theni,54,54,54,04/12/2026,Theni,Theni(Uzhavar Sandhai ),Coconut
+Carrot,Theni,40,42,41,04/12/2026,Theni,Kambam(Uzhavar Sandhai ),Pusakesar
+Cabbage,Theni,25,25,25,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai ),Cabbage
+Brinjal,Theni,22,24,23,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Other
+Bhindi(Ladies Finger),Theni,30,34,32,04/12/2026,Theni,Theni(Uzhavar Sandhai ),Bhindi
+Banana,Theni,30,30,30,04/12/2026,Theni,Theni(Uzhavar Sandhai ),Banana - Green
+Drumstick,Theni,120,150,135,04/12/2026,Theni,Theni(Uzhavar Sandhai ),Drumstick
+Mushroom,Theni,275,275,275,04/12/2026,Theni,Theni(Uzhavar Sandhai ),Mushroom
+Maize,Theni,50,50,50,04/12/2026,Theni,Theni(Uzhavar Sandhai ),Sweet Corn
+Grapes,Theni,100,100,100,04/12/2026,Theni,Theni(Uzhavar Sandhai ),Annabesahai
+Pumpkin,Tirunelveli,10,12,11,04/12/2026,Tirunelveli,Kandiyaperi(Uzhavar Sandhai ),Pumpkin
+Brinjal,Tirunelveli,20,25,23,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Other
+Coriander(Leaves),Tirunelveli,48,50,49,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),I Sort
+Bitter gourd,Tirunelveli,45,55,50,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Other
+Bottle gourd,Tirunelveli,8,10,9,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Bottle Gourd
+Ashgourd,Tirunelveli,12,14,13,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Gouard
+Tapioca,Tirunelveli,35,40,38,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Tapioca
+Cucumbar(Kheera),Tirunelveli,25,30,28,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Cucumbar
+Mint(Pudina),Tirunelveli,60,65,63,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Mint(Pudina)
+Onion,Tirunelveli,45,56,51,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Bellary
+Banana,Tirunelveli,90,100,95,04/12/2026,Tirunelveli,Melapalayam(Uzhavar Sandhai ),Red Banana
+Tomato,Tirunelveli,34,36,35,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Deshi
+Green Peas,Tirunelveli,70,80,75,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Green Peas
+Bitter gourd,Tirunelveli,55,70,63,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Bitter Gourd
+Beans,Tirunelveli,35,40,38,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Beans (Whole)
+Coconut,Tirunelveli,56,58,57,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Coconut
+Snakeguard,Tirunelveli,18,20,19,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Snakeguard
+Beetroot,Tirunelveli,40,50,45,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Beetroot
+Guava,Tirunelveli,60,80,70,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Guava Allahabad
+Yam(Ratalu),Tirunelveli,50,60,55,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Yam (Ratalu)
+Custard Apple(Sharifa),Tirunelveli,80,90,85,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Custard Apple(Sharifa)
+Orange,Tirunelveli,100,120,110,04/12/2026,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),Darjeeling
+Coconut,Tiruppur,50,60,55,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Coconut
+Onion,Tiruppur,100,130,115,04/12/2026,Thiruppur,Kangayam(Uzhavar Sandhai ),Onion Green
+Cauliflower,Tiruppur,30,36,33,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai ),Ranchi
+Coriander(Leaves),Tiruppur,35,40,38,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai ),I Sort
+Bottle gourd,Tiruppur,15,20,18,04/12/2026,Thiruppur,Dharapuram(Uzhavar Sandhai ),Bottle Gourd
+Bhindi(Ladies Finger),Tiruppur,50,54,52,04/12/2026,Thiruppur,Tiruppur (North) (Uzhavar Sandhai ),Bhindi
+Tapioca,Tiruppur,40,45,43,04/12/2026,Thiruppur,Udumalpettai RM,Tapioca
+Bitter gourd,Thiruvannamalai,40,45,43,04/12/2026,Thiruvannamalai,Keelpennathur(Uzhavar Sandhai ),Bitter Gourd
+Ashgourd,Thiruvannamalai,16,20,18,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Gouard
+Amaranthus,Thiruvannamalai,12,15,14,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Amaranthus
+Bhindi(Ladies Finger),Thiruvannamalai,25,30,28,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Bhindi
+Ginger(Green),Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Green Ginger
+Capsicum,Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Capsicum
+Yam(Ratalu),Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Yam (Ratalu)
+Custard Apple(Sharifa),Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Custard Apple(Sharifa)
+Rose(Local),Thiruvannamalai,100,120,110,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Rose (Local)
+Groundnut,Thiruvannamalai,70,80,75,04/12/2026,Thiruvannamalai,Chengam(Uzhavar Sandhai ),Big (With Shell)
+Coconut,Thiruvannamalai,50,50,50,04/12/2026,Thiruvannamalai,Keelpennathur(Uzhavar Sandhai ),Tender Coconut
+Jasmine,Thiruvannamalai,250,350,300,04/12/2026,Thiruvannamalai,Keelpennathur(Uzhavar Sandhai ),Jasmine
+Potato,Thiruvannamalai,40,40,40,04/12/2026,Thiruvannamalai,Keelpennathur(Uzhavar Sandhai ),Other
+Banana,Dharmapuri,30,32,31,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Banana - Green
+Beans,Dharmapuri,40,42,41,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Beans (Whole)
+Thondekai,Dharmapuri,50,52,51,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Thondekai
+Onion,Dharmapuri,115,120,118,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Onion Green
+Maize,Dharmapuri,28,30,29,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Sweet Corn
+Onion,Dharmapuri,50,54,52,04/12/2026,Dharmapuri,A.Jattihalli(Uzhavar Sandhai ),Bellary
+Coriander(Leaves),Thiruvannamalai,40,50,45,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),I Sort
+Papaya,Thiruvannamalai,35,40,38,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Papaya
+Water Melon,Thiruvannamalai,30,36,33,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Water Melon
+Cabbage,Thiruvannamalai,16,20,18,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Cabbage
+Green Avare(W),Thiruvannamalai,40,50,45,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Green Avare (W)
+Banana,Thiruvannamalai,50,60,55,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Besrai
+Potato,Thiruvannamalai,36,40,38,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Red Nanital
+Garlic,Thiruvannamalai,180,200,190,04/12/2026,Thiruvannamalai,Tamarainagar(Uzhavar Sandhai ),Garlic
+Brinjal,Thiruvannamalai,35,40,38,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai ),Other
+Tomato,Thiruvannamalai,30,35,33,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai ),Local
+Beans,Thiruvannamalai,40,48,44,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai ),Beans (Whole)
+Radish,Thiruvannamalai,20,24,22,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai ),Raddish
+Knool Khol,Thiruvannamalai,35,40,38,04/12/2026,Thiruvannamalai,Vandavasi(Uzhavar Sandhai ),Knool Khol
+Coriander(Leaves),Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai ),I Sort
+Chilli,Tiruvarur,50,50,50,04/12/2026,Tiruvarur,Tiruvarur(Uzhavar Sandhai ),Green Chilly
+Cabbage,Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai ),Cabbage
+Lime,Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai ),Lime
+Lemon,Tiruvarur,120,120,120,04/12/2026,Tiruvarur,Muthupettai(Uzhavar Sandhai ),Lemon
+Banana,Coimbatore,30,35,33,04/12/2026,Coimbatore,Sulur(Uzhavar Sandhai ),Banana - Green
+Onion,Coimbatore,140,150,145,04/12/2026,Coimbatore,Sulur(Uzhavar Sandhai ),Onion Green
+Onion,Coimbatore,48,52,50,04/12/2026,Coimbatore,Sulur(Uzhavar Sandhai ),Bellary
+Papaya,Pudukkottai,35,40,38,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),Papaya
+Cluster beans,Pudukkottai,30,40,35,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai ),Cluster Beans
+Pumpkin,Pudukkottai,10,15,13,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Pumpkin
+Chilli,Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),Green Chilly
+Banana,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai ),Banana - Green
+Radish,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),Raddish
+Drumstick,Pudukkottai,80,90,85,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),Drumstick
+Onion,Pudukkottai,60,70,65,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),Bellary
+Potato,Pudukkottai,60,70,65,04/12/2026,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),Red Nanital
+Brinjal,Cuddalore,50,50,50,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai ),Round
+Bitter gourd,Cuddalore,60,60,60,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Bitter Gourd
+Pumpkin,Cuddalore,20,20,20,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai ),Pumpkin
+Bhindi(Ladies Finger),Cuddalore,30,30,30,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai ),Bhindi
+Snakeguard,Cuddalore,30,30,30,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Snakeguard
+Ridgeguard(Tori),Cuddalore,60,60,60,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai ),Ridgeguard(Tori)
+Guava,Cuddalore,50,50,50,04/12/2026,Cuddalore,Panruti(Uzhavar Sandhai ),Guava Allahabad
+Coriander(Leaves),Cuddalore,50,50,50,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai ),I Sort
+Bottle gourd,Cuddalore,25,25,25,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai ),Bottle Gourd
+Onion,Cuddalore,120,120,120,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai ),Onion Green
+Banana,Cuddalore,70,80,75,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai ),Red Banana
+Potato,Cuddalore,40,50,45,04/12/2026,Cuddalore,Vadalur(Uzhavar Sandhai ),Other
+Bottle gourd,Thanjavur,25,25,25,04/12/2026,Thanjavur,Peravurani(Uzhavar Sandhai),Bottle Gourd
+Coconut,Thanjavur,60,60,60,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Coconut
+Radish,Thanjavur,36,36,36,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Raddish
+Green Avare(W),Thanjavur,54,54,54,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai ),Green Avare (W)
+Brinjal,Karur,40,50,45,04/12/2026,Karur,Pallapatti (Uzhavar Sandhai ),Other
+Bhindi(Ladies Finger),Karur,35,40,38,04/12/2026,Karur,Pallapatti (Uzhavar Sandhai ),Bhindi
+Lemon,Karur,80,100,90,04/12/2026,Karur,Pallapatti (Uzhavar Sandhai ),Lemon
+Bitter gourd,Karur,40,50,45,04/12/2026,Karur,Velayuthampalayam(Uzhavar Sandhai ),Bitter Gourd
+Coconut,Karur,55,60,58,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai),Coconut
+Snakeguard,Karur,35,40,38,04/12/2026,Karur,Vengamedu(Uzhavar Sandhai ),Snakeguard
+Onion,Karur,125,130,128,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Onion Green
+Coriander(Leaves),Karur,75,80,78,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),I Sort
+Banana,Karur,25,30,28,04/12/2026,Karur,Vengamedu(Uzhavar Sandhai ),Banana - Green
+Ridgeguard(Tori),Karur,50,55,53,04/12/2026,Karur,Vengamedu(Uzhavar Sandhai ),Ridgeguard(Tori)
+Coriander(Leaves),Theni,35,35,35,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),I Sort
+Bottle gourd,Theni,15,15,15,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),Bottle Gourd
+Ashgourd,Theni,15,15,15,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),Gouard
+Pumpkin,Theni,18,18,18,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),Pumpkin
+Chilli,Theni,60,65,63,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Green Chilly
+Ridgeguard(Tori),Theni,34,36,35,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Ridgeguard(Tori)
+Knool Khol,Theni,34,34,34,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),Knool Khol
+Indian Beans(Seam),Theni,58,58,58,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),Indian Beans (Seam)
+Banana,Theni,60,60,60,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),Besrai
+Cauliflower,Theni,35,35,35,04/12/2026,Theni,Devaram(Uzhavar Sandhai ),Ranchi
+Chikoos(Sapota),Salem,45,50,48,04/12/2026,Salem,Jalagandapuram(Uzhavar Sandhai ),Sapota
+Bitter gourd,Salem,40,50,45,04/12/2026,Salem,Attayampatti(Uzhavar Sandhai ),Bitter Gourd
+Banana,Salem,25,30,28,04/12/2026,Salem,Attayampatti(Uzhavar Sandhai ),Banana - Green
+Brinjal,Sivagangai,34,38,36,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai ),Other
+Coriander(Leaves),Sivagangai,46,50,48,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai ),I Sort
+Chikoos(Sapota),Sivagangai,42,62,52,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai ),Sapota
+Ashgourd,Sivagangai,18,20,19,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai ),Gouard
+Bhindi(Ladies Finger),Sivagangai,30,34,32,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai ),Bhindi
+Onion,Sivagangai,54,64,59,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai ),Bellary
+Papaya,Sivagangai,46,52,49,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai ),Papaya
+Knool Khol,Sivagangai,46,52,49,04/12/2026,Sivagangai,Sivagangai (Uzhavar Sandhai ),Knool Khol
+Lemon,Sivagangai,140,150,145,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai ),Lemon
+Onion,Sivagangai,140,155,148,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai ),Onion Green
+Bottle gourd,Sivagangai,28,30,29,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai ),Bottle Gourd
+Pumpkin,Sivagangai,20,22,21,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai ),Pumpkin
+Ridgeguard(Tori),Sivagangai,40,42,41,04/12/2026,Sivagangai,Devakottai (Uzhavar Sandhai ),Ridgeguard(Tori)
+Tomato,Salem,18,22,20,04/12/2026,Salem,Edapadi (Uzhavar Sandhai ),Other
+Ashgourd,Salem,18,20,19,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Gouard
+Chilli,Salem,45,50,48,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Green Chilly
+Amaranthus,Salem,20,24,22,04/12/2026,Salem,Elampillai(Uzhavar Sandhai ),Amaranthus
+Marigold(Calcutta),Salem,70,80,75,04/12/2026,Salem,Elampillai(Uzhavar Sandhai ),Marigold(Calcutta)
+Banana,Salem,65,70,68,04/12/2026,Salem,Elampillai(Uzhavar Sandhai ),Red Banana
+Beans,Salem,45,50,48,04/12/2026,Salem,Jalagandapuram(Uzhavar Sandhai ),Beans (Whole)
+Colacasia,Salem,55,60,58,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Colacasia
+Maize,Salem,25,30,28,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),Baby Corn
+Apple,Salem,140,150,145,04/12/2026,Salem,Hasthampatti(Uzhavar Sandhai ),American
+Amaranthus,Sivagangai,36,44,40,04/12/2026,Sivagangai,Karaikudi(Uzhavar Sandhai ),Amaranthus
+Carrot,Sivagangai,36,52,44,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai ),Pusakesar
+Chow Chow,Sivagangai,22,26,24,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai ),Chow Chow
+Potato,Sivagangai,56,62,59,04/12/2026,Sivagangai,Singampunari(Uzhavar Sandhai ),Other
+Tomato,Sivagangai,26,30,28,04/12/2026,Sivagangai,Karaikudi(Uzhavar Sandhai ),Deshi
+Green Avare(W),Sivagangai,50,60,55,04/12/2026,Sivagangai,Karaikudi(Uzhavar Sandhai ),Green Avare (W)
+Yam(Ratalu),Sivagangai,60,70,65,04/12/2026,Sivagangai,Karaikudi(Uzhavar Sandhai ),Yam (Ratalu)
+Coconut,Sivagangai,65,68,67,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai ),Coconut
+Drumstick,Sivagangai,90,95,93,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai ),Drumstick
+Elephant Yam(Suran)/Amorphophallus,Sivagangai,45,50,48,04/12/2026,Sivagangai,Tirupatthur(Uzhavar Sandhai ),Elephant Yam (Suran)
+Brinjal,Thanjavur,34,44,39,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai ),Round
+Tomato,Thanjavur,24,24,24,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Deshi
+Ashgourd,Thanjavur,30,30,30,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai ),Gouard
+Chilli,Thanjavur,52,52,52,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Green Chilly
+Tapioca,Thanjavur,30,30,30,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai ),Tapioca
+Capsicum,Thanjavur,70,70,70,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Capsicum
+Mango,Thanjavur,80,110,95,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai ),Mango - Raw-Ripe
+Yam(Ratalu),Thanjavur,72,72,72,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Yam (Ratalu)
+Onion,Thanjavur,50,70,60,04/12/2026,Thanjavur,Pattukottai(Uzhavar Sandhai ),Bellary
+Potato,Thanjavur,32,54,43,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Red Nanital
+Garlic,Thanjavur,200,270,235,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Garlic
+Pumpkin,Thanjavur,20,20,20,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Pumpkin
+Banana,Thanjavur,48,48,48,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Banana - Green
+Ginger(Green),Thanjavur,90,200,145,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Green Ginger
+Carrot,Thanjavur,70,70,70,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Pusakesar
+Beetroot,Thanjavur,50,50,50,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Beetroot
+Guava,Thanjavur,100,100,100,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Guava Allahabad
+Indian Beans(Seam),Thanjavur,76,76,76,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),Indian Beans (Seam)
+Onion,Thanjavur,140,170,155,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Onion Green
+Apple,Thanjavur,200,200,200,04/12/2026,Thanjavur,Thanjavur(Uzhavar Sandhai ),American
+Ashgourd,Trichy,16,16,16,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai ),Gouard
+Banana,Trichy,30,30,30,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Banana - Green
+Tapioca,Trichy,30,36,33,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Tapioca
+Potato,Trichy,60,66,63,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Hosur Red
+Chow Chow,Trichy,32,32,32,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Chow Chow
+Drumstick,Trichy,140,140,140,04/12/2026,Thiruchirappalli,Manapparai(Uzhavar Sandhai ),Drumstick
+Lime,Trichy,40,40,40,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Lime
+Pomegranate,Trichy,200,200,200,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Pomogranate
+Indian Beans(Seam),Trichy,70,80,75,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Indian Beans (Seam)
+Onion,Trichy,120,160,140,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Onion Green
+Maize,Trichy,30,30,30,04/12/2026,Thiruchirappalli,KKNagar(Uzhavar Sandhai ),Sweet Corn
+Bottle gourd,Trichy,20,20,20,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai ),Bottle Gourd
+Knool Khol,Trichy,30,35,33,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Knool Khol
+Guava,Trichy,40,50,45,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Guava Allahabad
+Elephant Yam(Suran)/Amorphophallus,Trichy,36,36,36,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai ),Elephant Yam (Suran)
+Amla(Nelli Kai),Trichy,40,50,45,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Amla
+Cauliflower,Trichy,40,40,40,04/12/2026,Thiruchirappalli,Lalgudi(Uzhavar Sandhai ),Ranchi
+Coriander(Leaves),Trichy,30,30,30,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai ),I Sort
+Pumpkin,Trichy,15,15,15,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai ),Pumpkin
+Snakeguard,Trichy,30,36,33,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai ),Snakeguard
+Radish,Trichy,30,36,33,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Raddish
+Thondekai,Trichy,40,40,40,04/12/2026,Thiruchirappalli,Manachanallur(Uzhavar Sandhai ),Thondekai
+Onion,Trichy,45,65,55,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Bellary
+Coconut,Trichy,60,65,63,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Coconut
+Lemon,Trichy,150,150,150,04/12/2026,Thiruchirappalli,Manapparai(Uzhavar Sandhai ),Lemon
+Papaya,Trichy,30,36,33,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Papaya
+Green Avare(W),Trichy,46,60,53,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Green Avare (W)
+Mint(Pudina),Trichy,50,60,55,04/12/2026,Thiruchirappalli,Musiri(Uzhavar Sandhai ),Mint(Pudina)
+Bitter gourd,Trichy,56,56,56,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai ),Other
+Cowpea(Veg),Trichy,46,46,46,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai ),Cowpea (Veg)
+Carrot,Trichy,64,64,64,04/12/2026,Thiruchirappalli,Thiruverumbur(Uzhavar Sandhai ),Pusakesar
+Papaya,Virudhunagar,36,45,41,04/12/2026,Virudhunagar,Thalavaipuram(Uzhavar Sandhai ),Papaya
+Bottle gourd,Virudhunagar,20,24,22,04/12/2026,Virudhunagar,Virudhunagar(Uzhavar Sandhai ),Bottle Gourd
+Pumpkin,Virudhunagar,20,25,23,04/12/2026,Virudhunagar,Thalavaipuram(Uzhavar Sandhai ),Pumpkin
+Bhindi(Ladies Finger),Virudhunagar,25,30,28,04/12/2026,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),Bhindi
+Beans,Virudhunagar,65,70,68,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Beans (Whole)
+Chow Chow,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Chow Chow
+Yam(Ratalu),Virudhunagar,55,70,63,04/12/2026,Virudhunagar,Thalavaipuram(Uzhavar Sandhai ),Yam (Ratalu)
+Turnip,Virudhunagar,60,70,65,04/12/2026,Virudhunagar,Rajapalayam(Uzhavar Sandhai ),Turnip
+Mint(Pudina),Virudhunagar,55,65,60,04/12/2026,Virudhunagar,Thalavaipuram(Uzhavar Sandhai ),Mint(Pudina)
+Chikoos(Sapota),Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Sapota
+Ashgourd,Virudhunagar,20,25,23,04/12/2026,Virudhunagar,Sathur(Uzhavar Sandhai ),Gouard
+Amaranthus,Virudhunagar,25,30,28,04/12/2026,Virudhunagar,Virudhunagar(Uzhavar Sandhai ),Amaranthus
+Ridgeguard(Tori),Virudhunagar,32,40,36,04/12/2026,Virudhunagar,Thalavaipuram(Uzhavar Sandhai ),Ridgeguard(Tori)
+Green Avare(W),Virudhunagar,75,80,78,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Green Avare (W)
+Cauliflower,Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Virudhunagar(Uzhavar Sandhai ),Ranchi
+Carrot,Virudhunagar,55,60,58,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Pusakesar
+Cabbage,Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Sivakasi(Uzhavar Sandhai ),Cabbage
+Banana,Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),Besrai
+Potato,Virudhunagar,35,40,38,04/12/2026,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),Red Nanital
+Brinjal,Virudhunagar,45,50,48,04/12/2026,Virudhunagar,Virudhunagar(Uzhavar Sandhai ),Round
+Bitter gourd,Virudhunagar,55,60,58,04/12/2026,Virudhunagar,Virudhunagar(Uzhavar Sandhai ),Bitter Gourd
+Banana,Virudhunagar,20,25,23,04/12/2026,Virudhunagar,Virudhunagar(Uzhavar Sandhai ),Banana - Green
+Brinjal,Chengalpet,35,40,38,04/12/2026,Chengalpet,Chengalpet(Uzhavar Sandhai ),Other
+Cluster beans,Chengalpet,40,50,45,04/12/2026,Chengalpet,Chengalpet(Uzhavar Sandhai ),Cluster Beans
+Ginger(Green),Chengalpet,120,120,120,04/12/2026,Chengalpet,Madhuranthagam(Uzhavar Sandhai ),Green Ginger
+Snakeguard,Chengalpet,35,40,38,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai ),Snakeguard
+Capsicum,Chengalpet,60,70,65,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai ),Capsicum
+Brinjal,Chengalpet,50,50,50,04/12/2026,Chengalpet,Madhuranthagam(Uzhavar Sandhai ),Round
+Bitter gourd,Chengalpet,40,40,40,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai ),Bitter Gourd
+Mint(Pudina),Chengalpet,40,40,40,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai ),Mint(Pudina)
+Banana,Chengalpet,32,32,32,04/12/2026,Chengalpet,Medavakkam(Uzhavar Sandhai ),Banana - Green
+Rose(Local),Chengalpet,90,110,100,04/12/2026,Chengalpet,Medavakkam(Uzhavar Sandhai ),Rose (Local)
+Onion,Chengalpet,50,60,55,04/12/2026,Chengalpet,Medavakkam(Uzhavar Sandhai ),Bellary
+Pumpkin,Chengalpet,30,35,33,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai ),Pumpkin
+Carrot,Chengalpet,40,40,40,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai ),Pusakesar
+Radish,Chengalpet,40,40,40,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai ),Raddish
+Drumstick,Chengalpet,80,80,80,04/12/2026,Chengalpet,Nanganallur(Uzhavar Sandhai ),Drumstick
+Potato,Chengalpet,25,30,28,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai ),Other
+Amaranthus,Chengalpet,25,30,28,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai ),Amaranthus
+Potato,Chengalpet,60,70,65,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai ),Hosur Red
+Thondekai,Chengalpet,40,50,45,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai ),Thondekai
+Lemon,Chengalpet,120,140,130,04/12/2026,Chengalpet,Pallavaram(Uzhavar Sandhai ),Lemon
+Ashgourd,Kannyiakumari,22,25,24,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Gouard
+Bhindi(Ladies Finger),Kannyiakumari,55,60,58,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Bhindi
+Chilli,Kannyiakumari,85,90,88,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Green Chilly
+Banana,Kannyiakumari,55,60,58,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Banana - Green
+Coconut,Kannyiakumari,52,55,54,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Coconut
+Snakeguard,Kannyiakumari,35,40,38,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Snakeguard
+Drumstick,Kannyiakumari,130,140,135,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Drumstick
+Onion,Kannyiakumari,140,150,145,04/12/2026,Kannyiakumari,Myladi(Uzhavar Sandhai ),Onion Green
+Tomato,Chengalpet,30,35,33,04/12/2026,Chengalpet,Jameenrayapettai(Uzhavar Sandhai ),Deshi
+Tube Rose(Loose),Chengalpet,80,100,90,04/12/2026,Chengalpet,Jameenrayapettai(Uzhavar Sandhai ),Tube Rose (Loose)
+Apple,Chengalpet,180,200,190,04/12/2026,Chengalpet,Jameenrayapettai(Uzhavar Sandhai ),American
+Tomato,Tiruvarur,30,34,32,04/12/2026,Tiruvarur,Valangaiman RM,Deshi
+Bhindi(Ladies Finger),Tiruvarur,42,42,42,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai ),Bhindi
+Banana,Tiruvarur,50,50,50,04/12/2026,Tiruvarur,Valangaiman RM,Banana - Green
+Snakeguard,Tiruvarur,34,34,34,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai ),Snakeguard
+Radish,Tiruvarur,40,40,40,04/12/2026,Tiruvarur,Valangaiman RM,Raddish
+Rice,Villupuram,23,42,33,04/12/2026,Villupuram,Avalurpet RM,Other
+Bitter gourd,Villupuram,50,50,50,04/12/2026,Villupuram,Tindivanam RM,Bitter Gourd
+Chilli,Villupuram,50,50,50,04/12/2026,Villupuram,Tindivanam RM,Green Chilly
+Cowpea(Veg),Villupuram,60,60,60,04/12/2026,Villupuram,Tindivanam RM,Cowpea (Veg)
+Coconut,Villupuram,60,60,60,04/12/2026,Villupuram,Tindivanam RM,Coconut
+Cabbage,Villupuram,35,35,35,04/12/2026,Villupuram,Tindivanam RM,Cabbage
+Snakeguard,Villupuram,30,30,30,04/12/2026,Villupuram,Tindivanam RM,Snakeguard
+Beetroot,Villupuram,40,40,40,04/12/2026,Villupuram,Tindivanam RM,Beetroot
+Capsicum,Villupuram,50,50,50,04/12/2026,Villupuram,Tindivanam RM,Capsicum
+Chow Chow,Villupuram,36,36,36,04/12/2026,Villupuram,Tindivanam RM,Chow Chow
+Yam(Ratalu),Villupuram,60,60,60,04/12/2026,Villupuram,Tindivanam RM,Yam (Ratalu)
+Rose(Local),Villupuram,300,300,300,04/12/2026,Villupuram,Tindivanam RM,Rose (Local)
+Onion,Villupuram,58,58,58,04/12/2026,Villupuram,Tindivanam RM,Bellary
+Ashgourd,Tiruppur,15,24,20,04/12/2026,Thiruppur,Udumalpettai RM,Gouard
+Banana,Tiruppur,35,40,38,04/12/2026,Thiruppur,Udumalpettai RM,Banana - Green
+Potato,Tiruppur,45,52,49,04/12/2026,Thiruppur,Udumalpettai RM,Hosur Red
+Guava,Tiruppur,90,105,98,04/12/2026,Thiruppur,Udumalpettai RM,Guava Allahabad
+Papaya,Vellore,35,35,35,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai ),Papaya
+Cluster beans,Vellore,50,50,50,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai ),Cluster Beans
+Amaranthus,Vellore,40,40,40,04/12/2026,Vellore,Vellore RM,Amaranthus
+Marigold(Calcutta),Vellore,40,50,45,04/12/2026,Vellore,Vellore RM,Marigold(Calcutta)
+Indian Beans(Seam),Vellore,50,60,55,04/12/2026,Vellore,Vellore RM,Indian Beans (Seam)
+Onion,Vellore,120,130,125,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Onion Green
+Rose(Local),Vellore,110,120,115,04/12/2026,Vellore,Vellore RM,Rose (Local)
+Onion,Vellore,46,48,47,04/12/2026,Vellore,Vellore RM,Bellary
+Red gram/Arhar/Tur(whole),Thirupathur,60,60,60,04/12/2026,Thirupathur,Thirupathur RM,Arhar (Whole)
+Green Peas,Thirupathur,80,80,80,04/12/2026,Thirupathur,Thirupathur RM,Green Peas
+Bottle gourd,Thirupathur,20,20,20,04/12/2026,Thirupathur,Thirupathur RM,Bottle Gourd
+Chilli,Thirupathur,50,50,50,04/12/2026,Thirupathur,Thirupathur RM,Green Chilly
+Chow Chow,Thirupathur,30,30,30,04/12/2026,Thirupathur,Thirupathur RM,Chow Chow
+Coconut,Thirupathur,30,30,30,04/12/2026,Thirupathur,Thirupathur RM,Tender Coconut
+Maize,Thirupathur,40,40,40,04/12/2026,Thirupathur,Thirupathur RM,Sweet Corn
+Green Peas,Madurai,60,65,63,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Green Peas
+Mousambi(Sweet Lime),Madurai,65,70,68,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Mousambi
+Bhindi(Ladies Finger),Madurai,26,30,28,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Bhindi
+Beans,Madurai,45,50,48,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Beans (Whole)
+Tapioca,Madurai,36,40,38,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Tapioca
+Drumstick,Madurai,90,160,125,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Drumstick
+Guava,Madurai,80,90,85,04/12/2026,Madurai,Thirumangalam(Uzhavar Sandhai ),Guava Allahabad
+Onion,Madurai,50,60,55,04/12/2026,Madurai,Chokkikulam(Uzhavar Sandhai ),Bellary
+Onion,Erode,100,120,110,04/12/2026,Erode,Thalavadi(Uzhavar Sandhai ),Onion Green
+Potato,Erode,36,40,38,04/12/2026,Erode,Thalavadi(Uzhavar Sandhai ),Red Nanital
+Tomato,Cuddalore,35,35,35,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Deshi
+Ashgourd,Cuddalore,20,25,23,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Gouard
+Amaranthus,Cuddalore,20,25,23,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Amaranthus
+Banana,Cuddalore,25,30,28,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Banana - Green
+Coconut,Cuddalore,60,60,60,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Coconut
+Carrot,Cuddalore,60,60,60,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Pusakesar
+Lemon,Cuddalore,120,120,120,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Lemon
+Mint(Pudina),Cuddalore,50,50,50,04/12/2026,Cuddalore,Viruthachalam(Uzhavar Sandhai ),Mint(Pudina)
+Chikoos(Sapota),Krishnagiri,35,40,38,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Sapota
+Water Melon,Krishnagiri,20,25,23,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Water Melon
+Bhindi(Ladies Finger),Krishnagiri,30,34,32,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Bhindi
+Onion,Krishnagiri,50,55,53,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Bellary
+Beans,Krishnagiri,40,45,43,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Beans (Whole)
+Tapioca,Krishnagiri,25,30,28,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Tapioca
+Knool Khol,Krishnagiri,45,50,48,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Knool Khol
+Indian Beans(Seam),Krishnagiri,60,65,63,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Indian Beans (Seam)
+Potato,Krishnagiri,26,30,28,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Red Nanital
+Garlic,Krishnagiri,220,240,230,04/12/2026,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),Garlic
+Bhindi(Ladies Finger),Nagapattinam,50,60,55,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),Bhindi
+Banana,Nagapattinam,29,33,31,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),Banana - Green
+Beetroot,Nagapattinam,38,40,39,04/12/2026,Nagapattinam,Vedaranyam(Uzhavar Sandhai),Beetroot
+Cucumbar(Kheera),Nagapattinam,97,97,97,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),Cucumbar
+Drumstick,Nagapattinam,70,70,70,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),Drumstick
+Tamarind Fruit,Nagapattinam,142,160,151,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),Tamarind Fruit
+Banana,Nagapattinam,44,55,50,04/12/2026,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),Poovan
+Brinjal,Thenkasi,75,80,78,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai ),Other
+Papaya,Thenkasi,30,35,33,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai ),Papaya
+Cluster beans,Thenkasi,40,40,40,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Cluster Beans
+Amaranthus,Thenkasi,15,20,18,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai ),Amaranthus
+Elephant Yam(Suran)/Amorphophallus,Thenkasi,45,50,48,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai ),Elephant Yam (Suran)
+Yam(Ratalu),Thenkasi,60,65,63,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai ),Yam (Ratalu)
+Amla(Nelli Kai),Thenkasi,60,60,60,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Amla
+Mint(Pudina),Thenkasi,50,50,50,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Mint(Pudina)
+Onion,Thenkasi,60,65,63,04/12/2026,Thenkasi,Sankarankoil(Uzhavar Sandhai ),Bellary
+Coriander(Leaves),Thenkasi,50,50,50,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),I Sort
+Bitter gourd,Thenkasi,50,60,55,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Other
+Pumpkin,Thenkasi,15,15,15,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Pumpkin
+Banana,Thenkasi,30,35,33,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Banana - Green
+Beans,Thenkasi,50,50,50,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Beans (Whole)
+Radish,Thenkasi,35,35,35,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Raddish
+Drumstick,Thenkasi,120,120,120,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Drumstick
+Mango,Thenkasi,50,50,50,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Mango - Raw-Ripe
+Colacasia,Thenkasi,60,60,60,04/12/2026,Thenkasi,Tenkasi(Uzhavar Sandhai ),Colacasia
+Brinjal,Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Round
+Coriander(Leaves),Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),I Sort
+Beetroot,Pudukkottai,60,65,63,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Beetroot
+Chow Chow,Pudukkottai,30,35,33,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Chow Chow
+Coconut,Pudukkottai,50,60,55,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Tender Coconut
+Yam(Ratalu),Pudukkottai,60,70,65,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Yam (Ratalu)
+Lemon,Pudukkottai,120,130,125,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Lemon
+Mushroom,Pudukkottai,240,250,245,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Mushroom
+Potato,Pudukkottai,60,70,65,04/12/2026,Pudukkottai,Pudukottai(Uzhavar Sandhai ),Other
+Cluster beans,Thanjavur,36,36,36,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Cluster Beans
+Lemon,Thanjavur,200,200,200,04/12/2026,Thanjavur,Kumbakonam (Uzhavar Sandhai ),Lemon
+Green Peas,The Nilgiris,80,100,90,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Green Peas
+Tomato,The Nilgiris,30,35,33,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Deshi
+Amaranthus,The Nilgiris,55,60,58,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Amaranthus
+Beans,The Nilgiris,45,50,48,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Beans (Whole)
+Cucumbar(Kheera),The Nilgiris,25,30,28,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Cucumbar
+Thondekai,The Nilgiris,35,40,38,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Thondekai
+Knool Khol,The Nilgiris,25,30,28,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Knool Khol
+Lemon,The Nilgiris,100,110,105,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Lemon
+Amla(Nelli Kai),The Nilgiris,80,90,85,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Amla
+Onion,The Nilgiris,50,55,53,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Bellary
+Banana,The Nilgiris,35,50,43,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Besrai
+Grapes,The Nilgiris,100,120,110,04/12/2026,The Nilgiris,Udhagamandalam(Uzhavar Sandhai ),Annabesahai
+Ginger(Green),Theni,55,60,58,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Green Ginger
+Colacasia,Theni,58,60,59,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Colacasia
+Mint(Pudina),Theni,58,60,59,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Mint(Pudina)
+Onion,Theni,56,60,58,04/12/2026,Theni,Andipatti(Uzhavar Sandhai ),Bellary
+Elephant Yam(Suran)/Amorphophallus,Theni,40,40,40,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai ),Elephant Yam (Suran)
+Lemon,Theni,110,110,110,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai ),Lemon
+Potato,Theni,28,28,28,04/12/2026,Theni,Bodinayakanur(Uzhavar Sandhai ),Red Nanital
+Coconut,Tiruvarur,44,44,44,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai ),Coconut
+Drumstick,Tiruvarur,130,130,130,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai ),Drumstick
+Onion,Tiruvarur,44,44,44,04/12/2026,Tiruvarur,Needamangalam(Uzhavar Sandhai ),Bellary
+Cluster beans,Tiruvarur,38,38,38,04/12/2026,Tiruvarur,Tiruvarur(Uzhavar Sandhai ),Cluster Beans
+Mint(Pudina),Tiruvarur,50,50,50,04/12/2026,Tiruvarur,Tiruvarur(Uzhavar Sandhai ),Mint(Pudina)
+Radish,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Raddish
+Thondekai,Virudhunagar,40,45,43,04/12/2026,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),Thondekai
+Coriander(Leaves),Villupuram,40,40,40,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai ),I Sort
+Cucumbar(Kheera),Villupuram,45,45,45,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai ),Cucumbar
+Thondekai,Villupuram,46,46,46,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai ),Thondekai
+Coconut,Villupuram,35,40,38,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai ),Tender Coconut
+Mint(Pudina),Villupuram,50,50,50,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai ),Mint(Pudina)
+Groundnut,Villupuram,70,70,70,04/12/2026,Villupuram,Gingee(Uzhavar Sandhai ),Big (With Shell)
+Beetroot,Thiruvallur,50,50,50,04/12/2026,Thiruvallur,Tiruthani(Uzhavar Sandhai ),Beetroot
+Chow Chow,Thiruvallur,40,40,40,04/12/2026,Thiruvallur,Tiruthani(Uzhavar Sandhai ),Chow Chow
+Mint(Pudina),Thiruvallur,60,60,60,04/12/2026,Thiruvallur,Tiruthani(Uzhavar Sandhai ),Mint(Pudina)
+Lemon,Virudhunagar,150,160,155,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Lemon
+Coconut,Virudhunagar,55,60,58,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Coconut
+Snakeguard,Virudhunagar,30,35,33,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Snakeguard
+Guava,Virudhunagar,45,50,48,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Guava Allahabad
+Onion,Virudhunagar,150,160,155,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Onion Green
+Onion,Virudhunagar,55,60,58,04/12/2026,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),Bellary
+Bitter gourd,Thiruvallur,50,50,50,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai ),Bitter Gourd
+Ashgourd,Thiruvallur,30,30,30,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai ),Gouard
+Banana,Thiruvallur,40,40,40,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai ),Banana - Green
+Coconut,Thiruvallur,30,30,30,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai ),Tender Coconut
+Onion,Thiruvallur,60,60,60,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai ),Bellary
+Banana,Thiruvallur,60,60,60,04/12/2026,Thiruvallur,Tiruvallur(Uzhavar Sandhai ),Karpura
+Ashgourd,Vellore,30,30,30,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai ),Gouard
+Chilli,Vellore,45,50,48,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai ),Green Chilly
+Grapes,Vellore,100,100,100,04/12/2026,Vellore,Katpadi (Uzhavar Sandhai ),Annabesahai
+Chilli,Madurai,60,65,63,04/12/2026,Madurai,Thirumangalam(Uzhavar Sandhai ),Green Chilly
+Lemon,Madurai,140,150,145,04/12/2026,Madurai,Thirumangalam(Uzhavar Sandhai ),Lemon
+Elephant Yam(Suran)/Amorphophallus,Madurai,40,45,43,04/12/2026,Madurai,Melur(Uzhavar Sandhai ),Elephant Yam (Suran)
+Bottle gourd,Karur,15,20,18,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai),Bottle Gourd
+Tapioca,Karur,30,35,33,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai),Tapioca
+Chow Chow,Karur,30,35,33,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai),Chow Chow
+Guava,Karur,80,100,90,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai),Guava Allahabad
+Elephant Yam(Suran)/Amorphophallus,Karur,45,50,48,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Elephant Yam (Suran)
+Yam(Ratalu),Karur,60,70,65,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai),Yam (Ratalu)
+Amla(Nelli Kai),Karur,60,70,65,04/12/2026,Karur,Gandhigramam(Uzhavar Sandhai),Amla
+Onion,Karur,60,70,65,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Bellary
+Coconut,Salem,55,60,58,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Coconut
+Green Avare(W),Salem,50,70,60,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Green Avare (W)
+Custard Apple(Sharifa),Salem,30,35,33,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Custard Apple(Sharifa)
+Groundnut,Salem,80,80,80,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Big (With Shell)
+Potato,Salem,32,34,33,04/12/2026,Salem,Vazhapadi(Uzhavar Sandhai),Other
+Bitter gourd,Pudukkottai,40,50,45,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai ),Other
+Bottle gourd,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai ),Bottle Gourd
+Ashgourd,Pudukkottai,10,15,13,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai ),Gouard
+Snakeguard,Pudukkottai,25,30,28,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai ),Snakeguard
+Ridgeguard(Tori),Pudukkottai,30,40,35,04/12/2026,Pudukkottai,Aranthangi(Uzhavar Sandhai ),Ridgeguard(Tori)
+Tomato,Nagapattinam,40,45,43,04/12/2026,Nagapattinam,Vedaranyam(Uzhavar Sandhai),Deshi
+Ginger(Green),Nagapattinam,195,200,198,04/12/2026,Nagapattinam,Vedaranyam(Uzhavar Sandhai),Green Ginger
+Mango,Nagapattinam,42,45,44,04/12/2026,Nagapattinam,Vedaranyam(Uzhavar Sandhai),Mango - Raw-Ripe
+Bhindi(Ladies Finger),Vellore,35,40,38,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Bhindi
+Knool Khol,Vellore,30,36,33,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Knool Khol
+Coconut,Vellore,25,30,28,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Tender Coconut
+Lemon,Vellore,130,140,135,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Lemon
+Potato,Vellore,30,36,33,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Red Nanital
+Groundnut,Vellore,65,70,68,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Big (With Shell)
+Banana,Vellore,60,60,60,04/12/2026,Vellore,Perampet(Uzhavar Sandhai),Other
+Chilli,Karur,54,60,57,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Green Chilly
+Ginger(Green),Karur,75,80,78,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Green Ginger
+Beetroot,Karur,45,50,48,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Beetroot
+Thondekai,Karur,45,50,48,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Thondekai
+Drumstick,Karur,70,80,75,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Drumstick
+Mango,Karur,70,80,75,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Mango - Raw-Ripe
+Mint(Pudina),Karur,50,60,55,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Mint(Pudina)
+Maize,Karur,45,50,48,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Sweet Corn
+Banana,Karur,55,60,58,04/12/2026,Karur,Kulithalai(Uzhavar Sandhai ),Other
+Coriander(Leaves),Chengalpet,50,60,55,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai ),I Sort
+Bhindi(Ladies Finger),Chengalpet,50,60,55,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai ),Bhindi
+Tapioca,Chengalpet,40,50,45,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai ),Tapioca
+Coconut,Chengalpet,60,70,65,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai ),Coconut
+Pomegranate,Chengalpet,180,190,185,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai ),Pomogranate
+Garlic,Chengalpet,260,300,280,04/12/2026,Chengalpet,Guduvancheri(Uzhavar Sandhai ),Garlic
+Cluster beans,Thirupathur,40,40,40,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai ),Cluster Beans
+Amaranthus,Thirupathur,30,30,30,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai ),Amaranthus
+Mango,Thirupathur,60,60,60,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai ),Mango - Raw-Ripe
+Guava,Thirupathur,40,40,40,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai ),Guava Allahabad
+Onion,Thirupathur,150,150,150,04/12/2026,Thirupathur,Vaniyampadi(Uzhavar Sandhai ),Onion Green
+Pumpkin,Tiruppur,20,25,23,04/12/2026,Thiruppur,Dharapuram(Uzhavar Sandhai ),Pumpkin
+Cowpea(Veg),Tiruppur,35,40,38,04/12/2026,Thiruppur,Dharapuram(Uzhavar Sandhai ),Cowpea (Veg)
+Beans,Tiruppur,50,60,55,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Beans (Whole)
+Mango,Tiruppur,70,80,75,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Mango - Raw-Ripe
+Beetroot,Tiruppur,30,35,33,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Beetroot
+Radish,Tiruppur,35,40,38,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Raddish
+Chow Chow,Tiruppur,25,30,28,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Chow Chow
+Drumstick,Tiruppur,90,100,95,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Drumstick
+Banana,Tiruppur,50,60,55,04/12/2026,Thiruppur,Palladam(Uzhavar Sandhai ),Karpura
+Coriander(Leaves),Kallakurichi,60,60,60,04/12/2026,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),I Sort
+Chikoos(Sapota),Kallakurichi,50,50,50,04/12/2026,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),Sapota

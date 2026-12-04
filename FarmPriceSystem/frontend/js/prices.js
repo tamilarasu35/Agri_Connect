@@ -8,25 +8,35 @@ const Prices = (() => {
   // CROP DATA (Updated with subs)
   // ============================
   const CROP_DATA = [
-    { id: 'tomato', emoji: '🍅', nameKey: 'crop.tomato', subs: [{ id: 'cherry_tomato', nameKey: 'sub.cherry_tomato' }, { id: 'roma_tomato', nameKey: 'sub.roma_tomato' }, { id: 'beefsteak', nameKey: 'sub.beefsteak' }, { id: 'heirloom', nameKey: 'sub.heirloom' }, { id: 'grape_tomato', nameKey: 'sub.grape_tomato' }] },
-    { id: 'onion', emoji: '🧅', nameKey: 'crop.onion', subs: [{ id: 'red_onion', nameKey: 'sub.red_onion' }, { id: 'white_onion', nameKey: 'sub.white_onion' }, { id: 'yellow_onion', nameKey: 'sub.yellow_onion' }, { id: 'spring_onion', nameKey: 'sub.spring_onion' }, { id: 'shallots', nameKey: 'sub.shallots' }] },
+    { id: 'tomato', emoji: '🍅', nameKey: 'crop.tomato', subs: [{ id: 'deshi', nameKey: 'sub.deshi' }, { id: 'local', nameKey: 'sub.local' }, { id: 'cherry_tomato', nameKey: 'sub.cherry_tomato' }, { id: 'roma_tomato', nameKey: 'sub.roma_tomato' }, { id: 'other', nameKey: 'sub.other' }] },
+    { id: 'onion', emoji: '🧅', nameKey: 'crop.onion', subs: [{ id: 'bellary', nameKey: 'sub.bellary' }, { id: 'onion_green', nameKey: 'sub.onion_green' }, { id: 'red_onion', nameKey: 'sub.red_onion' }, { id: 'white_onion', nameKey: 'sub.white_onion' }, { id: 'shallots', nameKey: 'sub.shallots' }] },
     { id: 'rice', emoji: '🌾', nameKey: 'crop.rice', subs: [{ id: 'basmati', nameKey: 'sub.basmati' }, { id: 'jasmine', nameKey: 'sub.jasmine' }, { id: 'sona_masuri', nameKey: 'sub.sona_masuri' }, { id: 'brown_rice', nameKey: 'sub.brown_rice' }, { id: 'sticky_rice', nameKey: 'sub.sticky_rice' }] },
     { id: 'wheat', emoji: '🌿', nameKey: 'crop.wheat', subs: [{ id: 'durum_wheat', nameKey: 'sub.durum_wheat' }, { id: 'hard_red_wheat', nameKey: 'sub.hard_red_wheat' }, { id: 'soft_wheat', nameKey: 'sub.soft_wheat' }, { id: 'emmer_wheat', nameKey: 'sub.emmer_wheat' }, { id: 'einkorn', nameKey: 'sub.einkorn' }] },
     { id: 'sugarcane', emoji: '🎋', nameKey: 'crop.sugarcane', subs: [{ id: 'co_86032', nameKey: 'sub.co_86032' }, { id: 'co_0238', nameKey: 'sub.co_0238' }, { id: 'coj_64', nameKey: 'sub.coj_64' }, { id: 'co_05011', nameKey: 'sub.co_05011' }, { id: 'copant_84211', nameKey: 'sub.copant_84211' }] },
     { id: 'cotton', emoji: '☁️', nameKey: 'crop.cotton', subs: [{ id: 'bt_cotton', nameKey: 'sub.bt_cotton' }, { id: 'egyptian_cotton', nameKey: 'sub.egyptian_cotton' }, { id: 'pima_cotton', nameKey: 'sub.pima_cotton' }, { id: 'upland_cotton', nameKey: 'sub.upland_cotton' }, { id: 'organic_cotton', nameKey: 'sub.organic_cotton' }] },
-    { id: 'banana', emoji: '🍌', nameKey: 'crop.banana', subs: [{ id: 'cavendish', nameKey: 'sub.cavendish' }, { id: 'robusta', nameKey: 'sub.robusta' }, { id: 'nendran', nameKey: 'sub.nendran' }, { id: 'red_banana', nameKey: 'sub.red_banana' }, { id: 'poovan', nameKey: 'sub.poovan' }, { id: 'rasthali', nameKey: 'sub.rasthali' }] },
-    { id: 'mango', emoji: '🥭', nameKey: 'crop.mango', subs: [{ id: 'alphonso', nameKey: 'sub.alphonso' }, { id: 'banganapalli', nameKey: 'sub.banganapalli' }, { id: 'dasheri', nameKey: 'sub.dasheri' }, { id: 'kesar', nameKey: 'sub.kesar' }, { id: 'langra', nameKey: 'sub.langra' }, { id: 'totapuri', nameKey: 'sub.totapuri' }] },
-    { id: 'potato', emoji: '🥔', nameKey: 'crop.potato', subs: [{ id: 'russet', nameKey: 'sub.russet' }, { id: 'red_potato', nameKey: 'sub.red_potato' }, { id: 'yukon_gold', nameKey: 'sub.yukon_gold' }, { id: 'fingerling', nameKey: 'sub.fingerling' }, { id: 'sweet_potato', nameKey: 'sub.sweet_potato' }] },
+    { id: 'banana', emoji: '🍌', nameKey: 'crop.banana', subs: [{ id: 'poovan', nameKey: 'sub.poovan' }, { id: 'red_banana', nameKey: 'sub.red_banana' }, { id: 'karpura', nameKey: 'sub.karpura' }, { id: 'besrai', nameKey: 'sub.besrai' }, { id: 'banana_green', nameKey: 'sub.banana_green' }, { id: 'nendran', nameKey: 'sub.nendran' }, { id: 'robusta', nameKey: 'sub.robusta' }, { id: 'rasthali', nameKey: 'sub.rasthali' }] },
+    { id: 'mango', emoji: '🥭', nameKey: 'crop.mango', subs: [{ id: 'mango_raw_ripe', nameKey: 'sub.mango_raw_ripe' }, { id: 'alphonso', nameKey: 'sub.alphonso' }, { id: 'banganapalli', nameKey: 'sub.banganapalli' }, { id: 'dasheri', nameKey: 'sub.dasheri' }, { id: 'kesar', nameKey: 'sub.kesar' }, { id: 'langra', nameKey: 'sub.langra' }, { id: 'totapuri', nameKey: 'sub.totapuri' }] },
+    { id: 'potato', emoji: '🥔', nameKey: 'crop.potato', subs: [{ id: 'red_nanital', nameKey: 'sub.red_nanital' }, { id: 'hosur_red', nameKey: 'sub.hosur_red' }, { id: 'russet', nameKey: 'sub.russet' }, { id: 'red_potato', nameKey: 'sub.red_potato' }, { id: 'sweet_potato', nameKey: 'sub.sweet_potato' }] },
     { id: 'chilli', emoji: '🌶️', nameKey: 'crop.chilli', subs: [{ id: 'green_chilli', nameKey: 'sub.green_chilli' }, { id: 'red_chilli', nameKey: 'sub.red_chilli' }, { id: 'kashmiri', nameKey: 'sub.kashmiri' }, { id: 'byadgi', nameKey: 'sub.byadgi' }, { id: 'birds_eye', nameKey: 'sub.birds_eye' }] },
-    { id: 'groundnut', emoji: '🥜', nameKey: 'crop.groundnut', subs: [{ id: 'spanish_type', nameKey: 'sub.spanish_type' }, { id: 'virginia_type', nameKey: 'sub.virginia_type' }, { id: 'runner_type', nameKey: 'sub.runner_type' }, { id: 'valencia_type', nameKey: 'sub.valencia_type' }] },
-    { id: 'coconut', emoji: '🥥', nameKey: 'crop.coconut', subs: [{ id: 'tall_variety', nameKey: 'sub.tall_variety' }, { id: 'dwarf_variety', nameKey: 'sub.dwarf_variety' }, { id: 'hybrid_coconut', nameKey: 'sub.hybrid_coconut' }] },
+    { id: 'groundnut', emoji: '🥜', nameKey: 'crop.groundnut', subs: [{ id: 'big_with_shell', nameKey: 'sub.big_with_shell' }, { id: 'spanish_type', nameKey: 'sub.spanish_type' }, { id: 'virginia_type', nameKey: 'sub.virginia_type' }, { id: 'runner_type', nameKey: 'sub.runner_type' }] },
+    { id: 'coconut', emoji: '🥥', nameKey: 'crop.coconut', subs: [{ id: 'tender_coconut', nameKey: 'sub.tender_coconut' }, { id: 'tall_variety', nameKey: 'sub.tall_variety' }, { id: 'dwarf_variety', nameKey: 'sub.dwarf_variety' }, { id: 'hybrid_coconut', nameKey: 'sub.hybrid_coconut' }] },
     { id: 'turmeric', emoji: '🟡', nameKey: 'crop.turmeric', subs: [{ id: 'salem_turmeric', nameKey: 'sub.salem_turmeric' }, { id: 'erode_turmeric', nameKey: 'sub.erode_turmeric' }, { id: 'alleppey', nameKey: 'sub.alleppey' }, { id: 'rajapuri', nameKey: 'sub.rajapuri' }, { id: 'lakadong', nameKey: 'sub.lakadong' }] },
-    { id: 'maize', emoji: '🌽', nameKey: 'crop.maize', subs: [{ id: 'sweet_corn', nameKey: 'sub.sweet_corn' }, { id: 'dent_corn', nameKey: 'sub.dent_corn' }, { id: 'flint_corn', nameKey: 'sub.flint_corn' }, { id: 'popcorn', nameKey: 'sub.popcorn' }, { id: 'baby_corn', nameKey: 'sub.baby_corn' }] },
+    { id: 'maize', emoji: '🌽', nameKey: 'crop.maize', subs: [{ id: 'baby_corn', nameKey: 'sub.baby_corn' }, { id: 'sweet_corn', nameKey: 'sub.sweet_corn' }, { id: 'dent_corn', nameKey: 'sub.dent_corn' }, { id: 'flint_corn', nameKey: 'sub.flint_corn' }, { id: 'popcorn', nameKey: 'sub.popcorn' }] },
     { id: 'carrot', emoji: '🥕', nameKey: 'crop.carrot', subs: [{ id: 'orange_carrot', nameKey: 'sub.orange_carrot' }, { id: 'red_carrot', nameKey: 'sub.red_carrot' }] },
     { id: 'beetroot', emoji: '🟪', nameKey: 'crop.beetroot', subs: [{ id: 'red_beet', nameKey: 'sub.red_beet' }, { id: 'golden_beet', nameKey: 'sub.golden_beet' }] },
     { id: 'radish', emoji: '🤍', nameKey: 'crop.radish', subs: [{ id: 'white_radish', nameKey: 'sub.white_radish' }, { id: 'red_radish', nameKey: 'sub.red_radish' }] },
     { id: 'cabbage', emoji: '🥬', nameKey: 'crop.cabbage', subs: [{ id: 'green_cabbage', nameKey: 'sub.green_cabbage' }, { id: 'red_cabbage', nameKey: 'sub.red_cabbage' }] }
   ];
+
+  function formatSubLabel(sub) {
+    if (!sub) return '';
+    const translated = Lang.get(sub.nameKey);
+    const autoFallback = sub.id.charAt(0).toUpperCase() + sub.id.slice(1).replace(/_/g, ' ');
+    if (translated && translated.toLowerCase() !== autoFallback.toLowerCase() && !translated.startsWith('sub.')) {
+      return translated;
+    }
+    return sub.id.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  }
 
   // ============================
   // MANDI DATA
@@ -157,7 +167,7 @@ const Prices = (() => {
         crop.subs.forEach(sub => {
           const subItem = document.createElement('div');
           subItem.className = 'crop-sub-item';
-          subItem.innerHTML = `<div class="crop-sub-dot"></div> <span data-lang="${sub.nameKey}">${Lang.get(sub.nameKey) || sub.id}</span>`;
+          subItem.innerHTML = `<div class="crop-sub-dot"></div> <span data-lang="${sub.nameKey}">${formatSubLabel(sub)}</span>`;
           subItem.addEventListener('click', (e) => {
             e.stopPropagation();
             document.querySelectorAll('.crop-sub-item').forEach(el => el.classList.remove('selected'));
@@ -240,8 +250,14 @@ const Prices = (() => {
       });
     }
 
-    // Nearest Mandi Button Logic
+    // Nearest Mandi Button Logic & Strict Toggle
     document.getElementById('btnDetectMandi')?.addEventListener('click', detectNearestMandi);
+    document.getElementById('strictDistrictToggle')?.addEventListener('change', () => {
+      const resEl = document.getElementById('priceResult');
+      if (selectedCrop && selectedQty && selectedMandi && resEl && resEl.style.display !== 'none') {
+        fetchLivePrice();
+      }
+    });
   }
 
   function calculateDistance(lat1, lon1, lat2, lon2) {
@@ -455,67 +471,98 @@ const Prices = (() => {
     let priceData = null;
     isOfflineMode = false;
 
+    const strictMode = Boolean(document.getElementById('strictDistrictToggle')?.checked);
+    const requestedVariety = selectedSub ? selectedSub.id : '';
+
     try {
       const cropParam = selectedCrop.id;
       const mandiParam = selectedMandi.id;
       const districtParam = selectedMandi.district || selectedMandi.id;
-      const url = `/api/prices?crop=${encodeURIComponent(cropParam)}&mandi=${encodeURIComponent(mandiParam)}&district=${encodeURIComponent(districtParam)}&qty=${selectedQty}`;
+      const url = `/api/prices?crop=${encodeURIComponent(cropParam)}&variety=${encodeURIComponent(requestedVariety)}&mandi=${encodeURIComponent(mandiParam)}&district=${encodeURIComponent(districtParam)}&strict=${strictMode}&qty=${selectedQty}`;
 
       const resp = await fetch(url, { signal: AbortSignal.timeout(7000) });
       const json = await resp.json().catch(() => null);
-      if (!resp.ok || !json || !json.success || !json.data) {
-        throw new Error((json && json.message) || `HTTP ${resp.status}`);
-      }
-
-      priceData = {
-        min: Math.round(parseFloat(json.data.min_price)),
-        max: Math.round(parseFloat(json.data.max_price)),
-        modal: Math.round(parseFloat(json.data.modal_price)),
-        mandi: json.data.mandi || selectedMandi.id,
-        market: json.data.market || '',
-        matchedBy: json.data.matched_by || 'exact_mandi',
-        isLive: Boolean(json.data.is_live),
-        lastSynced: json.data.last_synced || '',
-        source: json.data.source || 'APMC Dataset',
-        date: json.data.date || new Date().toLocaleDateString('en-IN')
-      };
-    } catch (e) {
-      console.warn('Backend proxy fetch notice, checking preloaded summary cache:', e.message);
-      isOfflineMode = true;
-
-      const cached = pricesCache.find(r =>
-        r.crop && r.mandi &&
-        r.crop.toLowerCase() === selectedCrop.id.toLowerCase() &&
-        r.mandi.toLowerCase() === selectedMandi.id.toLowerCase()
-      ) || pricesCache.find(r => r.crop && r.crop.toLowerCase() === selectedCrop.id.toLowerCase());
-
-      if (cached && parseFloat(cached.modal_price || cached.modal) > 0) {
+      if (resp.status === 404) {
         priceData = {
-          min:       Math.round(parseFloat(cached.min_price || cached.min)),
-          max:       Math.round(parseFloat(cached.max_price || cached.max)),
-          modal:     Math.round(parseFloat(cached.modal_price || cached.modal)),
-          mandi:     cached.mandi || selectedMandi.id,
-          market:    cached.district || '',
-          matchedBy: cached.mandi && cached.mandi.toLowerCase() === selectedMandi.id.toLowerCase() ? 'exact_mandi' : 'state_fallback',
-          isLive:    false,
-          lastSynced: '',
-          source:    'APMC Cached Dataset (Offline Fallback)',
-          date:      cached.date || 'Cached'
+          unavailable: true,
+          strictBlocked: strictMode,
+          error: (json && json.message) || `No APMC arrival reported in ${selectedMandi.id} for ${selectedCrop.id}.`
         };
+      } else if (!resp.ok || !json || !json.success || !json.data) {
+        throw new Error((json && json.message) || `HTTP ${resp.status}`);
       } else {
-        priceData = { unavailable: true, error: e.message || 'No APMC data available for this selection.' };
+        priceData = {
+          min: Math.round(parseFloat(json.data.min_price)),
+          max: Math.round(parseFloat(json.data.max_price)),
+          modal: Math.round(parseFloat(json.data.modal_price)),
+          mandi: json.data.mandi || selectedMandi.id,
+          market: json.data.market || '',
+          variety: json.data.variety || '',
+          requestedVariety: json.data.requested_variety || requestedVariety,
+          varietyMatched: json.data.variety_matched !== false,
+          availableVarieties: json.data.available_varieties || '',
+          matchedBy: json.data.matched_by || 'exact_mandi',
+          isLive: Boolean(json.data.is_live),
+          lastSynced: json.data.last_synced || '',
+          source: json.data.source || 'APMC Dataset',
+          date: json.data.date || new Date().toLocaleDateString('en-IN')
+        };
+      }
+    } catch (e) {
+      if (strictMode) {
+        priceData = { unavailable: true, strictBlocked: true, error: e.message || 'No exact district APMC record available.' };
+      } else {
+        console.warn('Backend proxy fetch notice, checking preloaded summary cache:', e.message);
+        isOfflineMode = true;
+
+        const cached = pricesCache.find(r =>
+          r.crop && r.mandi &&
+          r.crop.toLowerCase() === selectedCrop.id.toLowerCase() &&
+          (!requestedVariety || (r.variety && r.variety.toLowerCase().includes(requestedVariety.replace(/_/g, ' ').toLowerCase()))) &&
+          r.mandi.toLowerCase() === selectedMandi.id.toLowerCase()
+        ) || pricesCache.find(r =>
+          r.crop && r.mandi &&
+          r.crop.toLowerCase() === selectedCrop.id.toLowerCase() &&
+          r.mandi.toLowerCase() === selectedMandi.id.toLowerCase()
+        ) || pricesCache.find(r => r.crop && r.crop.toLowerCase() === selectedCrop.id.toLowerCase());
+
+        if (cached && parseFloat(cached.modal_price || cached.modal) > 0) {
+          priceData = {
+            min:       Math.round(parseFloat(cached.min_price || cached.min)),
+            max:       Math.round(parseFloat(cached.max_price || cached.max)),
+            modal:     Math.round(parseFloat(cached.modal_price || cached.modal)),
+            mandi:     cached.mandi || selectedMandi.id,
+            market:    cached.district || '',
+            variety:   cached.variety || '',
+            requestedVariety,
+            varietyMatched: !requestedVariety || Boolean(cached.variety && cached.variety.toLowerCase().includes(requestedVariety.replace(/_/g, ' ').toLowerCase())),
+            availableVarieties: '',
+            matchedBy: cached.mandi && cached.mandi.toLowerCase() === selectedMandi.id.toLowerCase() ? 'exact_mandi' : 'state_fallback',
+            isLive:    false,
+            lastSynced: '',
+            source:    'APMC Cached Dataset (Offline Fallback)',
+            date:      cached.date || 'Cached'
+          };
+        } else {
+          priceData = { unavailable: true, error: e.message || 'No APMC data available for this selection.' };
+        }
       }
     }
 
     if (priceData.unavailable) {
       currentModalPrice = 0;
+      const requestedName = Lang.get(selectedMandi.nameKey) || selectedMandi.id;
+      const strictTip = priceData.strictBlocked
+        ? `<p style="color:#94a3b8; font-size:0.85rem; margin-top:10px;">Uncheck <strong>Strict District Only</strong> to view the nearest reporting APMC mandi.</p>`
+        : '';
       document.getElementById('priceResultCard').innerHTML = `
         <div style="padding:24px; text-align:center; color:#f8fafc;">
-          <h3 style="margin:0 0 8px;">⚠️ APMC Price Unavailable</h3>
+          <h3 style="margin:0 0 8px;">⚠️ No Direct APMC Arrival in ${requestedName}</h3>
           <p style="color:#cbd5e1; margin:0;">${priceData.error}</p>
+          ${strictTip}
         </div>
       `;
-      document.getElementById('mlAdviceBox').innerHTML = 'Prediction unavailable until APMC price record is loaded.';
+      document.getElementById('mlAdviceBox').innerHTML = 'Prediction unavailable because no APMC arrival record matches this strict filter.';
       document.getElementById('priceResult').style.display = 'grid';
       btn.innerHTML = originalText;
       btn.disabled = false;
@@ -537,17 +584,23 @@ const Prices = (() => {
     const ratio = data.max > 0 ? data.modal / data.max : 0.5;
     let colorHex = ratio >= 0.75 ? 'var(--color-good)' : ratio >= 0.5 ? 'var(--color-avg)' : 'var(--color-low)';
 
-    const cropName = selectedSub ? Lang.get(selectedSub.nameKey) || selectedSub.id : Lang.get(selectedCrop.nameKey) || selectedCrop.id;
+    const cropName = selectedSub ? formatSubLabel(selectedSub) : Lang.get(selectedCrop.nameKey) || selectedCrop.id;
     const requestedName = Lang.get(selectedMandi.nameKey) || selectedMandi.id;
     let mandiBadge = `📍 ${data.market ? `${data.mandi} (${data.market})` : requestedName}`;
     let fallbackNotice = '';
-    if (data.matchedBy === 'nearby_district' && data.mandi) {
+    if ((data.matchedBy === 'nearby_district' || data.matchedBy === 'nearby_district_variety') && data.mandi) {
       mandiBadge = `📍 ${requestedName} → Nearby: ${data.mandi}`;
       fallbackNotice = `<div style="margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.4); color:#fde68a; font-size:0.82rem;">ℹ️ No direct arrival reported for ${requestedName}; showing nearby regional APMC: <strong>${data.market || data.mandi}</strong></div>`;
     } else if (data.matchedBy === 'state_fallback' && data.mandi) {
       mandiBadge = `📍 ${requestedName} → TN Fallback: ${data.mandi}`;
       fallbackNotice = `<div style="margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.4); color:#fde68a; font-size:0.82rem;">ℹ️ No direct arrival reported for ${requestedName}; showing Tamil Nadu reference APMC: <strong>${data.market || data.mandi}</strong></div>`;
     }
+    let varietyNotice = '';
+    if (selectedSub && data.varietyMatched === false) {
+      const availStr = data.availableVarieties ? ` Reported varieties in dataset: <strong>${data.availableVarieties}</strong>.` : '';
+      varietyNotice = `<div style="margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(59,130,246,0.16); border:1px solid rgba(59,130,246,0.4); color:#bfdbfe; font-size:0.82rem;">ℹ️ Specific variety "<strong>${cropName}</strong>" had no separate arrival at this mandi; showing reported variety "<strong>${data.variety || 'Standard'}</strong>".${availStr}</div>`;
+    }
+    const varietyBadge = data.variety ? ` • Variety: <strong style="color:#a7f3d0;">${data.variety}</strong>` : '';
     const freshnessTag = data.isLive ? '🟢 LIVE' : '🟡 CACHED';
 
     resultCard.innerHTML = `
@@ -556,12 +609,13 @@ const Prices = (() => {
           <div class="result-emoji">${selectedCrop.emoji}</div>
           <div>
             <h3 style="margin:0; font-family: var(--font-display); font-size: 1.8rem; color: #fff;">${cropName}</h3>
-            <p style="margin:4px 0 0; color: var(--text-secondary); font-size: 0.9rem;">${selectedQty} kg selected</p>
+            <p style="margin:4px 0 0; color: var(--text-secondary); font-size: 0.9rem;">${selectedQty} kg selected${varietyBadge}</p>
           </div>
         </div>
         <div class="result-mandi">${mandiBadge}</div>
       </div>
       ${fallbackNotice}
+      ${varietyNotice}
 
       <div class="result-prices">
         <div class="price-box">
@@ -607,7 +661,11 @@ const Prices = (() => {
       const predResp = await fetch('/api/prices/predict', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ crop: selectedCrop.id, mandi: currentPriceData.mandi || selectedMandi.id }),
+        body: JSON.stringify({
+          crop: selectedCrop.id,
+          variety: selectedSub ? selectedSub.id : '',
+          mandi: currentPriceData.mandi || selectedMandi.id
+        }),
         signal: AbortSignal.timeout(5000)
       });
       if (predResp.ok) {

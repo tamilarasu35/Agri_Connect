@@ -144,6 +144,7 @@ public class Main {
         server.createContext("/api/prices/summary",          new PricesSummaryHandler());
         server.createContext("/api/prices/predict",          new PricesPredictHandler());
         server.createContext("/api/prices/status",           new PricesStatusHandler());
+        server.createContext("/api/prices/varieties",        new PricesVarietiesHandler());
         server.createContext("/api/prices",                  new PricesHandler());
 
         // ── Real-Time Weather (Open-Meteo API) ────────────────────────────
@@ -535,9 +536,11 @@ public class Main {
             long t0 = System.currentTimeMillis();
             Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
             String crop     = Validator.sanitize(q.getOrDefault("crop",     "")).trim();
+            String variety  = Validator.sanitize(q.getOrDefault("variety",  "")).trim();
             String mandi    = Validator.sanitize(q.getOrDefault("mandi",    "")).trim();
             String district = Validator.sanitize(q.getOrDefault("district", "")).trim();
             String qtyStr   = q.getOrDefault("qty", "1").trim();
+            boolean strict  = "true".equalsIgnoreCase(q.getOrDefault("strict", "false"));
 
             if (crop.isEmpty()) {
                 sendJSON(ex, 400, ApiResponse.validationError("The 'crop' query parameter is required"));
@@ -546,18 +549,23 @@ public class Main {
 
             List<Map<String, String>> cache = getOrRefreshPriceCache();
 
-            // Match priority: 1. Exact crop+mandi, 2. Crop+district, 3. Nearby district belt, 4. State fallback
-            Map<String, String> exactMandiMatch = null;
-            Map<String, String> districtMatch   = null;
-            Map<String, String> nearbyMatch     = null;
-            Map<String, String> stateFallback   = null;
+            // 8-tier priority: exact mandi+variety > exact mandi > district+variety > district > nearby+variety > nearby > state+variety > state
+            Map<String, String> exactMandiVar = null, exactMandiGen = null;
+            Map<String, String> districtVar   = null, districtGen   = null;
+            Map<String, String> nearbyVar     = null, nearbyGen     = null;
+            Map<String, String> stateVar      = null, stateGen      = null;
 
             List<String> nearbyList = getNearbyDistricts(mandi.isEmpty() ? district : mandi);
+            Set<String> availableVarieties = new LinkedHashSet<>();
 
             for (Map<String, String> row : cache) {
                 String c = row.getOrDefault("crop", "");
                 if (!c.equalsIgnoreCase(crop)) continue;
 
+                String rv = row.getOrDefault("variety", "").trim();
+                if (!rv.isEmpty()) availableVarieties.add(rv);
+
+                boolean vMatch = !variety.isEmpty() && varietyMatches(rv, variety);
                 String m   = row.getOrDefault("mandi", "");
                 String d   = row.getOrDefault("district", "");
                 String mkt = row.getOrDefault("market", "");
@@ -566,16 +574,22 @@ public class Main {
                         || m.toLowerCase().contains(mandi.toLowerCase())
                         || d.equalsIgnoreCase(mandi)
                         || mkt.toLowerCase().contains(mandi.toLowerCase()))) {
-                    if (exactMandiMatch == null || isMoreRecentDate(row.get("date"), exactMandiMatch.get("date"))) {
-                        exactMandiMatch = row;
+                    if (vMatch && (exactMandiVar == null || isMoreRecentDate(row.get("date"), exactMandiVar.get("date")))) {
+                        exactMandiVar = row;
+                    }
+                    if (exactMandiGen == null || isMoreRecentDate(row.get("date"), exactMandiGen.get("date"))) {
+                        exactMandiGen = row;
                     }
                     continue;
                 }
                 if (!district.isEmpty() && (d.equalsIgnoreCase(district)
                         || d.toLowerCase().contains(district.toLowerCase())
                         || m.equalsIgnoreCase(district))) {
-                    if (districtMatch == null || isMoreRecentDate(row.get("date"), districtMatch.get("date"))) {
-                        districtMatch = row;
+                    if (vMatch && (districtVar == null || isMoreRecentDate(row.get("date"), districtVar.get("date")))) {
+                        districtVar = row;
+                    }
+                    if (districtGen == null || isMoreRecentDate(row.get("date"), districtGen.get("date"))) {
+                        districtGen = row;
                     }
                     continue;
                 }
@@ -583,27 +597,44 @@ public class Main {
                     String mdLower = (m + " " + d).toLowerCase();
                     for (String nb : nearbyList) {
                         if (mdLower.contains(nb)) {
-                            if (nearbyMatch == null || isMoreRecentDate(row.get("date"), nearbyMatch.get("date"))) {
-                                nearbyMatch = row;
+                            if (vMatch && (nearbyVar == null || isMoreRecentDate(row.get("date"), nearbyVar.get("date")))) {
+                                nearbyVar = row;
+                            }
+                            if (nearbyGen == null || isMoreRecentDate(row.get("date"), nearbyGen.get("date"))) {
+                                nearbyGen = row;
                             }
                             break;
                         }
                     }
                 }
-                if (stateFallback == null || isMoreRecentDate(row.get("date"), stateFallback.get("date"))) {
-                    stateFallback = row;
+                if (vMatch && (stateVar == null || isMoreRecentDate(row.get("date"), stateVar.get("date")))) {
+                    stateVar = row;
+                }
+                if (stateGen == null || isMoreRecentDate(row.get("date"), stateGen.get("date"))) {
+                    stateGen = row;
                 }
             }
 
-            Map<String, String> found = exactMandiMatch != null ? exactMandiMatch
-                                      : (districtMatch != null ? districtMatch
-                                      : (nearbyMatch != null ? nearbyMatch : stateFallback));
-            String matchedBy = exactMandiMatch != null ? "exact_mandi"
-                             : (districtMatch != null ? "district"
-                             : (nearbyMatch != null ? "nearby_district" : "state_fallback"));
+            Map<String, String> found = null;
+            String matchedBy = "none";
+            boolean varietyMatched = false;
+
+            if (exactMandiVar != null)      { found = exactMandiVar; matchedBy = "exact_mandi";     varietyMatched = true; }
+            else if (exactMandiGen != null) { found = exactMandiGen; matchedBy = "exact_mandi";     varietyMatched = variety.isEmpty(); }
+            else if (districtVar != null)   { found = districtVar;   matchedBy = "district";        varietyMatched = true; }
+            else if (districtGen != null)   { found = districtGen;   matchedBy = "district";        varietyMatched = variety.isEmpty(); }
+            else if (!strict) {
+                if (nearbyVar != null)      { found = nearbyVar;     matchedBy = "nearby_district"; varietyMatched = true; }
+                else if (nearbyGen != null) { found = nearbyGen;     matchedBy = "nearby_district"; varietyMatched = variety.isEmpty(); }
+                else if (stateVar != null)  { found = stateVar;      matchedBy = "state_fallback";  varietyMatched = true; }
+                else if (stateGen != null)  { found = stateGen;      matchedBy = "state_fallback";  varietyMatched = variety.isEmpty(); }
+            }
 
             if (found == null) {
-                sendJSON(ex, 404, ApiResponse.notFound("No APMC price record found for crop: " + crop));
+                String msg = strict
+                    ? "No APMC arrival reported for " + crop + (variety.isEmpty() ? "" : " (" + variety + ")") + " in " + (mandi.isEmpty() ? district : mandi) + "."
+                    : "No APMC price record found for crop: " + crop;
+                sendJSON(ex, 404, ApiResponse.notFound(msg));
                 Logger.logRequest("GET", "/api/prices", 404, t0);
                 return;
             }
@@ -620,32 +651,74 @@ public class Main {
             if (actualDist.isEmpty()) actualDist = actualMandi;
             String actualMkt   = found.getOrDefault("market", actualMandi + " APMC");
             if (actualMkt.isEmpty()) actualMkt = actualMandi + " APMC";
+            String actualVar   = found.getOrDefault("variety", "").trim();
 
             String source = isLive
                 ? "Government APMC Agmarknet (data.gov.in Live)"
                 : "APMC Cached Dataset (data.gov.in rate-limited/cached)";
 
+            StringBuilder varArr = new StringBuilder("[");
+            boolean vf = true;
+            for (String av : availableVarieties) {
+                if (!vf) varArr.append(",");
+                varArr.append(ApiResponse.str(av));
+                vf = false;
+            }
+            varArr.append("]");
+
             String data = "{"
-                + "\"crop\":"            + ApiResponse.str(found.getOrDefault("crop", crop))
-                + ",\"mandi\":"          + ApiResponse.str(actualMandi)
-                + ",\"requested_mandi\":" + ApiResponse.str(mandi)
-                + ",\"matched_by\":"     + ApiResponse.str(matchedBy)
-                + ",\"district\":"       + ApiResponse.str(actualDist)
-                + ",\"market\":"         + ApiResponse.str(actualMkt)
-                + ",\"min_price\":"      + min
-                + ",\"max_price\":"      + max
-                + ",\"modal_price\":"    + modal
+                + "\"crop\":"               + ApiResponse.str(found.getOrDefault("crop", crop))
+                + ",\"variety\":"           + ApiResponse.str(actualVar)
+                + ",\"requested_variety\":" + ApiResponse.str(variety)
+                + ",\"variety_matched\":"   + varietyMatched
+                + ",\"available_varieties\":" + varArr.toString()
+                + ",\"mandi\":"             + ApiResponse.str(actualMandi)
+                + ",\"requested_mandi\":"   + ApiResponse.str(mandi)
+                + ",\"matched_by\":"        + ApiResponse.str(matchedBy)
+                + ",\"district\":"          + ApiResponse.str(actualDist)
+                + ",\"market\":"            + ApiResponse.str(actualMkt)
+                + ",\"min_price\":"         + min
+                + ",\"max_price\":"         + max
+                + ",\"modal_price\":"       + modal
                 + ",\"unit\":\"INR/kg\""
-                + ",\"quantity\":"       + qty
-                + ",\"total\":"          + String.format(Locale.US, "%.2f", total)
-                + ",\"date\":"           + ApiResponse.str(found.getOrDefault("date", today()))
-                + ",\"is_live\":"        + isLive
-                + ",\"last_synced\":"    + ApiResponse.str(LAST_GOV_SYNC_AT)
-                + ",\"source\":"         + ApiResponse.str(source)
+                + ",\"quantity\":"          + qty
+                + ",\"total\":"             + String.format(Locale.US, "%.2f", total)
+                + ",\"date\":"              + ApiResponse.str(found.getOrDefault("date", today()))
+                + ",\"is_live\":"           + isLive
+                + ",\"last_synced\":"       + ApiResponse.str(LAST_GOV_SYNC_AT)
+                + ",\"source\":"            + ApiResponse.str(source)
                 + "}";
 
             sendJSON(ex, 200, ApiResponse.ok(data, isLive ? "Live APMC price fetched" : "Cached APMC price loaded"));
             Logger.logRequest("GET", "/api/prices", 200, t0);
+        }
+    }
+
+    // ───────────────────────────────────────────────────────────────────────
+    // GET /api/prices/varieties — List real varieties available per crop/mandi
+    // ───────────────────────────────────────────────────────────────────────
+    static class PricesVarietiesHandler implements HttpHandler {
+        @Override
+        public void handle(HttpExchange ex) throws IOException {
+            applyCORS(ex);
+            if (isOptions(ex)) { ex.sendResponseHeaders(204, -1); return; }
+            if (!isMethod(ex, "GET")) { sendJSON(ex, 405, ApiResponse.methodNotAllowed()); return; }
+
+            Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
+            String crop  = Validator.sanitize(q.getOrDefault("crop", "")).trim();
+            String mandi = Validator.sanitize(q.getOrDefault("mandi", "")).trim();
+
+            Map<String, Map<String, String>> byVar = new LinkedHashMap<>();
+            for (Map<String, String> row : getOrRefreshPriceCache()) {
+                if (!crop.isEmpty() && !crop.equalsIgnoreCase(row.getOrDefault("crop", ""))) continue;
+                if (!mandi.isEmpty() && !mandi.equalsIgnoreCase(row.getOrDefault("mandi", ""))
+                        && !mandi.equalsIgnoreCase(row.getOrDefault("district", ""))) continue;
+                String v = row.getOrDefault("variety", "Standard").trim();
+                if (v.isEmpty()) v = "Standard";
+                String k = (row.getOrDefault("crop", "") + "|" + v + "|" + row.getOrDefault("mandi", "")).toLowerCase();
+                byVar.put(k, row);
+            }
+            sendJSON(ex, 200, ApiResponse.ok(CsvStore.listToJSON(new ArrayList<>(byVar.values())), "Varieties loaded"));
         }
     }
 
@@ -751,6 +824,7 @@ public class Main {
                 }
 
                 arr.append("{\"crop\":"        + ApiResponse.str(crop)
+                         + ",\"variety\":"     + ApiResponse.str(row.getOrDefault("variety", ""))
                          + ",\"mandi\":"       + ApiResponse.str(rowM)
                          + ",\"district\":"    + ApiResponse.str(row.getOrDefault("district", rowM))
                          + ",\"min\":"         + min
@@ -782,14 +856,15 @@ public class Main {
             long t0 = System.currentTimeMillis();
             Map<String, String> p = isMethod(ex, "POST") ? readBody(ex) : new LinkedHashMap<>();
             Map<String, String> q = Validator.parseQuery(ex.getRequestURI().getQuery());
-            String crop  = Validator.sanitize(p.getOrDefault("crop",  q.getOrDefault("crop", ""))).trim();
-            String mandi = Validator.sanitize(p.getOrDefault("mandi", q.getOrDefault("mandi", ""))).trim();
+            String crop    = Validator.sanitize(p.getOrDefault("crop",    q.getOrDefault("crop", ""))).trim();
+            String variety = Validator.sanitize(p.getOrDefault("variety", q.getOrDefault("variety", ""))).trim();
+            String mandi   = Validator.sanitize(p.getOrDefault("mandi",   q.getOrDefault("mandi", ""))).trim();
             if (crop.isEmpty()) {
                 sendJSON(ex, 400, ApiResponse.validationError("The 'crop' parameter is required"));
                 return;
             }
 
-            // Look up current modal from active cache (exact mandi > nearby district > latest state fallback)
+            // Look up current modal from active cache (exact mandi+variety > exact mandi > nearby > state fallback)
             double currentModal = 0;
             String matchedMandi = mandi;
             String canonicalCrop = crop;
@@ -801,15 +876,18 @@ public class Main {
                     canonicalCrop = row.getOrDefault("crop", crop);
                     String rowM = row.getOrDefault("mandi", "");
                     String rowD = row.getOrDefault("district", "");
-                    int rank = 3;
+                    String rowV = row.getOrDefault("variety", "");
+                    boolean vMatch = !variety.isEmpty() && varietyMatches(rowV, variety);
+                    int baseRank = 5;
                     if (!mandi.isEmpty() && (mandi.equalsIgnoreCase(rowM) || mandi.equalsIgnoreCase(rowD))) {
-                        rank = 1;
+                        baseRank = 1;
                     } else {
                         String mdLower = (rowM + " " + rowD).toLowerCase();
                         for (String nb : nearbyPredList) {
-                            if (mdLower.contains(nb)) { rank = 2; break; }
+                            if (mdLower.contains(nb)) { baseRank = 3; break; }
                         }
                     }
+                    int rank = vMatch ? baseRank : (baseRank + 1);
                     if (rank < bestModalRank || (rank == bestModalRank && bestModalRow != null && isMoreRecentDate(row.get("date"), bestModalRow.get("date")))) {
                         double val = parseDouble(row.get("modal_price"), 0);
                         if (val > 0) {
@@ -1935,7 +2013,8 @@ public class Main {
                     List<Map<String, String>> cacheRows = cacheStore.readAll();
                     Map<String, Map<String, String>> cacheByKey = new LinkedHashMap<>();
                     for (Map<String, String> existing : cacheRows) {
-                        String key = (existing.getOrDefault("crop", "") + "|" + existing.getOrDefault("mandi", "")).toLowerCase();
+                        String exVar = existing.getOrDefault("variety", "").trim();
+                        String key = (existing.getOrDefault("crop", "") + "|" + exVar + "|" + existing.getOrDefault("mandi", "")).toLowerCase();
                         Map<String, String> norm = new LinkedHashMap<>();
                         norm.put("crop",        existing.getOrDefault("crop", ""));
                         norm.put("mandi",       existing.getOrDefault("mandi", ""));
@@ -1945,18 +2024,32 @@ public class Main {
                         norm.put("date",        existing.getOrDefault("date", today()));
                         norm.put("district",    existing.getOrDefault("district", existing.getOrDefault("mandi", "")));
                         norm.put("market",      existing.getOrDefault("market", existing.getOrDefault("mandi", "") + " APMC"));
+                        norm.put("variety",     exVar);
                         cacheByKey.put(key, norm);
                     }
 
                     List<Map<String, String>> histRows = historyStore.readAll();
-                    Set<String> histKeys = new HashSet<>();
+                    Map<String, Map<String, String>> histByKey = new LinkedHashMap<>();
                     for (Map<String, String> h : histRows) {
-                        histKeys.add((h.getOrDefault("crop", "") + "|" + h.getOrDefault("mandi", "") + "|" + h.getOrDefault("date", "")).toLowerCase());
+                        String hVar = h.getOrDefault("variety", "").trim();
+                        String hKey = (h.getOrDefault("crop", "") + "|" + hVar + "|" + h.getOrDefault("mandi", "") + "|" + h.getOrDefault("date", "")).toLowerCase();
+                        Map<String, String> hNorm = new LinkedHashMap<>();
+                        hNorm.put("crop",        h.getOrDefault("crop", ""));
+                        hNorm.put("mandi",       h.getOrDefault("mandi", ""));
+                        hNorm.put("min_price",   h.getOrDefault("min_price", "0"));
+                        hNorm.put("max_price",   h.getOrDefault("max_price", "0"));
+                        hNorm.put("modal_price", h.getOrDefault("modal_price", "0"));
+                        hNorm.put("date",        h.getOrDefault("date", today()));
+                        hNorm.put("district",    h.getOrDefault("district", h.getOrDefault("mandi", "")));
+                        hNorm.put("market",      h.getOrDefault("market", h.getOrDefault("mandi", "") + " APMC"));
+                        hNorm.put("variety",     hVar);
+                        histByKey.put(hKey, hNorm);
                     }
 
                     for (Map<String, String> r : records) {
                         String crop = r.get("crop");
                         String mandi = r.get("mandi");
+                        String var = r.getOrDefault("variety", "").trim();
                         Map<String, String> row = new LinkedHashMap<>();
                         row.put("crop", crop);
                         row.put("mandi", mandi);
@@ -1966,19 +2059,22 @@ public class Main {
                         row.put("date", r.get("date"));
                         row.put("district", r.getOrDefault("district", mandi));
                         row.put("market", r.getOrDefault("market", mandi + " APMC"));
+                        row.put("variety", var);
 
-                        String key = (crop + "|" + mandi).toLowerCase();
+                        if (!var.isEmpty()) {
+                            cacheByKey.remove((crop + "||" + mandi).toLowerCase());
+                            histByKey.remove((crop + "||" + mandi + "|" + row.get("date")).toLowerCase());
+                        }
+                        String key = (crop + "|" + var + "|" + mandi).toLowerCase();
                         cacheByKey.put(key, row);
 
-                        String hKey = (crop + "|" + mandi + "|" + row.get("date")).toLowerCase();
-                        if (!histKeys.contains(hKey)) {
-                            histKeys.add(hKey);
-                            historyStore.append(row);
-                        }
+                        String hKey = (crop + "|" + var + "|" + mandi + "|" + row.get("date")).toLowerCase();
+                        histByKey.put(hKey, row);
                     }
 
                     List<Map<String, String>> updatedCache = new ArrayList<>(cacheByKey.values());
-                    cacheStore.writeAll("crop,mandi,min_price,max_price,modal_price,date,district,market", updatedCache);
+                    cacheStore.writeAll("crop,mandi,min_price,max_price,modal_price,date,district,market,variety", updatedCache);
+                    historyStore.writeAll("crop,mandi,min_price,max_price,modal_price,date,district,market,variety", new ArrayList<>(histByKey.values()));
 
                     PRICE_CACHE = updatedCache;
                     PRICE_CACHE_TIME = nowMs;
@@ -2125,6 +2221,8 @@ public class Main {
                 String comm = parsed.get("commodity");
                 String dist = parsed.getOrDefault("district", "");
                 String mkt  = parsed.getOrDefault("market", "");
+                String var  = parsed.getOrDefault("variety", "").trim();
+                if (var.isEmpty()) var = comm;
                 String normCrop = normalizeCropName(comm);
                 String normMandi = normalizeMandiName(mkt, dist);
 
@@ -2148,6 +2246,7 @@ public class Main {
                 row.put("date", arrDate);
                 row.put("district", dist);
                 row.put("market", mkt);
+                row.put("variety", var);
                 result.add(row);
             }
             i = objEnd + 1;
@@ -2205,6 +2304,34 @@ public class Main {
         if (key.contains("erode"))      return Arrays.asList("tiruppur", "coimbatore", "namakkal", "salem");
         if (key.contains("tirunelveli"))return Arrays.asList("thoothukudi", "kanyakumari", "virudhunagar", "sivagangai");
         return Collections.emptyList();
+    }
+
+    /** Match UI variety IDs or Agmarknet variety labels cleanly without fake fallbacks. */
+    static boolean varietyMatches(String rowVar, String requestedVar) {
+        if (requestedVar == null || requestedVar.trim().isEmpty()) return false;
+        if (rowVar == null || rowVar.trim().isEmpty()) return false;
+        String rv = rowVar.trim().toLowerCase();
+        String req = requestedVar.trim().toLowerCase().replace('_', ' ').replace('-', ' ');
+        if (rv.equals(req) || rv.contains(req) || req.contains(rv)) return true;
+
+        // Synonyms between UI sub-varieties and official Agmarknet Tamil Nadu variety names
+        if ((req.contains("cherry") || req.contains("deshi") || req.contains("nattu")) && (rv.contains("deshi") || rv.contains("local"))) return true;
+        if (req.contains("roma") && rv.contains("local")) return true;
+        if ((req.contains("red onion") || req.contains("bellary")) && rv.contains("bellary")) return true;
+        if ((req.contains("spring onion") || req.contains("onion green")) && rv.contains("onion green")) return true;
+        if ((req.contains("shallot") || req.contains("small")) && (rv.contains("small") || rv.contains("sambar") || rv.contains("shallot"))) return true;
+        if ((req.contains("red banana")) && rv.contains("red banana")) return true;
+        if (req.contains("poovan") && rv.contains("poovan")) return true;
+        if (req.contains("karpura") && rv.contains("karpura")) return true;
+        if ((req.contains("besrai") || req.contains("robusta") || req.contains("cavendish")) && rv.contains("besrai")) return true;
+        if ((req.contains("nendran") || req.contains("banana green")) && (rv.contains("banana - green") || rv.contains("nendran"))) return true;
+        if ((req.contains("red potato") || req.contains("red nanital")) && rv.contains("red nanital")) return true;
+        if ((req.contains("sweet potato") || req.contains("hosur")) && (rv.contains("hosur red") || rv.contains("sweet potato"))) return true;
+        if (req.contains("baby corn") && rv.contains("baby corn")) return true;
+        if (req.contains("sweet corn") && rv.contains("sweet corn")) return true;
+        if (req.contains("green chilli") && (rv.contains("green chilly") || rv.contains("green chilli"))) return true;
+        if (req.contains("tender coconut") && rv.contains("tender coconut")) return true;
+        return false;
     }
 
     /** Compare arrival date strings (dd/MM/yyyy or yyyy-MM-dd) to prefer newer records. */

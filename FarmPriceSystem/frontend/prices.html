@@ -74,6 +74,10 @@
         <button class="btn-detect-mandi" id="btnDetectMandi">
           <span class="col-icon">🎯</span> <span data-lang="prices.detect_nearest">Detect Nearest Mandi</span>
         </button>
+        <label style="display:flex; align-items:center; gap:8px; margin:8px 0 10px; padding:8px 10px; border-radius:8px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); font-size:0.82rem; color:#e2e8f0; cursor:pointer;">
+          <input type="checkbox" id="strictDistrictToggle" style="accent-color:#10b981; width:15px; height:15px; cursor:pointer;">
+          <span><strong>Strict District Only</strong> <span style="color:#94a3b8;">(no nearby-district fallback)</span></span>
+        </label>
         <div class="mandi-search-container">
           <div class="search-input-wrap">
             <span class="search-icon-inside">🔍</span>
@@ -185,6 +189,6 @@
 
   <script src="js/lang.js?v=5.0"></script>
   <script src="js/auth.js?v=5.0"></script>
-  <script src="js/prices.js?v=6.0"></script>
+  <script src="js/prices.js?v=7.0"></script>
 </body>
 </html>
