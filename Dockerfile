@@ -1,4 +1,4 @@
-# AgriConnect FarmPriceSystem — Production Docker Image
+# AgriConnect FarmPriceSystem — Production Docker Image (Railway-ready)
 FROM eclipse-temurin:17-jdk-alpine
 
 WORKDIR /app
@@ -6,13 +6,15 @@ WORKDIR /app
 # Copy application files
 COPY FarmPriceSystem ./FarmPriceSystem
 
-# Compile Java backend sources with UTF-8 encoding
+# Compile Java backend sources & preserve initial seed CSVs for persistent volume mounts
 WORKDIR /app/FarmPriceSystem/backend
-RUN mkdir -p out data logs && \
+RUN mkdir -p out data logs /app/seed-data && \
+    cp -n data/*.csv /app/seed-data/ 2>/dev/null || true && \
     javac -d out -encoding UTF-8 Main.java ApiResponse.java CsvStore.java Auth.java Validator.java
 
-# Cloud PaaS platforms (Render, Railway, Fly.io) inject PORT at runtime
+# Cloud PaaS platforms (Railway, Render, Fly.io) inject PORT at runtime
 ENV PORT=8080
 EXPOSE 8080
 
-CMD ["java", "-Dfile.encoding=UTF-8", "-cp", "out", "Main"]
+# Seed any missing CSVs into mounted volume before starting server
+CMD ["sh", "-c", "mkdir -p data logs && for f in /app/seed-data/*.csv; do [ -e \"$f\" ] && [ ! -e \"data/$(basename \"$f\")\" ] && cp \"$f\" \"data/$(basename \"$f\")\"; done; exec java -Dfile.encoding=UTF-8 -cp out Main"]
