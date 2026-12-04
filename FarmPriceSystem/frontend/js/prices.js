@@ -234,6 +234,7 @@ const Prices = (() => {
           card.classList.add('selected');
           selectedMandi = mandi;
           checkFiltersComplete();
+          renderSummary();
         });
         mandiGrid.appendChild(card);
       });
@@ -538,9 +539,15 @@ const Prices = (() => {
 
     const cropName = selectedSub ? Lang.get(selectedSub.nameKey) || selectedSub.id : Lang.get(selectedCrop.nameKey) || selectedCrop.id;
     const requestedName = Lang.get(selectedMandi.nameKey) || selectedMandi.id;
-    const mandiBadge = data.matchedBy === 'state_fallback' && data.mandi
-      ? `📍 ${requestedName} (Nearest TN record: ${data.mandi})`
-      : `📍 ${data.market ? data.market : requestedName}`;
+    let mandiBadge = `📍 ${data.market ? `${data.mandi} (${data.market})` : requestedName}`;
+    let fallbackNotice = '';
+    if (data.matchedBy === 'nearby_district' && data.mandi) {
+      mandiBadge = `📍 ${requestedName} → Nearby: ${data.mandi}`;
+      fallbackNotice = `<div style="margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.4); color:#fde68a; font-size:0.82rem;">ℹ️ No direct arrival reported for ${requestedName}; showing nearby regional APMC: <strong>${data.market || data.mandi}</strong></div>`;
+    } else if (data.matchedBy === 'state_fallback' && data.mandi) {
+      mandiBadge = `📍 ${requestedName} → TN Fallback: ${data.mandi}`;
+      fallbackNotice = `<div style="margin-top:8px; padding:8px 12px; border-radius:8px; background:rgba(245,158,11,0.16); border:1px solid rgba(245,158,11,0.4); color:#fde68a; font-size:0.82rem;">ℹ️ No direct arrival reported for ${requestedName}; showing Tamil Nadu reference APMC: <strong>${data.market || data.mandi}</strong></div>`;
+    }
     const freshnessTag = data.isLive ? '🟢 LIVE' : '🟡 CACHED';
 
     resultCard.innerHTML = `
@@ -554,6 +561,7 @@ const Prices = (() => {
         </div>
         <div class="result-mandi">${mandiBadge}</div>
       </div>
+      ${fallbackNotice}
 
       <div class="result-prices">
         <div class="price-box">

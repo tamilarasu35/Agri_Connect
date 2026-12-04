@@ -16,5 +16,5 @@ RUN mkdir -p out data logs /app/seed-data && \
 ENV PORT=8080
 EXPOSE 8080
 
-# Seed any missing CSVs into mounted volume before starting server
-CMD ["sh", "-c", "mkdir -p data logs && for f in /app/seed-data/*.csv; do [ -e \"$f\" ] && [ ! -e \"data/$(basename \"$f\")\" ] && cp \"$f\" \"data/$(basename \"$f\")\"; done; exec java -Djava.net.preferIPv4Stack=true -Dfile.encoding=UTF-8 -cp out Main"]
+# Seed missing user CSVs into mounted volume and refresh market cache CSVs on deploy
+CMD ["sh", "-c", "mkdir -p data logs && for f in /app/seed-data/*.csv; do b=$(basename \"$f\"); if [ ! -e \"data/$b\" ] || [ \"$b\" = \"prices_cache.csv\" ] || [ \"$b\" = \"price_history.csv\" ]; then cp \"$f\" \"data/$b\"; fi; done; exec java -Djava.net.preferIPv4Stack=true -Dfile.encoding=UTF-8 -cp out Main"]

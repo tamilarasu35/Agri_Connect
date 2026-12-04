@@ -546,10 +546,13 @@ public class Main {
 
             List<Map<String, String>> cache = getOrRefreshPriceCache();
 
-            // Match priority: 1. Exact crop+mandi, 2. Crop+district/market, 3. Same crop in Tamil Nadu
+            // Match priority: 1. Exact crop+mandi, 2. Crop+district, 3. Nearby district belt, 4. State fallback
             Map<String, String> exactMandiMatch = null;
             Map<String, String> districtMatch   = null;
+            Map<String, String> nearbyMatch     = null;
             Map<String, String> stateFallback   = null;
+
+            List<String> nearbyList = getNearbyDistricts(mandi.isEmpty() ? district : mandi);
 
             for (Map<String, String> row : cache) {
                 String c = row.getOrDefault("crop", "");
@@ -563,23 +566,41 @@ public class Main {
                         || m.toLowerCase().contains(mandi.toLowerCase())
                         || d.equalsIgnoreCase(mandi)
                         || mkt.toLowerCase().contains(mandi.toLowerCase()))) {
-                    exactMandiMatch = row;
-                    break;
+                    if (exactMandiMatch == null || isMoreRecentDate(row.get("date"), exactMandiMatch.get("date"))) {
+                        exactMandiMatch = row;
+                    }
+                    continue;
                 }
-                if (!district.isEmpty() && districtMatch == null && (d.equalsIgnoreCase(district)
+                if (!district.isEmpty() && (d.equalsIgnoreCase(district)
                         || d.toLowerCase().contains(district.toLowerCase())
                         || m.equalsIgnoreCase(district))) {
-                    districtMatch = row;
+                    if (districtMatch == null || isMoreRecentDate(row.get("date"), districtMatch.get("date"))) {
+                        districtMatch = row;
+                    }
+                    continue;
                 }
-                if (stateFallback == null) {
+                if (!nearbyList.isEmpty()) {
+                    String mdLower = (m + " " + d).toLowerCase();
+                    for (String nb : nearbyList) {
+                        if (mdLower.contains(nb)) {
+                            if (nearbyMatch == null || isMoreRecentDate(row.get("date"), nearbyMatch.get("date"))) {
+                                nearbyMatch = row;
+                            }
+                            break;
+                        }
+                    }
+                }
+                if (stateFallback == null || isMoreRecentDate(row.get("date"), stateFallback.get("date"))) {
                     stateFallback = row;
                 }
             }
 
             Map<String, String> found = exactMandiMatch != null ? exactMandiMatch
-                                      : (districtMatch != null ? districtMatch : stateFallback);
+                                      : (districtMatch != null ? districtMatch
+                                      : (nearbyMatch != null ? nearbyMatch : stateFallback));
             String matchedBy = exactMandiMatch != null ? "exact_mandi"
-                             : (districtMatch != null ? "district" : "state_fallback");
+                             : (districtMatch != null ? "district"
+                             : (nearbyMatch != null ? "nearby_district" : "state_fallback"));
 
             if (found == null) {
                 sendJSON(ex, 404, ApiResponse.notFound("No APMC price record found for crop: " + crop));
@@ -675,14 +696,30 @@ public class Main {
             }
 
             List<Map<String, String>> prices = getOrRefreshPriceCache();
+            List<String> nearbyList = getNearbyDistricts(mandi);
             Map<String, Map<String, String>> byCrop = new LinkedHashMap<>();
+            Map<String, Integer> bestRank = new LinkedHashMap<>();
             for (Map<String, String> row : prices) {
                 String c = row.getOrDefault("crop", "");
+                if (c.isEmpty()) continue;
                 String m = row.getOrDefault("mandi", "");
                 String d = row.getOrDefault("district", "");
                 String key = c.toLowerCase();
-                boolean matchesMandi = !mandi.isEmpty() && (m.equalsIgnoreCase(mandi) || d.equalsIgnoreCase(mandi));
-                if (!byCrop.containsKey(key) || matchesMandi) {
+
+                int rank = 3; // state fallback
+                if (!mandi.isEmpty() && (m.equalsIgnoreCase(mandi) || d.equalsIgnoreCase(mandi))) {
+                    rank = 1; // exact mandi
+                } else {
+                    String mdLower = (m + " " + d).toLowerCase();
+                    for (String nb : nearbyList) {
+                        if (mdLower.contains(nb)) { rank = 2; break; }
+                    }
+                }
+
+                int prevRank = bestRank.getOrDefault(key, 99);
+                Map<String, String> prevRow = byCrop.get(key);
+                if (rank < prevRank || (rank == prevRank && prevRow != null && isMoreRecentDate(row.get("date"), prevRow.get("date")))) {
+                    bestRank.put(key, rank);
                     byCrop.put(key, row);
                 }
             }
@@ -752,23 +789,35 @@ public class Main {
                 return;
             }
 
-            // Look up current modal from active cache (case-insensitive, mandi-specific priority)
+            // Look up current modal from active cache (exact mandi > nearby district > latest state fallback)
             double currentModal = 0;
             String matchedMandi = mandi;
             String canonicalCrop = crop;
+            int bestModalRank = 99;
+            List<String> nearbyPredList = getNearbyDistricts(mandi);
+            Map<String, String> bestModalRow = null;
             for (Map<String, String> row : getOrRefreshPriceCache()) {
                 if (crop.equalsIgnoreCase(row.getOrDefault("crop", ""))) {
                     canonicalCrop = row.getOrDefault("crop", crop);
                     String rowM = row.getOrDefault("mandi", "");
                     String rowD = row.getOrDefault("district", "");
+                    int rank = 3;
                     if (!mandi.isEmpty() && (mandi.equalsIgnoreCase(rowM) || mandi.equalsIgnoreCase(rowD))) {
-                        currentModal = parseDouble(row.get("modal_price"), 0);
-                        matchedMandi = rowM;
-                        break;
+                        rank = 1;
+                    } else {
+                        String mdLower = (rowM + " " + rowD).toLowerCase();
+                        for (String nb : nearbyPredList) {
+                            if (mdLower.contains(nb)) { rank = 2; break; }
+                        }
                     }
-                    if (currentModal <= 0) {
-                        currentModal = parseDouble(row.get("modal_price"), 0);
-                        matchedMandi = rowM;
+                    if (rank < bestModalRank || (rank == bestModalRank && bestModalRow != null && isMoreRecentDate(row.get("date"), bestModalRow.get("date")))) {
+                        double val = parseDouble(row.get("modal_price"), 0);
+                        if (val > 0) {
+                            bestModalRank = rank;
+                            bestModalRow = row;
+                            currentModal = val;
+                            matchedMandi = rowM;
+                        }
                     }
                 }
             }
@@ -1863,16 +1912,16 @@ public class Main {
         boolean govSynced = false;
         try {
             HttpClient client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(5))
+                .connectTimeout(Duration.ofSeconds(10))
                 .build();
             String url = "https://api.data.gov.in/resource/" + DATA_GOV_RESOURCE_ID
                 + "?api-key=" + DATA_GOV_API_KEY
-                + "&format=json&limit=200&filters%5Bstate%5D=Tamil%20Nadu";
+                + "&format=json&limit=1000&filters%5Bstate%5D=Tamil%20Nadu";
             HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(url))
                 .header("Accept", "application/json")
                 .header("User-Agent", "AgriConnect-FarmPriceSystem/2.1")
-                .timeout(Duration.ofSeconds(8))
+                .timeout(Duration.ofSeconds(30))
                 .GET()
                 .build();
             HttpResponse<String> resp = client.send(request, HttpResponse.BodyHandlers.ofString());
@@ -2125,22 +2174,56 @@ public class Main {
         if (lower.contains("maize") || lower.contains("corn")) return "Maize";
         if (lower.contains("carrot")) return "Carrot";
         if (lower.contains("beetroot")) return "Beetroot";
-        if (lower.contains("radish")) return "Radish";
+        if (lower.contains("radish") || lower.contains("raddish")) return "Radish";
         if (lower.contains("cabbage")) return "Cabbage";
         return raw;
     }
 
     static String normalizeMandiName(String mkt, String dist) {
         String combined = (mkt + " " + dist).toLowerCase();
-        if (combined.contains("tiruppur") || combined.contains("thirupur") || combined.contains("coimbatore")) return "Coimbatore";
+        if (combined.contains("coimbatore")) return "Coimbatore";
+        if (combined.contains("tiruppur") || combined.contains("thirupur") || combined.contains("thiruppur")) return "Tiruppur";
         if (combined.contains("erode")) return "Erode";
         if (combined.contains("salem")) return "Salem";
-        if (combined.contains("madurai")) return "Madurai";
         if (combined.contains("chennai") || combined.contains("koyambedu")) return "Chennai";
-        if (combined.contains("trichy") || combined.contains("tiruchirappalli")) return "Trichy";
+        if (combined.contains("trichy") || combined.contains("tiruchirappalli") || combined.contains("thiruchirappalli")) return "Trichy";
+        if (combined.contains("madurai")) return "Madurai";
         if (combined.contains("dindigul")) return "Dindigul";
         if (combined.contains("tirunelveli")) return "Tirunelveli";
         return dist != null && !dist.isEmpty() ? dist : "Coimbatore";
+    }
+
+    /** Adjacent Tamil Nadu district belts for accurate regional fallback when a city lacks direct arrivals. */
+    static List<String> getNearbyDistricts(String mandiOrDistrict) {
+        String key = mandiOrDistrict == null ? "" : mandiOrDistrict.trim().toLowerCase();
+        if (key.contains("coimbatore")) return Arrays.asList("tiruppur", "thirupur", "erode", "pollachi", "nilgiris");
+        if (key.contains("chennai"))    return Arrays.asList("chengalpet", "kancheepuram", "thiruvallur", "ranipet");
+        if (key.contains("trichy") || key.contains("tiruchirappalli")) return Arrays.asList("thanjavur", "karur", "ariyalur", "pudukkottai");
+        if (key.contains("madurai"))    return Arrays.asList("dindigul", "theni", "sivagangai", "virudhunagar");
+        if (key.contains("dindigul"))   return Arrays.asList("madurai", "theni", "karur");
+        if (key.contains("salem"))      return Arrays.asList("namakkal", "dharmapuri", "kallakurichi", "erode");
+        if (key.contains("erode"))      return Arrays.asList("tiruppur", "coimbatore", "namakkal", "salem");
+        if (key.contains("tirunelveli"))return Arrays.asList("thoothukudi", "kanyakumari", "virudhunagar", "sivagangai");
+        return Collections.emptyList();
+    }
+
+    /** Compare arrival date strings (dd/MM/yyyy or yyyy-MM-dd) to prefer newer records. */
+    static boolean isMoreRecentDate(String candidate, String existing) {
+        LocalDate d1 = parseFlexibleDate(candidate);
+        LocalDate d2 = parseFlexibleDate(existing);
+        if (d1 == null) return false;
+        if (d2 == null) return true;
+        return d1.isAfter(d2);
+    }
+
+    static LocalDate parseFlexibleDate(String s) {
+        if (s == null || s.trim().isEmpty()) return null;
+        String t = s.trim();
+        try {
+            if (t.contains("/")) return LocalDate.parse(t, DateTimeFormatter.ofPattern("d/M/yyyy"));
+            if (t.contains("-")) return LocalDate.parse(t, DateTimeFormatter.ofPattern("yyyy-MM-dd"));
+        } catch (Exception ignored) {}
+        return null;
     }
 
     static double parseDouble(String s, double def) {
